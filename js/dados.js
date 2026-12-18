@@ -59,7 +59,7 @@ const PAGINAS = {
      [{t:"Currículo", l:[{t:"Lattes", href:"https://busca-cv-lattes.cnpq.br/curriculo/6113769693380237"},{t:"ORCID", href:"https://orcid.org/0000-0003-0017-541X"},{t:"Portal do docente (SIGAA)", href:"https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1630306"}]},
       {t:"Redes", l:[{t:"Instagram", href:SITE.instagram},{t:"LinkedIn", href:SITE.linkedin}]}]
    ],
-   lado:{rotulo:"O professor", grade:true, fotos:[1,2,3,4,5].map(k=>({src:"img/professor-pop-"+k+".jpg", alt:k===1?"Retrato do professor Marcel de Gois Pinto":""}))},
+   lado:{rotulo:"O professor", grade:true, fotos:[1,2,3,4,5,6].map(k=>({src:"img/professor-pop-"+k+".jpg", alt:k===1?"Retrato do professor Marcel de Gois Pinto":""}))},
    html:`
     <p>Prof. Marcel Gois foi docente na Universidade Federal do Vale do São Francisco. Desde 2009 atua no Departamento de Engenharia de Produção do Centro de Tecnologia da UFPB, onde coordenou o curso de Engenharia de Produção Mecânica e criou o Laboratório de Desenvolvimento de Produtos e Inovação (LADEPI). Foi Chefe do Departamento de Engenharia de Produção e é Diretor do Centro de Tecnologia da UFPB.</p>
     <p>Pesquisa e faz extensão aplicadas ao desenvolvimento de produtos de Tecnologia Assistiva e de mobilidade urbana, com colaboração no PPGEPS na área de manufatura aditiva.</p>

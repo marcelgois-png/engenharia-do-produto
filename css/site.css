@@ -139,7 +139,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 
 /* Seção aberta: o menu recolhe para "Menu" e a caixa encolhe de verdade, com transição suave. */
 .p-top{transition:min-height .8s cubic-bezier(.16,1,.3,1),padding .8s cubic-bezier(.16,1,.3,1)}
-.p-nav nav{overflow:hidden;max-height:140px;opacity:1;transition:max-height .8s cubic-bezier(.16,1,.3,1),opacity .5s}
+.p-nav nav{overflow:hidden;padding-right:16px;max-height:140px;opacity:1;transition:max-height .8s cubic-bezier(.16,1,.3,1),opacity .5s}
 .p-bot{overflow:hidden;max-height:120px;transition:max-height .8s cubic-bezier(.16,1,.3,1),padding .8s cubic-bezier(.16,1,.3,1),opacity .5s,border-color .5s}
 .panel.compact .p-top{min-height:0;padding-bottom:20px}
 .panel.compact .p-nav nav{max-height:0;opacity:0}
