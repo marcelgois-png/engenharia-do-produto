@@ -77,7 +77,7 @@ function fillPage(src,p){pgText.textContent="";pgSide.textContent="";extra.textC
   const pr=pgText.querySelector("[data-programa]");if(pr)rowsPrograma(pr);const vd=pgText.querySelector("[data-videos]");if(vd)rowsVideos(vd);
   if(p&&p.lado){pgSide.appendChild(mk("h3",p.lado.rotulo));const box_=p.lado.grade?mk("div",null,"grade"):pgSide;if(p.lado.grade)pgSide.appendChild(box_);p.lado.fotos.forEach(f=>{const fg=mk("figure");if(f.src){const im=mk("img");im.src=f.src;im.alt=f.alt||"";fg.appendChild(im)}else fg.appendChild(mk("div",f.falta,"ph"));
       if(f.cap){const fc=mk("figcaption");f.cap.forEach(t=>fc.appendChild(mk("span",t)));fg.appendChild(fc)}box_.appendChild(fg)});if(p.lado.legenda){const lg=mk("div",null,"grade-cap");p.lado.legenda.forEach(t=>lg.appendChild(mk("span",t)));pgSide.appendChild(lg)}}
-  if(p&&p.esq)p.esq.forEach(row=>{const r=mk("div",null,"x-row");row.forEach(col=>{const d=mk("div");d.appendChild(mk("h3",col.t));const ul=mk("ul");col.l.forEach(it=>{const li=mk("li");
+  if(p&&p.esq)p.esq.forEach(row=>{const r=mk("div",null,"x-row");row.forEach(col=>{const d=mk("div");if(col.full)d.className="full";d.appendChild(mk("h3",col.t));if(col.p){d.appendChild(mk("p",col.p));r.appendChild(d);return}const ul=mk("ul");col.l.forEach(it=>{const li=mk("li");
       if(typeof it==="string")li.textContent=it;else if(it.href){const a=mk("a",it.t);a.href=it.href;if(!it.href.startsWith("#")){a.target="_blank";a.rel="noopener"}li.appendChild(a)}else li.appendChild(mk("span",it.falta,"todo"));ul.appendChild(li)});d.appendChild(ul);r.appendChild(d)});extra.appendChild(r)})}
 
 /* ---------- frases que se alternam ---------- */

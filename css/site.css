@@ -166,3 +166,9 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 #app.reading .page{top:40px}
 #app.reading .status{left:calc(24px + min(460px,100% - 24px))}
 @media (max-width:860px){#app.reading .page{top:auto}#app.reading .status{left:auto}}
+
+.x-row .full{grid-column:1/-1}
+.x-row p{margin:0;line-height:1.35;max-width:62ch}
+.pg-text .biblio{list-style:none;padding:0}
+.pg-text .biblio li{margin-bottom:16px}
+.pg-side .grade img[src*="/00/"]{aspect-ratio:16/9}

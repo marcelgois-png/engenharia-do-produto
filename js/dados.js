@@ -11,46 +11,48 @@ const AULAS = [
    topicos:["Sobre o professor","Ementa e objetivos","Programação de aulas","Ensino e aprendizagem","Avaliações"]},
   {id:"01", n:"01", t:"O produto", e:"Fundamentos", s:19, livro:"Capítulo 2, Os produtos assistivos",
    topicos:["Produto e serviço","Sistema produto-serviço","Classes de produtos assistivos","Aceitação e abandono de produtos assistivos"]},
-  {id:"01b", n:"01.1", t:"Inovação", e:"Fundamentos", s:42, livro:"",
+  {id:"01b", n:"02", t:"Inovação", e:"Fundamentos", s:42, livro:"",
    topicos:["Conceitos de inovação","Tipologias de inovação","Processo de inovação","Patentes"]},
-  {id:"02", n:"02", t:"Concepção de produtos", e:"Fundamentos", s:18, livro:"Capítulos 1, 3 e 4",
+  {id:"02", n:"03", t:"Concepção de produtos", e:"Fundamentos", s:18, livro:"Capítulos 1, 3 e 4",
    topicos:["Concepção de produtos: definições e abordagens","A concepção e a fabricação de produtos","Características do processo de concepção","Os produtos e as deficiências"]},
-  {id:"03", n:"03", t:"Gerenciamento de projetos", e:"Fundamentos", s:28, livro:"",
+  {id:"03", n:"04", t:"Gerenciamento de projetos", e:"Fundamentos", s:28, livro:"",
    topicos:["Um projeto e sua equipe de execução","Etapas do processo de gerenciamento de projetos","Iniciação e planejamento","Execução, monitoramento e controle"]},
-  {id:"04", n:"04", t:"Modelagem do processo de concepção", e:"Fundamentos", s:33, livro:"Capítulos 5 e 6",
+  {id:"04", n:"05", t:"Modelagem do processo de concepção", e:"Fundamentos", s:33, livro:"Capítulos 5 e 6",
    topicos:["Composição de modelos de referência","Modelo de concepção adotado na disciplina","Princípios de concepção","Atividades de transição"]},
-  {id:"05", n:"05", t:"Definição de funções", e:"Descoberta", s:48, livro:"Capítulo 7, Etapa de Descoberta",
+  {id:"05", n:"06", t:"Definição de funções", e:"Descoberta", s:48, livro:"Capítulo 7, Etapa de Descoberta",
    topicos:["Determinação de famílias de produtos","Caracterização da utilização","Aspectos legais e normativos","Plataformas para os produtos"]},
-  {id:"06", n:"06", t:"Caracterização dos usuários", e:"Descoberta", s:40, livro:"Capítulo 7, Etapa de Descoberta",
+  {id:"06", n:"07", t:"Caracterização dos usuários", e:"Descoberta", s:40, livro:"Capítulo 7, Etapa de Descoberta",
    topicos:["Identificação de características dos usuários","Observação dos usuários com produtos similares","Diálogos com usuários","Identificação de fatores pessoais"]},
-  {id:"07", n:"07", t:"Produtos concorrentes", e:"Descoberta", s:41, livro:"Capítulo 7, Etapa de Descoberta",
+  {id:"07", n:"08", t:"Produtos concorrentes", e:"Descoberta", s:41, livro:"Capítulo 7, Etapa de Descoberta",
    topicos:["Pesquisa de produtos concorrentes","Organização de produtos selecionados","Decomposição estrutural","Análise dos produtos selecionados"]},
-  {id:"08", n:"08", t:"Contexto de utilização", e:"Descoberta", s:19, livro:"Capítulo 7, Etapa de Descoberta",
+  {id:"08", n:"09", t:"Contexto de utilização", e:"Descoberta", s:19, livro:"Capítulo 7, Etapa de Descoberta",
    topicos:["Ambiente e modificações","Produtos e tecnologia","Relações e atitudes","Serviços e políticas"]},
-  {id:"09", n:"09", t:"Funções técnicas", e:"Definição", s:21, livro:"Capítulo 8, Etapa de Definição",
+  {id:"09", n:"10", t:"Funções técnicas", e:"Definição", s:21, livro:"Capítulo 8, Etapa de Definição",
    topicos:["Análise dos requisitos do produto","Delimitação das funções de transformação","Delimitação das funções adicionais","Delimitação das funções estruturais"]},
-  {id:"10", n:"10", t:"Funções de interação", e:"Definição", s:45, livro:"Capítulo 8, Etapa de Definição",
+  {id:"10", n:"11", t:"Funções de interação", e:"Definição", s:45, livro:"Capítulo 8, Etapa de Definição",
    topicos:["Análise dos requisitos dos usuários","Ergonomia física","Ergonomia cognitiva","Funções semânticas do produto"]},
-  {id:"11", n:"11", t:"Alternativas e arquitetura", e:"Definição", s:23, livro:"Capítulo 8, Etapa de Definição",
+  {id:"11", n:"12", t:"Alternativas e arquitetura", e:"Definição", s:23, livro:"Capítulo 8, Etapa de Definição",
    topicos:["Interseção entre diferentes funções","Interação entre sistemas","Criação de soluções alternativas","Módulos, interfaces e posicionamento relativo"]},
-  {id:"12", n:"12", t:"Desenvolvimento", e:"Desenvolvimento", s:32, livro:"Capítulo 9, Etapa de Desenvolvimento",
+  {id:"12", n:"13", t:"Desenvolvimento", e:"Desenvolvimento", s:32, livro:"Capítulo 9, Etapa de Desenvolvimento",
    topicos:["Detalhamento dos sistemas do produto","Envolvimento dos fornecedores","Otimização do produto: prototipagem","Documentação do produto"]},
-  {id:"13", n:"13", t:"Distribuição", e:"Distribuição", s:30, livro:"Capítulo 10, Etapa de Distribuição",
+  {id:"13", n:"14", t:"Distribuição", e:"Distribuição", s:30, livro:"Capítulo 10, Etapa de Distribuição",
    topicos:["Fabricação e montagem","Embalagem e logística","Abordagens de vendas","Acompanhamento das vendas"]}
 ];
 
 const PAGINAS = {
-  disciplina: {titulo:"A disciplina", fita:"00", html:`
-    <h2>Engenharia do Produto</h2>
-    <p>Disciplina do Departamento de Engenharia de Produção do Centro de Tecnologia da UFPB, oferecida aos cursos de Engenharia de Produção e Engenharia de Produção Mecânica. São 4 créditos e 60 horas.</p>
-    <h2>Ementa</h2>
-    <p>Produto e inovação tecnológica: definições, tipologias, objetivos e funções. Abordagens de concepção de produtos: sequencial, simultâneo, integrado. Design universal. Acessibilidade: aspectos legais e normativos, necessidades de pessoas com deficiência e uso de tecnologias assistivas. Modelagem do processo de concepção: etapas, atividades e ferramentas. Impacto do projeto na fabricação, montagem, embalagem, distribuição e pós-venda. Projeto de produto e impactos ambientais. Aplicação de conteúdos teóricos em atividades de extensão.</p>
+  disciplina: {titulo:"A disciplina",
+   esq:[
+     [{t:"Engenharia do Produto", full:true, p:"Disciplina do Departamento de Engenharia de Produção do Centro de Tecnologia da UFPB, oferecida aos cursos de Engenharia de Produção e Engenharia de Produção Mecânica. São 4 créditos e 60 horas."}],
+     [{t:"Ementa", full:true, p:"Produto e inovação tecnológica: definições, tipologias, objetivos e funções. Abordagens de concepção de produtos: sequencial, simultâneo, integrado. Design universal. Acessibilidade: aspectos legais e normativos, necessidades de pessoas com deficiência e uso de tecnologias assistivas. Modelagem do processo de concepção: etapas, atividades e ferramentas. Impacto do projeto na fabricação, montagem, embalagem, distribuição e pós-venda. Projeto de produto e impactos ambientais. Aplicação de conteúdos teóricos em atividades de extensão."}]
+   ],
+   lado:{rotulo:"Apresentação da disciplina", grade:true, wide:true, fotos:[1,2,3,4,5,6].map(k=>({src:"img/00/"+String(k).padStart(2,"0")+".jpg", alt:k===1?"Slides da aula de apresentação da disciplina":""}))},
+   html:`
     <h2>Objetivos de aprendizagem</h2>
     <ol><li>Atuar nas diversas fases do ciclo de vida dos produtos.</li><li>Entender as implicações de um projeto na sociedade.</li><li>Desenvolver produtos com visão empreendedora.</li></ol>
     <h2>Programa</h2>
     <ul class="rows" data-programa></ul>
     <h2>Bibliografia básica</h2>
-    <ul><li>Baxter, M. Projeto de produto. 3. ed. Blucher, 2011.</li><li>Pinto, M. G. Concepção de produtos assistivos para pessoas com deficiência. Editora UFPB, 2022.</li><li>Rozenfeld, H. et al. Gestão de desenvolvimento de produtos. Saraiva, 2006.</li></ul>`},
+    <ul class="biblio"><li>Baxter, M. Projeto de produto. 3. ed. Blucher, 2011.</li><li>Pinto, M. G. Concepção de produtos assistivos para pessoas com deficiência. Editora UFPB, 2022.</li><li>Rozenfeld, H. et al. Gestão de desenvolvimento de produtos. Saraiva, 2006.</li></ul>`},
   professor: {titulo:"O professor",
    // esq = o que aparece no painel da esquerda quando ele estica; lado = coluna de fotos à direita
    esq:[
@@ -70,7 +72,7 @@ const PAGINAS = {
      [{t:"Ficha", l:["Editora UFPB, João Pessoa, 2022","E-book, 203 páginas","10 capítulos"]},
       {t:"Acesso", l:[{t:"Ler o e-book na Editora UFPB", href:"https://www.editora.ufpb.br/press5/index.php/UFPB/catalog/book/874"}]}],
      [{t:"Etapas do modelo", l:["Descoberta","Definição","Desenvolvimento","Distribuição"]},
-      {t:"Nas aulas", l:[{t:"05 a 08 · Descoberta", href:"#aula-05"},{t:"09 a 11 · Definição", href:"#aula-09"},{t:"12 · Desenvolvimento", href:"#aula-12"},{t:"13 · Distribuição", href:"#aula-13"}]}]
+      {t:"Nas aulas", l:[{t:"06 a 09 · Descoberta", href:"#aula-05"},{t:"10 a 12 · Definição", href:"#aula-09"},{t:"13 · Desenvolvimento", href:"#aula-12"},{t:"14 · Distribuição", href:"#aula-13"}]}]
    ],
    lado:{rotulo:"O livro", fotos:[
      {src:"img/livro-capa.jpg", alt:"Capa do livro Concepção de produtos assistivos para pessoas com deficiência", cap:["Capa","Editora UFPB, 2022"]},
