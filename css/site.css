@@ -202,7 +202,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .hero{position:absolute;inset:0;z-index:0;background:#000}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;filter:grayscale(.15) brightness(.78)}
 .hero video.on{opacity:1}
-.hero-cr{position:absolute;right:12px;bottom:76px;color:#cfcfcf;transition:color .45s;z-index:2}
+.hero-cr{position:absolute;right:12px;bottom:12px;line-height:1;color:#cfcfcf;transition:color .45s;z-index:2}
 .hero-cr:hover{color:#fff}
 #app.home .stage,#app.home .cap,#app.home .hold{display:none}
 #app.home #hint{visibility:hidden}
