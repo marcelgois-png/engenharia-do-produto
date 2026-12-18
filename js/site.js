@@ -169,9 +169,11 @@ function alGo(i){alStop();const el=aview.children[i];if(el)aview.scrollTo({top:a
 /* Aula aberta: menu recolhido e, sob ele, a aula e seus tópicos (00.1, 00.2…) e o capítulo do livro, no estilo da lista de Aulas */
 const anav=$("anav"),anRows=$("anRows");
 let anAula=null;
+function anMark(now){const mk=anRows.querySelector(".an-mk");if(!mk)return;const li=anRows.querySelector("li.sub.cur")||anRows.querySelector("li.on");if(!li){mk.style.opacity=0;return}if(now)mk.style.transition="none";mk.style.opacity=1;mk.style.transform="translateY("+(li.offsetTop+li.offsetHeight/2)+"px)";if(now){mk.offsetWidth;mk.style.transition=""}}
 function anFill(a){anAula=a;anRows.textContent="";const tem=temTexto(a);const row=(cls,cols,href,k)=>{const li=document.createElement("li");if(cls)li.className=cls;const b=document.createElement("a");if(href)b.href=href;cols.forEach(t=>{const sp=document.createElement("span");sp.textContent=t;b.appendChild(sp)});
     if(tem&&k!==undefined){b.href="#aula-"+a.id;b.addEventListener("click",e=>{e.preventDefault();arGo(a,k)})}li.appendChild(b);anRows.appendChild(li)};
   row("on",[a.n,a.t],null,-1);(a.topicos||[]).forEach((t,k)=>row("sub"+(tem?" lk":""),[a.n+"."+(k+1),t],null,k));if(a.livro)row("liv",["Livro",a.livro],"#livro");
+  {const mk=document.createElement("i");mk.className="an-mk";mk.setAttribute("aria-hidden","true");anRows.appendChild(mk);anMark(true);requestAnimationFrame(()=>anMark(true))}
   anav.hidden=false;anav.scrollTop=0;alTop();setTimeout(alTop,900)}
 /* ---------- aula como página: rola de um tópico a outro e de uma aula para a seguinte ---------- */
 const aread=$("aread");let arBuilt=false,arCur=-1;
@@ -200,22 +202,24 @@ function arTopPad(){aread.style.paddingTop=Math.round(panel.getBoundingClientRec
 function arGo(a,k,now){arStopAnim();const sec=aread.querySelector('.ar-aula[data-id="'+a.id+'"]');if(!sec)return;const el=k>=0?sec.querySelector('.ar-sec[data-k="'+k+'"]'):sec;const pt=parseFloat(aread.style.paddingTop)||0;
   const y=aread.scrollTop+el.getBoundingClientRect().top-aread.getBoundingClientRect().top-pt;aread.scrollTo({top:y,behavior:(now||calm)?"auto":"smooth"})}
 /* ajustes de leitura: paleta (escuro/claro e cores) e zoom, guardados no navegador */
-const actrl=$("actrl"),ZS=[1,1.15,1.3,1.5,1.75,2];let pref={m:"escuro",p:"menta",z:0};try{Object.assign(pref,JSON.parse(localStorage.getItem("ep-leitura")||"{}"))}catch(e){}
+const actrl=$("actrl"),ZMIN=1,ZMAX=1.5;let pref={m:"escuro",p:"menta",zf:1};try{Object.assign(pref,JSON.parse(localStorage.getItem("ep-leitura")||"{}"))}catch(e){}delete pref.z;
 function acApply(keep){let anchor=null,off=0;if(keep&&!aread.hidden){const pt=aread.getBoundingClientRect().top+(parseFloat(aread.style.paddingTop)||0);for(const b of aread.querySelectorAll(".ar-sec")){const r=b.getBoundingClientRect();if(r.bottom>pt){anchor=b;off=r.top-pt;break}}}
-  app.classList.toggle("claro",pref.m==="claro");app.dataset.pal=pref.p;pref.z=Math.max(0,Math.min(ZS.length-1,pref.z|0));app.style.setProperty("--z",ZS[pref.z]);$("zVal").textContent=Math.round(ZS[pref.z]*100)+"%";
+  app.classList.toggle("claro",pref.m==="claro");app.dataset.pal=pref.p;pref.zf=Math.round(Math.max(ZMIN,Math.min(ZMAX,+pref.zf||1))*100)/100;app.style.setProperty("--z",pref.zf);{const pc=Math.round(pref.zf*100),x=((pref.zf-ZMIN)/(ZMAX-ZMIN)*100)+"%";$("zVal").textContent=pc+"%";$("zVal").style.left=x;$("zMk").style.left=x;$("zSl").setAttribute("aria-valuenow",pc);$("zSl").setAttribute("aria-valuetext",pc+"%")}
   actrl.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===pref.m));actrl.querySelectorAll("[data-p]").forEach(b=>{b.classList.toggle("on",b.dataset.p===pref.p);b.setAttribute("aria-pressed",b.dataset.p===pref.p)});
   try{localStorage.setItem("ep-leitura",JSON.stringify(pref))}catch(e){}
   if(anchor){const pt=aread.getBoundingClientRect().top+(parseFloat(aread.style.paddingTop)||0);aread.scrollTop+=anchor.getBoundingClientRect().top-pt-off}}
 actrl.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{pref.m=b.dataset.m;acApply(true)}));
 actrl.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{pref.p=b.dataset.p;acApply(true)}));
-$("zMais").addEventListener("click",()=>{pref.z++;acApply(true)});$("zMenos").addEventListener("click",()=>{pref.z--;acApply(true)});
-addEventListener("keydown",e=>{if(aread.hidden||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="+"||e.key==="="){pref.z++;acApply(true)}else if(e.key==="-"){pref.z--;acApply(true)}});
+{const zs=$("zSl");let drag=false;const at=e=>{const r=zs.getBoundingClientRect();pref.zf=ZMIN+Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*(ZMAX-ZMIN);acApply(true)};
+  zs.addEventListener("pointerdown",e=>{drag=true;zs.setPointerCapture(e.pointerId);at(e);e.preventDefault()});zs.addEventListener("pointermove",e=>{if(drag)at(e)});zs.addEventListener("pointerup",()=>{drag=false});zs.addEventListener("pointercancel",()=>{drag=false});
+  zs.addEventListener("keydown",e=>{const d={ArrowRight:.01,ArrowUp:.01,ArrowLeft:-.01,ArrowDown:-.01,PageUp:.05,PageDown:-.05}[e.key];if(e.key==="Home")pref.zf=ZMIN;else if(e.key==="End")pref.zf=ZMAX;else if(d)pref.zf+=d;else return;e.preventDefault();e.stopPropagation();acApply(true)})}
+addEventListener("keydown",e=>{if(aread.hidden||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="+"||e.key==="="){pref.zf+=.05;acApply(true)}else if(e.key==="-"){pref.zf-=.05;acApply(true)}});
 function arSync(){if(aread.hidden)return;const rb=aread.getBoundingClientRect(),pt=Math.max((parseFloat(aread.style.paddingTop)||0)+rb.top+40,rb.top+rb.height*.4);let curA=null,curK=-1;
   aread.querySelectorAll(".ar-aula").forEach(sec=>{if(sec.getBoundingClientRect().top<=pt||!curA)curA=sec});
   curA.querySelectorAll(".ar-sec").forEach(b=>{if(b.getBoundingClientRect().top<=pt)curK=+b.dataset.k});
   if(aread.scrollTop+aread.clientHeight>=aread.scrollHeight-2){const all=aread.querySelectorAll(".ar-aula");curA=all[all.length-1];curK=CONTEUDO[curA.dataset.id].length-1}
   const a=byId(curA.dataset.id);if(a!==anAula){anFill(a);aula=a;homePos=AULAS.indexOf(a);history.replaceState(null,"","#aula-"+a.id);document.title=a.n+" "+a.t+" · Engenharia do Produto";crumbs()}
-  [...anRows.querySelectorAll("li.sub")].forEach((li,k)=>li.classList.toggle("cur",k===curK));
+  [...anRows.querySelectorAll("li.sub")].forEach((li,k)=>li.classList.toggle("cur",k===curK));anMark();
   aread.querySelectorAll(".ar-cover video").forEach(v=>{const r=v.getBoundingClientRect(),vis=r.bottom>0&&r.top<innerHeight;if(vis){if(!v.getAttribute("src"))v.src=v.dataset.src;if(v.paused&&!calm){const p=v.play();if(p)p.catch(()=>{})}}else if(!v.paused)v.pause()})}
 let arTgt=0,arPos=0,arAnim=0;
 function arWheel(e){if(small.matches)return;e.preventDefault();const max=aread.scrollHeight-aread.clientHeight;if(!arAnim){arPos=aread.scrollTop;arTgt=arPos}
