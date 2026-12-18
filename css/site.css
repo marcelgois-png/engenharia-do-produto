@@ -236,3 +236,13 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .x-row{column-gap:0}.x-row>div{padding-right:12px}.panel.info .x-row .full>*{padding-right:12px}
 .x-row>div.full{padding-right:0}
 #app.reading .hero video{filter:grayscale(.15) brightness(.55)}
+/* Caixas de verdade nas seções "info": painel transparente, cada caixa branca com o mesmo raio, vão transparente (vídeo aparece) */
+.panel.info{background:transparent;border-radius:0}
+.panel.info .p-top{border-radius:2.1px 2.1px 0 0}
+.panel.info.compact:not(.showmenu) .p-top{border-radius:2.1px}
+.panel.info .p-bot{background:var(--paper);border-radius:0 0 2.1px 2.1px}
+.panel.info .extra{border-top:0;margin-top:8px;background:transparent}
+.panel.info .x-row{background:var(--paper)}
+.panel.info .x-row:first-child,.panel.info .x-row.sep{border-radius:2.1px 2.1px 0 0}
+.panel.info .x-row.sep{border-top:0;margin-top:8px}
+.panel.info .x-row:last-child,.panel.info .x-row:has(+ .x-row.sep){border-bottom-left-radius:2.1px;border-bottom-right-radius:2.1px}
