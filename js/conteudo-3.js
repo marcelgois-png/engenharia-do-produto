@@ -53,37 +53,13 @@ ${LEG("Figura",18,"Visão geral do modelo de concepção de PA",107)}
 </div>`,
 
 /* 05.3 Princípios de concepção */
-`<h5>1 · Concepção centrada no valor para o usuário</h5>
-<p>O valor é criado pela empresa e percebido pelo usuário, num ciclo. Clique em cada passo.</p>
-<div class="ar-svg" data-svg>
-  <svg viewBox="0 0 640 210" role="img" aria-label="Ciclo de criação e percepção de valor">
-    <rect class="z" x="10" y="80" width="110" height="50" rx="2"/><text x="65" y="109" text-anchor="middle">Empresa</text>
-    <rect class="z" x="520" y="80" width="110" height="50" rx="2"/><text x="575" y="109" text-anchor="middle">Usuários</text>
-    <path class="c1 fl" d="M120,95 C220,20 420,20 520,95"/><path class="c2 fl" d="M520,115 C420,190 220,190 120,115"/>
-    <g data-i="Concepção da oferta: a empresa transforma o que sabe sobre o usuário numa proposta de valor, o conteúdo do produto."><rect class="z" x="170" y="20" width="130" height="34" rx="2"/><text x="235" y="41" text-anchor="middle">Concepção</text></g>
-    <g data-i="Comunicação da oferta: o produto chega a quem vai usar, com a promessa de valor que carrega."><rect class="z" x="340" y="20" width="130" height="34" rx="2"/><text x="405" y="41" text-anchor="middle">Comunicação</text></g>
-    <g data-i="Interação com a oferta: o usuário pesquisa, compra, usa, mantém e um dia substitui o produto. É aí que o valor é percebido."><rect class="z" x="340" y="156" width="130" height="34" rx="2"/><text x="405" y="177" text-anchor="middle">Interação</text></g>
-    <g data-i="Avaliação da oferta: o usuário julga o valor nas suas várias dimensões, e esse julgamento volta para a empresa."><rect class="z" x="170" y="156" width="130" height="34" rx="2"/><text x="235" y="177" text-anchor="middle">Avaliação</text></g>
-    <text class="lb tx1" x="320" y="78" text-anchor="middle">fluxo de criação de valor</text><text class="lb tx2" x="320" y="140" text-anchor="middle">valor percebido</text>
-  </svg>
-  <p class="ar-out" aria-live="polite">Clique num passo do ciclo.</p>
-</div>
-${LEG("Figura",19,"A dinâmica da criação e da percepção de valor",110)}
-<p>O usuário percebe valor em seis dimensões, que nascem do cruzamento de dois eixos: de um lado, o produto e o produto em uso; do outro, o usuário e as pessoas do seu entorno.</p>
-<table class="ar-tabela ar-tabela-ic ar-t13">
-  <thead><tr><th></th><th class="c-b">Produto</th><th class="c-m">Produto em uso</th></tr></thead>
-  <tbody>
-    <tr><th>Usuário</th><td><div>${IC("gema")}<span><b>Essência</b>: a natureza do produto, como qualidade, materiais e robustez</span></div><div>${IC("olho")}<span><b>Estética</b>: a percepção de beleza e de que algo é agradável</span></div></td><td><div>${IC("alvo")}<span><b>Utilidade</b>: o objetivo do produto, as funções técnicas que entrega</span></div><div>${IC("cursor")}<span><b>Usabilidade</b>: a facilidade de uso num dado contexto</span></div></td></tr>
-    <tr><th>Entorno do utilizador</th><td><div>${IC("retrato")}<span><b>Imagem</b>: como o usuário acha que será visto usando o produto</span></div></td><td><div>${IC("iguais")}<span><b>Inclusão</b>: a participação social que o produto torna possível</span></div></td></tr>
-  </tbody>
-</table>
-${LEG("Tabela",13,"Dimensões de valor de um PA aos olhos do PCD",116)}
+`<h5>Interação e avaliação de uma oferta de PA</h5>
+<p>Os princípios guiam o processo inteiro: orientam as decisões e servem de critério para avaliar os resultados. Para entendê-los, parta da dinâmica entre a empresa, que cria a proposição de valor, e os usuários, que a percebem. Clique nos passos e nas zonas dos três princípios.</p>
+${FIG(19)}
+<h5>1 · Concepção centrada no valor para o usuário</h5>
+<p>O primeiro princípio olha para o lado dos usuários: a interação com a oferta e a avaliação que eles fazem dela.</p>
+${FIG(20)}
 <p>A interação acontece antes, durante e depois do consumo, ora com o usuário ativo, ora reagindo.</p>
-<div class="ar-barras">
-  <div class="r">Antes · reativa<div class="t"><i style="left:0;width:33%"></i></div></div>
-  <div class="r">Durante · ativa<div class="t"><i style="left:33%;width:34%"></i></div></div>
-  <div class="r">Após · reativa<div class="t"><i style="left:67%;width:33%"></i></div></div>
-</div>
 <table class="ar-tabela">
   <thead><tr><th>Situações de interação</th><th class="c-b">O que acontece</th><th class="c-m">Tipo de interação</th></tr></thead>
   <tbody>
@@ -93,20 +69,28 @@ ${LEG("Tabela",13,"Dimensões de valor de um PA aos olhos do PCD",116)}
   </tbody>
 </table>
 ${LEG("Tabela",12,"Interação entre a PCD e o PA",113)}
+<p>O usuário percebe valor em seis dimensões, que nascem do cruzamento de dois eixos: de um lado, o produto e o produto em uso; do outro, o usuário e as pessoas do seu entorno.</p>
+<table class="ar-tabela ar-tabela-ic ar-t13">
+  <thead><tr><th></th><th class="c-b">Produto</th><th class="c-m">Produto em uso</th></tr></thead>
+  <tbody>
+    <tr><th>Usuário</th><td><div>${IC("gema")}<span><b>Essência</b>: a natureza do produto, como qualidade, materiais e robustez</span></div><div>${IC("olho")}<span><b>Estética</b>: a percepção de beleza e de que algo é agradável</span></div></td><td><div>${IC("alvo")}<span><b>Utilidade</b>: o objetivo do produto, as funções técnicas que entrega</span></div><div>${IC("cursor")}<span><b>Usabilidade</b>: a facilidade de uso num dado contexto</span></div></td></tr>
+    <tr><th>Entorno do utilizador</th><td><div>${IC("retrato")}<span><b>Imagem</b>: como o usuário acha que será visto usando o produto</span></div></td><td><div>${IC("iguais")}<span><b>Inclusão</b>: a participação social que o produto torna possível</span></div></td></tr>
+  </tbody>
+</table>
+${LEG("Tabela",13,"Dimensões de valor de um PA aos olhos do PCD",116)}
+<p>O juízo de valor muda ao longo das interações, e cada produto, uso e ambiente tem a sua dinâmica. O caso abaixo é hipotético: mostra em que situações cada dimensão é percebida.</p>
+${FIG(21)}
 <h5>2 · Exploração simultânea de alternativas</h5>
-<p>Em vez de apostar cedo numa ideia, a equipe mantém várias soluções vivas e as faz convergir. Clique em cada passo da convergência.</p>
-<div data-abas>
-  <div class="ar-abas">
-    <button type="button" class="on" data-i="Superfície de soluções: a lista de soluções disponíveis que atendem à definição de valor."><b>01</b>Superfície</button>
-    <button type="button" data-i="Interseção: as soluções que atendem a várias dimensões de valor ao mesmo tempo."><b>02</b>Interseção</button>
-    <button type="button" data-i="Ampliação das interseções: ajustar a estrutura do produto para que mais soluções possam ser desenvolvidas em paralelo."><b>03</b>Ampliação</button>
-    <button type="button" data-i="Convergência: as opções se sobrepõem cada vez menos, por eliminação ou por fusão."><b>04</b>Convergência</button>
-    <button type="button" data-i="Solução final: resultado de uma evolução de soluções feitas em paralelo, e não de uma escolha precoce."><b>05</b>Solução final</button>
-  </div>
-  <p class="ar-out" aria-live="polite"></p>
-</div>
-<h5>3 · Padronização de produto e processo</h5>
-<p>Produtos de grupos diferentes compartilham funções e elementos de construção. Padronizar permite personalizar sem perder escala. A personalização pode mexer no estilo (gostos e traços do grupo do usuário), no conforto (dimensões e capacidades físicas e cognitivas) ou na função (mudanças técnicas para necessidades específicas). E pode acontecer em oito níveis, do produto feito sob projeto ao totalmente padronizado.</p>
+<p>O segundo princípio olha para o lado da empresa. Comparando o que ela oferece, o que os concorrentes oferecem e o valor identificado nos usuários, aparecem três lacunas.</p>
+${FIG(22)}
+<p>Em vez de apostar cedo numa ideia, a equipe mantém várias soluções vivas e as faz convergir.</p>
+${FIG(23)}
+<h5>3 · Padronização do produto e do processo</h5>
+<p>O terceiro princípio tem dois eixos: padronizar o processo de desenvolvimento e padronizar aspectos do produto, para personalizar sem perder escala.</p>
+${FIG(24)}
+<p>Produtos de grupos diferentes compartilham funções e elementos de construção: é o lado esquerdo da figura. Do lado direito, a oferta é composta pelo ajuste entre três tipos de personalização (estilo, conforto e função) e os níveis em que cada um acontece.</p>
+${FIG(25)}
+<p>Os oito níveis vão do produto feito sob projeto ao totalmente padronizado. Clique em cada um.</p>
 <div data-abas>
   <div class="ar-abas ar-espectro">
     <button type="button" data-i="Projeto: o produto é projetado para o cliente."><b>1</b>Projeto</button>
@@ -122,21 +106,10 @@ ${LEG("Tabela",12,"Interação entre a PCD e o PA",113)}
 </div>`,
 
 /* 05.4 Atividades de transição */
-`<p>Entre uma etapa e outra, o trabalho muda de mãos. Mesmo quando a equipe é a mesma, vale tratar a passagem como uma entrega formal, com cinco atividades. Clique em cada uma.</p>
-<div class="ar-svg" data-svg>
-  <svg viewBox="0 0 640 200" role="img" aria-label="Atividades de transição entre duas etapas">
-    <text class="lb" x="150" y="14" text-anchor="middle">Equipe da etapa i</text><text class="lb" x="490" y="14" text-anchor="middle">Equipe da etapa ii</text>
-    <line class="ln" x1="320" y1="10" x2="320" y2="195" stroke-dasharray="3 4"/>
-    <g data-i="Documentar e comunicar: registrar o que a etapa produziu e apresentar para quem continua."><rect class="z" x="40" y="30" width="220" height="40" rx="2"/><text x="150" y="54" text-anchor="middle">1 · Documentar e comunicar</text></g>
-    <g data-i="Avaliar resultados: conferir se a etapa respondeu às perguntas que devia responder."><rect class="z" x="40" y="85" width="220" height="40" rx="2"/><text x="150" y="109" text-anchor="middle">2 · Avaliar resultados</text></g>
-    <g data-i="Documentar lições aprendidas: o que funcionou, o que não funcionou e o que mudar da próxima vez."><rect class="z" x="40" y="140" width="220" height="40" rx="2"/><text x="150" y="164" text-anchor="middle">3 · Lições aprendidas</text></g>
-    <g data-i="Estudar documentos: a equipe seguinte lê tudo antes de começar, para não refazer nem perder decisões."><rect class="z" x="380" y="55" width="220" height="40" rx="2"/><text x="490" y="79" text-anchor="middle">4 · Estudar documentos</text></g>
-    <g data-i="Planejar atividades: com o que recebeu, a nova equipe planeja a sua etapa."><rect class="z" x="380" y="115" width="220" height="40" rx="2"/><text x="490" y="139" text-anchor="middle">5 · Planejar a etapa ii</text></g>
-    <path class="c1 fl" d="M260,105 C320,105 320,75 380,75" />
-  </svg>
-  <p class="ar-out" aria-live="polite">Clique numa atividade.</p>
-</div>
-${LEG("Figura",27,"As atividades de transição e equipe de concepção",133)}
+`<p>Entre uma etapa e outra, o trabalho muda de mãos. Mesmo quando a equipe é a mesma, vale tratar a passagem como uma entrega formal, com cinco atividades, que ficam na interface entre as etapas.</p>
+${FIG(26)}
+<p>Cada atividade tem os seus responsáveis. As equipes das duas etapas se encontram nas atividades 2, 3 e 4.</p>
+${FIG(27)}
 <p>No projeto da disciplina, essas transições coincidem com as entregas E0 a E3: cada entrega documenta a etapa e abre a seguinte.</p>`
 ],
 
