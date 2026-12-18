@@ -184,7 +184,16 @@ function arBuild(){if(arBuilt)return;arBuilt=true;const L=arAulas();L.forEach((a
     CONTEUDO[a.id].forEach((html,k)=>{const b=document.createElement("div");b.className="ar-sec";b.dataset.k=k;const h=document.createElement("h3");const sn=document.createElement("span");sn.textContent=a.n+"."+(k+1);h.append(sn,document.createTextNode(a.topicos[k]||""));b.appendChild(h);const c=document.createElement("div");c.className="ar-txt";c.innerHTML=html;b.appendChild(c);sec.appendChild(b)});
     aread.appendChild(sec)});
   const nx=AULAS[AULAS.indexOf(L[L.length-1])+1];if(nx){const f=document.createElement("a");f.className="ar-next";f.href="#aula-"+nx.id;f.innerHTML="<span>Próxima aula</span>";const t=document.createElement("b");t.textContent=nx.n+" "+nx.t;f.appendChild(t);aread.appendChild(f)}
-  aread.addEventListener("scroll",arSync,{passive:true});aread.addEventListener("wheel",arWheel,{passive:false});anav.addEventListener("wheel",e=>{if(!aread.hidden)arWheel(e)},{passive:false})}
+  arInter(aread);aread.addEventListener("scroll",arSync,{passive:true});aread.addEventListener("wheel",arWheel,{passive:false});anav.addEventListener("wheel",e=>{if(!aread.hidden)arWheel(e)},{passive:false})}
+/* figuras interativas das aulas */
+function arInter(root){
+  root.querySelectorAll("[data-tl]").forEach(tl=>{tl.querySelectorAll(".tl-f button").forEach(b=>b.addEventListener("click",()=>{tl.querySelectorAll(".tl-f button").forEach(x=>x.classList.toggle("on",x===b));const f=b.dataset.f;
+    tl.querySelectorAll("ol>li").forEach(li=>li.classList.toggle("dim",!!f&&!((li.dataset.t||"").split(" ").includes(f))))}))});
+  root.querySelectorAll("[data-fluxo]").forEach(fx=>{const out=fx.querySelector(".ar-fluxo-i");fx.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{fx.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));out.textContent=b.dataset.i}))});
+  root.querySelectorAll("[data-sps]").forEach(sp=>{const out=sp.querySelector(".sps-i"),dot=sp.querySelector(".sps-dot");const set=b=>{sp.querySelectorAll(".sps-c").forEach(x=>x.classList.toggle("on",x===b));out.textContent=b.dataset.i;dot.style.left=b.dataset.x+"%"};
+    sp.querySelectorAll(".sps-c").forEach(b=>{b.addEventListener("click",()=>set(b));b.addEventListener("mouseenter",()=>set(b))});set(sp.querySelector(".sps-c.on"))});
+  root.querySelectorAll("[data-venn]").forEach(vn=>{const out=vn.querySelector(".venn-i");vn.querySelectorAll("g[data-g]").forEach(g=>{g.setAttribute("tabindex","0");g.setAttribute("role","button");const go=()=>{vn.querySelectorAll("g[data-g]").forEach(x=>x.classList.toggle("on",x===g));out.textContent=g.dataset.i};g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})})});
+  root.querySelectorAll("[data-und]").forEach(u=>{const out=u.querySelector(".ar-und-i"),d=out.textContent;u.querySelectorAll(".bar span").forEach(sp=>{sp.addEventListener("mouseenter",()=>{out.textContent=sp.dataset.i;sp.classList.add("on")});sp.addEventListener("mouseleave",()=>{out.textContent=d;sp.classList.remove("on")})})})}
 function arShow(a){arBuild();aread.hidden=false;app.classList.add("lendo");arCur=-1;arTopPad();requestAnimationFrame(()=>{arGo(a,-1,true);arSync()})}
 function arHide(){aread.hidden=true;app.classList.remove("lendo");aread.querySelectorAll("video").forEach(v=>v.pause())}
 function arTopPad(){aread.style.paddingTop=Math.round(panel.getBoundingClientRect().bottom-app.getBoundingClientRect().top+22)+"px"}
