@@ -121,9 +121,10 @@ const FRASES = {
 
 // Vídeos da página inicial (Pexels, licença livre). Tocam em sequência, em silêncio.
 const VIDEOS_INICIO = [
-  {src:"https://videos.pexels.com/video-files/4941558/4941558-hd_1280_720_50fps.mp4", autor:"Tima Miroshnichenko", link:"https://www.pexels.com/video/4941558/", tema:"Projeto"},
+  {src:"https://videos.pexels.com/video-files/17807161/17807161-hd_720_1280_60fps.mp4", autor:"hello aesthe", link:"https://www.pexels.com/video/17807161/", tema:"Esboço"},
+  {src:"https://videos.pexels.com/video-files/7504609/7504609-hd_1366_720_25fps.mp4", autor:"cottonbro studio", link:"https://www.pexels.com/video/7504609/", tema:"Projeto em CAD"},
+  {src:"https://videos.pexels.com/video-files/6719647/6719647-hd_1280_720_25fps.mp4", autor:"Tima Miroshnichenko", link:"https://www.pexels.com/video/6719647/", tema:"Modelo em argila"},
   {src:"https://videos.pexels.com/video-files/19378586/19378586-hd_1280_720_25fps.mp4", autor:"Jakub Zerdzicki", link:"https://www.pexels.com/video/19378586/", tema:"Impressão 3D"},
   {src:"https://videos.pexels.com/video-files/40911925/17490185_1280_720_24fps.mp4", autor:"Cemrecan Yurtman", link:"https://www.pexels.com/video/40911925/", tema:"Impressão 3D"},
-  {src:"https://videos.pexels.com/video-files/31474685/13420518_1280_720_30fps.mp4", autor:"Allan González", link:"https://www.pexels.com/video/31474685/", tema:"Fabricação"},
-  {src:"https://videos.pexels.com/video-files/41392999/17748251_1280_720_25fps.mp4", autor:"Aman Bakshi", link:"https://www.pexels.com/video/41392999/", tema:"Ensaios"}
+  {src:"https://videos.pexels.com/video-files/9033891/9033891-hd_1280_720_24fps.mp4", autor:"Daniel Smyth", link:"https://www.pexels.com/video/9033891/", tema:"Usinagem"}
 ];
