@@ -1,0 +1,197 @@
+/* Aulas 08 (Produtos concorrentes), 09 (Contexto de utilização) e 10 (Funções técnicas).
+   Texto escrito para o site a partir dos slides do professor; figuras redesenhadas. */
+Object.assign(CONTEUDO, {
+
+"07": [
+/* 08.1 Pesquisa de produtos concorrentes */
+`<p>Analisar os produtos que já existem serve para encontrar as interseções entre o que o mercado oferece e as plataformas propostas pela equipe. O que os concorrentes ensinam, tanto no que acertam quanto no que erram, entra direto no projeto.</p>
+<p>A pesquisa seleciona produtos e registra tudo o que for possível sobre eles: diagramas, patentes, manuais, fotos. Alguns produtos podem ser comprados e desmontados, a engenharia reversa. No estudo de caso, um produto só entrava na lista se trouxesse alguma novidade em relação aos já escolhidos.</p>
+<table class="ar-tabela">
+  <thead><tr><th>Onde procurar</th><th class="c-b">Fonte</th><th class="c-s">O que oferece</th></tr></thead>
+  <tbody>
+    <tr><th>Catálogos de produtos assistivos</th><td><a href="https://www.eastin.eu/" target="_blank" rel="noopener">EASTIN</a>, <a href="https://hmi-basen.dk/en/" target="_blank" rel="noopener">Hjælpemiddelbasen</a>, <a href="https://www.rehadat-hilfsmittel.de/" target="_blank" rel="noopener">REHADAT</a></td><td>Produtos organizados pela ISO 9999, com fabricante e descrição</td></tr>
+    <tr><th>Bases de patentes</th><td><a href="https://busca.inpi.gov.br/pePI/" target="_blank" rel="noopener">INPI</a>, <a href="https://worldwide.espacenet.com/" target="_blank" rel="noopener">Espacenet</a>, <a href="https://patents.google.com/" target="_blank" rel="noopener">Google Patents</a></td><td>Desenhos, reivindicações e o que ainda está protegido</td></tr>
+    <tr><th>Mercado</th><td>Lojas, fabricantes, manuais de uso</td><td>Preços, variações e o que o usuário realmente encontra</td></tr>
+  </tbody>
+</table>
+<p>Uma patente é um título temporário de propriedade sobre uma invenção ou um modelo de utilidade, dado pelo Estado. Ela mostra soluções técnicas detalhadas e avisa o que não pode ser copiado. Veja a aula <a href="#aula-01b">02 Inovação</a> para prazos e requisitos.</p>`,
+
+/* 08.2 Organização dos produtos selecionados */
+`<p>Os produtos selecionados são organizados por critérios definidos pelo projeto. No estudo de caso, o critério foi a própria ISO 9999. Foram reunidos 200 dispositivos de auxílio à marcha e acessórios.</p>
+<div class="ar-hbar">
+  <div class="r"><span>Acessórios</span><i style="width:100%"></i><b>127</b></div>
+  <div class="r"><span>Manipulados por 1 braço</span><i style="width:37%"></i><b>47</b></div>
+  <div class="r sub"><span>Bengalas</span><i style="width:25%"></i><b>32</b></div>
+  <div class="r sub"><span>Muletas</span><i style="width:12%"></i><b>15</b></div>
+  <div class="r"><span>Manipulados por 2 braços</span><i style="width:20%"></i><b>26</b></div>
+  <div class="r sub"><span>Cadeiras de marcha</span><i style="width:8%"></i><b>10</b></div>
+  <div class="r sub"><span>Quadros de marcha</span><i style="width:5.5%"></i><b>7</b></div>
+  <div class="r sub"><span>Andadores</span><i style="width:4.7%"></i><b>6</b></div>
+  <div class="r sub"><span>Mesas de marcha</span><i style="width:2.4%"></i><b>3</b></div>
+</div>
+<p>O número de acessórios chama a atenção: os usuários completam o produto com o que ele não oferece. Cada tipo de acessório é uma pista de função que falta.</p>`,
+
+/* 08.3 Decomposição estrutural */
+`<p>A decomposição estrutural revela como os produtos são construídos: arquiteturas, inovações e soluções. Ela tem três passos. Clique em cada um.</p>
+<div data-abas>
+  <div class="ar-abas">
+    <button type="button" class="on" data-i="Decompor: dividir cada produto em sistemas, subsistemas, elementos e peças. Cada nível pode ser responsabilidade de uma equipe de projeto diferente."><b>01</b>Decompor</button>
+    <button type="button" data-i="Documentar as interações: para cada par de elementos, registrar se a relação é espacial, de energia, de informação ou de material, e quão importante ela é, de +2 a −2."><b>02</b>Documentar interações</button>
+    <button type="button" data-i="Reagrupar em módulos: juntar elementos de vários produtos segundo critérios da equipe, refinando famílias e plataformas."><b>03</b>Reagrupar em módulos</button>
+  </div>
+  <p class="ar-out" aria-live="polite"></p>
+</div>
+<p>Exemplo: uma bengala com assento, decomposta e com as interações entre os elementos.</p>
+<table class="ar-tabela ar-dsm">
+  <thead><tr><th></th><th class="c-b">Punho</th><th class="c-b">Assento</th><th class="c-m">Estrutura</th><th class="c-m">Ajuste de altura</th><th class="c-s">Ponteira</th></tr></thead>
+  <tbody>
+    <tr><th>Punho</th><td class="d"></td><td class="v1">+1</td><td class="v2">+2</td><td>0</td><td>0</td></tr>
+    <tr><th>Assento</th><td class="v1">+1</td><td class="d"></td><td class="v2">+2</td><td class="vm1">−1</td><td>0</td></tr>
+    <tr><th>Estrutura</th><td class="v2">+2</td><td class="v2">+2</td><td class="d"></td><td class="v2">+2</td><td class="v2">+2</td></tr>
+    <tr><th>Ajuste de altura</th><td>0</td><td class="vm1">−1</td><td class="v2">+2</td><td class="d"></td><td>0</td></tr>
+    <tr><th>Ponteira</th><td>0</td><td>0</td><td class="v2">+2</td><td>0</td><td class="d"></td></tr>
+  </tbody>
+</table>
+<ul class="ar-escala"><li class="v2">+2 necessária</li><li class="v1">+1 desejada</li><li>0 indiferente</li><li class="vm1">−1 indesejável</li><li class="vm2">−2 prejudicial</li></ul>
+<p>Repetindo a decomposição para todos os produtos, a equipe chegou a uma estrutura genérica para a família. Destaque cada nível.</p>
+<div class="ar-eap" data-modo>
+  <div class="ar-modos">
+    <button type="button" class="on" data-m="tudo" data-i="A estrutura genérica dos dispositivos de auxílio à marcha.">Tudo</button>
+    <button type="button" data-m="ent" data-i="Os quatro grandes sistemas.">Sistemas</button>
+    <button type="button" data-m="ati" data-i="Os elementos de cada sistema.">Elementos</button>
+  </div>
+  <ul><li><span>Dispositivo de auxílio à marcha</span><ul>
+    <li class="l1"><span>1 · Corpo do produto</span><ul><li class="l3"><span>Estrutura</span></li><li class="l3"><span>Conexões da estrutura</span></li></ul></li>
+    <li class="l1"><span>2 · Suporte ao usuário</span><ul><li class="l3"><span>Elemento de manipulação</span></li><li class="l3"><span>Suporte adicional</span></li><li class="l3"><span>Outros apoios</span></li></ul></li>
+    <li class="l1"><span>3 · Contato com o solo</span><ul><li class="l3"><span>Elemento de contato</span></li><li class="l3"><span>Contato complementar</span></li></ul></li>
+    <li class="l1"><span>4 · Elementos adicionais</span><ul><li class="l3"><span>Iluminação e segurança</span></li><li class="l3"><span>Carregar objetos</span></li><li class="l3"><span>Guardar o produto</span></li></ul></li>
+  </ul></li></ul>
+  <p class="ar-out" aria-live="polite"></p>
+</div>`,
+
+/* 08.4 Análise dos produtos selecionados */
+`<p>Com tudo organizado, a equipe analisa o conjunto dos produtos, não cada um isolado. Quatro critérios guiam a análise. Clique em cada um.</p>
+<div data-abas>
+  <div class="ar-abas">
+    <button type="button" class="on" data-i="Fatores de aceitação e de abandono: que atributos dos produtos atuais favorecem o uso contínuo, e quais levam ao abandono? (Veja a aula 01.)"><b>01</b>Aceitação e abandono</button>
+    <button type="button" data-i="Personalização: que tipos (estilo, conforto, função) e que níveis de personalização os produtos oferecem hoje?"><b>02</b>Personalização</button>
+    <button type="button" data-i="Composição arquitetural: como os produtos estão divididos em módulos e que elementos se repetem entre eles."><b>03</b>Arquitetura</button>
+    <button type="button" data-i="Complexidade: quantas peças, quantas interações e quantas operações de ajuste cada produto exige."><b>04</b>Complexidade</button>
+  </div>
+  <p class="ar-out" aria-live="polite"></p>
+</div>
+<p>No estudo de caso, uma das análises cruzou os produtos com os tipos de personalização disponíveis. Quase toda a oferta personalizava o conforto, quase sempre pelo ajuste de altura. Estilo e função eram raros, e é aí que surgem as oportunidades.</p>
+<p>As saídas da atividade são duas: melhorias possíveis para os produtos atuais e uma análise da arquitetura e da personalização que alimenta a etapa de definição.</p>`
+],
+
+"08": [
+/* 09.1 Ambiente e modificações */
+`<p>O contexto de utilização completa o que se sabe sobre os usuários: são as variáveis à volta que podem mudar o desempenho do produto. Ele tem uma parte tangível e outra intangível, cada uma com duas dimensões. Clique em cada uma.</p>
+<div class="ar-svg" data-svg>
+  <svg viewBox="0 0 640 270" role="img" aria-label="Dimensões do contexto de utilização em volta da pessoa e do produto">
+    <g data-i="Ambiente e modificações: o ambiente natural ou modificado pelo homem que influencia o uso do produto."><rect class="z" x="20" y="10" width="290" height="110" rx="2"/><text x="40" y="34">Ambiente e modificações</text><text class="lb tx1" x="40" y="52">tangível</text></g>
+    <g data-i="Produtos e tecnologia: os outros produtos presentes no dia a dia da pessoa, do ônibus ao celular."><rect class="z" x="330" y="10" width="290" height="110" rx="2"/><text x="600" y="34" text-anchor="end">Produtos e tecnologia</text><text class="lb tx1" x="600" y="52" text-anchor="end">tangível</text></g>
+    <g data-i="Relações e atitudes: quem está por perto, o apoio e o afeto que a pessoa recebe."><rect class="z" x="20" y="140" width="290" height="110" rx="2"/><text class="lb tx2" x="40" y="218">intangível</text><text x="40" y="236">Relações e atitudes</text></g>
+    <g data-i="Serviços e políticas: o lugar da pessoa com deficiência nas políticas públicas feitas por ela e para ela."><rect class="z" x="330" y="140" width="290" height="110" rx="2"/><text class="lb tx2" x="600" y="218" text-anchor="end">intangível</text><text x="600" y="236" text-anchor="end">Serviços e políticas</text></g>
+    <rect class="nucleo" x="200" y="85" width="240" height="100" rx="2"/>
+    <text x="320" y="117" text-anchor="middle">Pessoa com deficiência</text><text class="tx1" x="320" y="140" text-anchor="middle">Produto assistivo</text><text class="lb" x="320" y="163" text-anchor="middle">Atividades e participação</text>
+      </svg>
+  <p class="ar-out" aria-live="polite">Clique numa dimensão.</p>
+</div>
+<p><b>Ambiente e modificações</b> são os elementos naturais ou construídos que afetam o uso do produto:</p>
+<ul class="ar-chips"><li>Mudanças ao longo do tempo</li><li>Clima e poluição</li><li>Eventos naturais</li><li>Flora e fauna</li><li>Geografia física</li><li>Luz, som e vibração</li><li>População local</li></ul>
+<p>Para um projeto em João Pessoa, por exemplo: calor e umidade, chuva concentrada entre abril e julho, maresia perto da orla, calçadas irregulares e ladeiras entre a cidade alta e a cidade baixa.</p>`,
+
+/* 09.2 Produtos e tecnologia */
+`<p><b>Produtos e tecnologia</b> são os objetos, naturais ou fabricados, que a pessoa encontra no seu ambiente imediato e com os quais o produto assistivo vai conviver:</p>
+<ul class="ar-chips"><li>Planejamento urbano</li><li>Edifícios públicos e privados</li><li>Comunicação</li><li>Consumo pessoal e patrimônio</li><li>Cultura, lazer e emprego</li><li>Material de ensino</li><li>Mobilidade e transporte</li></ul>
+<p>Perguntas para o projeto:</p>
+<ol class="ar-rank">
+  <li><span>01</span>O produto cabe no ônibus, no carro e no elevador que a pessoa usa?</li>
+  <li><span>02</span>Funciona nas portas, rampas e banheiros dos lugares que ela frequenta?</li>
+  <li><span>03</span>Conversa com o celular e com outros produtos que ela já tem?</li>
+  <li><span>04</span>Onde fica guardado em casa, no trabalho e na escola?</li>
+</ol>`,
+
+/* 09.3 Relações e atitudes */
+`<p><b>Relações e atitudes</b> dizem respeito às pessoas presentes na vida de quem usa o produto, e ao apoio e afeto que oferecem: família, amigos, colegas, cuidadores, profissionais de saúde, desconhecidos na rua.</p>
+<div data-abas>
+  <div class="ar-abas">
+    <button type="button" class="on" data-i="Família e cuidadores: muitas vezes ajudam a montar, ajustar e transportar o produto. O projeto deve servir a eles também."><b>01</b>Família e cuidadores</button>
+    <button type="button" data-i="Amigos e colegas: a opinião deles pesa na aceitação do produto, como se viu nas causas de abandono."><b>02</b>Amigos e colegas</button>
+    <button type="button" data-i="Profissionais: prescrevem, treinam e acompanham o uso. Precisam entender o produto rapidamente."><b>03</b>Profissionais</button>
+    <button type="button" data-i="Desconhecidos: olhares e atitudes na rua influenciam a imagem que a pessoa tem de si usando o produto."><b>04</b>Desconhecidos</button>
+  </div>
+  <p class="ar-out" aria-live="polite"></p>
+</div>`,
+
+/* 09.4 Serviços e políticas */
+`<p><b>Serviços e políticas</b> mostram o lugar da pessoa com deficiência nas políticas públicas feitas por ela e para ela:</p>
+<ul class="ar-chips"><li>Arquitetura e habitação</li><li>Associações e ajuda mútua</li><li>Comunicação e mídia</li><li>Economia, educação e emprego</li><li>Espaços ao ar livre</li><li>Apoio à vida na cidade</li><li>Saúde</li></ul>
+<p>No estudo de caso, a equipe olhou para Grenoble, na França, e para os serviços de acessibilidade da prefeitura. No Brasil, vale saber como o produto chega pelo SUS (concessão de órteses, próteses e meios auxiliares de locomoção), que associações atuam na cidade e que programas de crédito e de isenção existem para tecnologia assistiva.</p>
+<p>As saídas da atividade são os aspectos tangíveis e intangíveis do contexto, que entram como requisitos na etapa de definição.</p>`
+],
+
+"09": [
+/* 10.1 Análise dos requisitos do produto */
+`<p>A etapa de definição determina os conceitos alternativos do produto a partir do que foi organizado na descoberta. Quatro perguntas guiam a etapa: qual é o conceito de base e seus atributos? Como será a arquitetura e suas variantes? Que componentes serão compartilhados? Como serão a forma e o desenho industrial?</p>
+<p>A etapa começa pelas funções técnicas. Função é o que um elemento do produto faz, por ação do usuário ou de forma passiva. A análise dos requisitos junta tudo o que a descoberta produziu e entrega um modelo técnico do produto.</p>
+<div class="ar-svg" data-svg>
+  <svg viewBox="0 0 640 200" role="img" aria-label="Entradas e saída da modelagem funcional">
+    <path class="c1" d="M200,30 C260,30 260,100 330,100 M200,77 C260,77 260,100 330,100 M200,123 C260,123 260,100 330,100 M200,170 C260,170 260,100 330,100"/>
+    <g data-i="Famílias e plataformas: definem o espaço de produtos em que a solução vai se encaixar."><rect class="z" x="0" y="12" width="200" height="36" rx="2"/><text x="100" y="34" text-anchor="middle">Família e plataforma</text></g>
+    <g data-i="Estrutura genérica: os sistemas e elementos que a família costuma ter, vindos da decomposição dos concorrentes."><rect class="z" x="0" y="59" width="200" height="36" rx="2"/><text x="100" y="81" text-anchor="middle">Estrutura genérica</text></g>
+    <g data-i="Dimensões de valor: essência, estética, utilidade, utilizabilidade, imagem e inclusão, vindas da caracterização dos usuários."><rect class="z" x="0" y="105" width="200" height="36" rx="2"/><text x="100" y="127" text-anchor="middle">Dimensões de valor</text></g>
+    <g data-i="Contexto tangível: ambiente, produtos e tecnologias em volta do uso."><rect class="z" x="0" y="152" width="200" height="36" rx="2"/><text x="100" y="174" text-anchor="middle">Contexto tangível</text></g>
+    <g data-i="Modelo técnico: as funções de transformação, adicionais e estruturais do produto, prontas para gerar alternativas."><rect class="z" x="330" y="76" width="160" height="48" rx="2"/><text x="410" y="104" text-anchor="middle">Modelo técnico</text></g>
+    <path class="ln" d="M490,100 L560,100"/><rect class="z" x="560" y="80" width="80" height="40" rx="2"/><text class="lb" x="600" y="104" text-anchor="middle">Definição</text>
+  </svg>
+  <p class="ar-out" aria-live="polite">Clique numa entrada.</p>
+</div>
+<p>As funções técnicas se dividem em três tipos, encaixados uns nos outros. Clique em cada camada, com o exemplo dos dispositivos de auxílio à marcha.</p>
+<div class="ar-svg" data-svg>
+  <svg viewBox="0 0 640 260" role="img" aria-label="Camadas das funções técnicas">
+    <g data-i="Funções estruturais: o recipiente das outras funções, que dá estabilidade e solidez. Nos auxílios de marcha: a estrutura e o ajuste de altura."><rect class="z" x="10" y="10" width="620" height="240" rx="2"/><text x="30" y="36">Estruturais</text></g>
+    <g data-i="Funções adicionais: dão suporte à transformação, na interação com o usuário e nas entradas de energia e informação. Nos auxílios de marcha: empunhadura adequada, aderência ao solo, controle do dispositivo e retorno de informação."><rect class="z" x="90" y="55" width="460" height="160" rx="2"/><text x="110" y="81">Adicionais</text></g>
+    <g data-i="Funções de transformação: a razão de existir do produto. Nos auxílios de marcha: mudar ou manter a posição do corpo e andar com equilíbrio em lugares diferentes, por meio da base de apoio e da descarga de peso."><rect class="z" x="190" y="100" width="260" height="80" rx="2"/><text x="320" y="145" text-anchor="middle">Transformação</text></g>
+  </svg>
+  <p class="ar-out" aria-live="polite">Clique numa camada.</p>
+</div>`,
+
+/* 10.2 Funções de transformação */
+`<p>As funções de transformação, ou centrais, são os motivos que levaram a equipe a projetar o produto. A transformação pode ser de dois tipos.</p>
+<div class="ar-par">
+  <div><span>A</span><h5>Da condição do usuário</h5><p>O produto muda a situação da pessoa: ela passa a andar, alcançar, enxergar, comunicar.</p></div>
+  <div><span>B</span><h5>De energia ou informação</h5><p>O produto converte energia ou informação: um motor que empurra, um sensor que avisa.</p></div>
+</div>
+<p>No caso dos auxílios de marcha, a transformação é da condição do usuário:</p>
+<table class="ar-tabela">
+  <thead><tr><th>Função</th><th class="c-b">Como o produto entrega</th></tr></thead>
+  <tbody>
+    <tr><th>Mudar ou manter a posição do corpo</th><td>Apoio para levantar, sentar e ficar de pé</td></tr>
+    <tr><th>Andar com equilíbrio em lugares diferentes</th><td>Base de apoio maior que a dos pés</td></tr>
+    <tr><th>Reduzir a carga nas pernas</th><td>Descarga de peso pelos braços</td></tr>
+  </tbody>
+</table>`,
+
+/* 10.3 Funções adicionais */
+`<p>As funções adicionais dão suporte à transformação. Elas aparecem na interação com o usuário e nas entradas de energia ou de informação. Clique em cada tipo.</p>
+<div data-abas>
+  <div class="ar-abas">
+    <button type="button" class="on" data-i="Fonte de energia: bateria, mola, o próprio corpo do usuário."><b>01</b>Energia</button>
+    <button type="button" data-i="Controle e ajuste: regular altura, velocidade, rigidez."><b>02</b>Controle e ajuste</button>
+    <button type="button" data-i="Interface de comunicação: mostrar o estado do produto e receber comandos."><b>03</b>Comunicação</button>
+    <button type="button" data-i="Elementos de manuseio: punhos, alças e apoios por onde o corpo toca o produto."><b>04</b>Manuseio</button>
+  </div>
+  <p class="ar-out" aria-live="polite"></p>
+</div>
+<p>Nos auxílios de marcha, as funções adicionais são a empunhadura adequada, a aderência ao solo, o controle do dispositivo com retorno de informação ao usuário e a possibilidade de estender os braços com conforto.</p>
+<p>As funções adicionais ligam a parte técnica à pessoa. Do lado de dentro estão os mecanismos internos; do lado de fora, os dispositivos de informação e de controle, que precisam respeitar as capacidades sensoriais, cognitivas e motoras de quem usa. É a ponte para a próxima aula, sobre as funções de interação.</p>`,
+
+/* 10.4 Funções estruturais */
+`<p>As funções estruturais garantem a estabilidade e a solidez do produto. São o recipiente das funções de transformação e das adicionais, e também influenciam a interação, pela estética e pela ergonomia.</p>
+<ul class="ar-chips"><li>Chassi</li><li>Caixa ou moldura</li><li>Qualquer arranjo que organize as outras funções</li></ul>
+<p>Nos auxílios de marcha, as funções estruturais são a própria estrutura (haste ou quadro) e o ajuste de altura. Como vimos na matriz de plataformas, é na estrutura que se decide o que pode ser compartilhado entre bengalas, muletas e andadores.</p>
+<p>Ao final da modelagem funcional, a equipe tem o modelo técnico completo: as três camadas de funções, com o que cada uma precisa entregar. É a base para as funções de interação e para gerar alternativas.</p>`
+]
+});

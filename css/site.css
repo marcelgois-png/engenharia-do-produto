@@ -813,3 +813,26 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 #app.lendo.claro .mc .mc-h,#app.lendo.claro .mc button.on{color:#000}
 #app.lendo.claro .ar-cruz td.x::after{color:#666}
 @media (max-width:860px){.mc-row{grid-template-columns:1fr}.mc-io{display:none}.ar-cadeia,.ar-ficha{grid-template-columns:1fr 1fr}}
+/* lista de itens em caixinhas, barras horizontais com valor, matriz de interações */
+.ar-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.ar-chips li{border:1px solid #333;border-radius:2.1px;padding:6px 10px;font-size:11.2px;text-transform:uppercase;color:#ddd}
+.ar-hbar{margin:14px 0 0}
+.ar-hbar .r{display:grid;grid-template-columns:240px 1fr 44px;gap:12px;align-items:center;margin-bottom:5px;font-size:11.2px;text-transform:uppercase;color:#bdbdbd}
+.ar-hbar .r.sub{color:#8a8a8a}.ar-hbar .r.sub>span:first-child{padding-left:2ch}
+.ar-hbar i{display:block;height:16px;border-radius:2.1px;background:var(--a1)}
+.ar-hbar .r.sub i{background:color-mix(in srgb,var(--a1) 55%,transparent)}
+.ar-hbar b{font-weight:400;text-align:right;color:#fff!important}
+.ar-dsm td{text-align:center!important;font-size:12px}
+.ar-dsm td.v2{background:var(--a1);color:#000!important}.ar-dsm td.v1{background:color-mix(in srgb,var(--a1) 45%,transparent)}
+.ar-dsm td.vm1{background:color-mix(in srgb,var(--a3) 45%,transparent)}.ar-dsm td.vm2{background:var(--a3);color:#000!important}
+.ar-dsm td.d{background:#1a1a1a}
+.ar-escala{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;list-style:none;padding:0}
+.ar-escala li{font-size:11px;text-transform:uppercase;padding:5px 9px;border-radius:2.1px;border:1px solid #333;color:#ddd}
+.ar-escala .v2{background:var(--a1);color:#000;border-color:var(--a1)}.ar-escala .v1{background:color-mix(in srgb,var(--a1) 45%,transparent)}
+.ar-escala .vm1{background:color-mix(in srgb,var(--a3) 45%,transparent)}.ar-escala .vm2{background:var(--a3);color:#000;border-color:var(--a3)}
+#app.lendo.claro .ar-chips li,#app.lendo.claro .ar-escala li{border-color:#cfcfcf;color:#222}
+#app.lendo.claro .ar-hbar .r{color:#333}#app.lendo.claro .ar-hbar b{color:#000!important}
+#app.lendo.claro .ar-dsm td.d{background:#e6e6e2}
+@media (max-width:860px){.ar-hbar .r{grid-template-columns:120px 1fr 36px}}
+.ar-svg .nucleo{fill:#000;stroke:var(--a1);stroke-width:1.5}#app.lendo.claro .ar-svg .nucleo{fill:#f6f6f3}
+.ar-chips,.ar-escala{margin-bottom:16px!important}
