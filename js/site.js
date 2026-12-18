@@ -146,7 +146,7 @@ function alWheel(e){if(small.matches)return;e.preventDefault();const max=aview.s
   alTgt=Math.max(0,Math.min(max,alTgt+(e.deltaMode===1?32:1)*e.deltaY*.5));if(!alAnim)alAnim=requestAnimationFrame(alStep)}
 function alStep(){const d=alTgt-alCur;if(Math.abs(d)<.4){alCur=alTgt;aview.scrollTop=alCur;alAnim=0;return}alCur+=d*(calm?1:.07);aview.scrollTop=alCur;alAnim=requestAnimationFrame(alStep)}
 /* como na referência: lista e vídeos somem num esmaecer com desfoque e a aula surge em fade in */
-let alBusy=false;function alOpen(id){if(alBusy)return;if(calm){location.hash="#aula-"+id;return}alBusy=true;app.classList.add("saindo");
+let alBusy=false;function alOpen(id){if(alBusy)return;alBusy=true;app.classList.add("saindo");
   setTimeout(()=>{location.hash="#aula-"+id;app.classList.remove("saindo");app.classList.add("entrando");alBusy=false;setTimeout(()=>app.classList.remove("entrando"),1100)},480)}
 function alStop(){if(alAnim){cancelAnimationFrame(alAnim);alAnim=0}}
 function alSet(i){if(i===alAct)return;alAct=i;[...alRows.children].forEach((li,k)=>li.classList.toggle("on",k===i));const li=alRows.children[i];if(li){const r=li.getBoundingClientRect(),b=alist.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)alist.scrollTo({top:li.offsetTop-b.height/2,behavior:calm?"auto":"smooth"})}alPlay()}
