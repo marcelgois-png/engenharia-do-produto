@@ -37,46 +37,8 @@ Object.assign(CONTEUDO, {
 </div>`,
 
 /* 05.2 Modelo de concepção adotado */
-`<p>A disciplina usa um modelo feito para produtos assistivos, com quatro etapas atravessadas por três princípios. Clique numa etapa, numa atividade ou num princípio.</p>
-<div class="mc" data-modelo>
-  <div class="mc-row">
-    <span class="mc-io">Entradas</span>
-    <div class="mc-et">
-      <button type="button" class="mc-h on" data-i="Descoberta: a primeira etapa. Busca uma compreensão ampla e profunda da situação para a qual o produto será projetado. Quatro perguntas: o que os produtos entregam aos usuários? Quem é o usuário e o que ele precisa e deseja? O que os concorrentes ensinam? Como o ambiente influencia o uso?">Descoberta</button>
-      <button type="button" data-a="05" data-n="06" data-i="Definição de funções: decidir que apoio o produto deve dar, a partir das famílias de produtos assistivos e das plataformas possíveis.">Definição de funções</button>
-      <button type="button" data-a="06" data-n="07" data-i="Caracterização dos usuários: aprofundar o conhecimento sobre as pessoas com deficiência, suas necessidades, desejos e expectativas.">Caracterização dos usuários</button>
-      <button type="button" data-a="07" data-n="08" data-i="Produtos concorrentes: pesquisar, organizar e decompor os produtos que já existem para aprender com eles.">Produtos concorrentes</button>
-      <button type="button" data-a="08" data-n="09" data-i="Contexto de utilização: o ambiente, as tecnologias, as relações e os serviços que cercam o uso.">Contexto de utilização</button>
-    </div>
-    <div class="mc-et">
-      <button type="button" class="mc-h" data-i="Definição: transforma o que foi descoberto em funções do produto, gera alternativas de solução e escolhe a arquitetura.">Definição</button>
-      <button type="button" data-a="09" data-n="10" data-i="Funções técnicas: requisitos do produto e funções de transformação, adicionais e estruturais.">Funções técnicas</button>
-      <button type="button" data-a="10" data-n="11" data-i="Funções de interação: requisitos dos usuários, ergonomia física e cognitiva, funções semânticas.">Funções de interação</button>
-      <button type="button" data-a="11" data-n="12" data-i="Alternativas e arquitetura: cruzar funções, criar soluções alternativas e definir módulos e interfaces.">Alternativas e arquitetura</button>
-    </div>
-    <div class="mc-et">
-      <button type="button" class="mc-h" data-i="Desenvolvimento: detalha os sistemas, envolve fornecedores, otimiza com protótipos e documenta o produto.">Desenvolvimento</button>
-      <button type="button" data-a="12" data-n="13" data-i="Detalhamento dos sistemas do produto.">Detalhamento</button>
-      <button type="button" data-a="12" data-n="13" data-i="Envolvimento dos fornecedores desde cedo.">Fornecedores</button>
-      <button type="button" data-a="12" data-n="13" data-i="Otimização do produto com prototipagem.">Prototipagem</button>
-      <button type="button" data-a="12" data-n="13" data-i="Documentação do produto para fabricação e uso.">Documentação</button>
-    </div>
-    <div class="mc-et">
-      <button type="button" class="mc-h" data-i="Distribuição: leva o produto até quem vai usar e acompanha o que acontece depois.">Distribuição</button>
-      <button type="button" data-a="13" data-n="14" data-i="Fabricação e montagem.">Fabricação e montagem</button>
-      <button type="button" data-a="13" data-n="14" data-i="Embalagem e logística.">Embalagem e logística</button>
-      <button type="button" data-a="13" data-n="14" data-i="Abordagens de vendas.">Vendas</button>
-      <button type="button" data-a="13" data-n="14" data-i="Acompanhamento das vendas e do uso.">Acompanhamento</button>
-    </div>
-    <span class="mc-io">Saídas</span>
-  </div>
-  <div class="mc-pr">
-    <button type="button" data-p="1" data-i="Concepção centrada no valor para o usuário: em todas as etapas, as decisões são julgadas pelo valor que o usuário vai perceber.">Concepção centrada no valor para o usuário</button>
-    <button type="button" data-p="2" data-i="Exploração simultânea de alternativas: em todas as etapas, várias soluções avançam juntas e convergem aos poucos.">Exploração simultânea de alternativas</button>
-    <button type="button" data-p="3" data-i="Padronização de produto e processo: em todas as etapas, busca-se o que pode ser comum entre produtos e entre processos.">Padronização de produto e processo</button>
-  </div>
-  <p class="ar-out" aria-live="polite"></p>
-</div>
+`<p>A disciplina usa um modelo feito para produtos assistivos: quatro etapas em funil, atravessadas por uma espiral de atividades e envolvidas por três princípios. Arraste para girar, veja de lado, em 3D ou em corte, e clique em qualquer parte: etapas, atividades, espiral, transições, princípios, entradas e saídas. Com as caixas de baixo você apaga ou traz de volta cada elemento, para montar o modelo aos poucos.</p>
+<div class="m3d" data-m3d></div>
 <p>O modelo tem quatro componentes. Clique em cada um.</p>
 <div data-abas>
   <div class="ar-abas">
