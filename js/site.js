@@ -131,16 +131,24 @@ const alist=$("alist"),alRows=$("alRows"),aview=$("aview");let alAct=-1,alBuilt=
 function alBuild(){if(alBuilt)return;alBuilt=true;AULAS.forEach((a,i)=>{const li=document.createElement("li");const b=document.createElement("a");b.href="#aula-"+a.id;
     [a.n,a.t].forEach(t=>{const sp=document.createElement("span");sp.textContent=t;b.appendChild(sp)});
     b.addEventListener("click",e=>{if(small.matches)return;e.preventDefault();if(i===alAct){location.hash="#aula-"+a.id;return}alGo(i)});li.appendChild(b);alRows.appendChild(li);
-    const f=document.createElement("a");f.href="#aula-"+a.id;f.className="av";const im=document.createElement("img");im.loading=i<3?"eager":"lazy";im.src=img(a.id,1);im.alt="Capa da aula "+a.n+": "+a.t;f.appendChild(im);
-    const c=document.createElement("span");c.className="av-c";c.textContent=a.n+" · "+a.t+" · "+a.s+" slides";f.appendChild(c);aview.appendChild(f)});
+    const f=document.createElement("div");f.className="av";const go=document.createElement("a");go.href="#aula-"+a.id;go.setAttribute("aria-label","Abrir a aula "+a.n+": "+a.t);
+    const vd=(typeof VIDEOS_AULAS!=="undefined")&&VIDEOS_AULAS[a.n];
+    if(vd){const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload="none";v.dataset.src=vd.src;v.setAttribute("aria-hidden","true");go.appendChild(v)}
+    else{const im=document.createElement("img");im.loading="lazy";im.src=img(a.id,1);im.alt="";go.appendChild(im)}
+    const c=document.createElement("span");c.className="av-c";c.textContent=a.n+" · "+a.t+" · "+a.s+" slides";go.appendChild(c);f.appendChild(go);
+    if(vd){const cr=document.createElement("a");cr.className="av-cr";cr.href=vd.link;cr.target="_blank";cr.rel="noopener";cr.textContent="Vídeo: "+vd.autor+" / Pexels";f.appendChild(cr)}
+    aview.appendChild(f)});
   aview.addEventListener("scroll",alSync,{passive:true})}
-function alSet(i){if(i===alAct)return;alAct=i;[...alRows.children].forEach((li,k)=>li.classList.toggle("on",k===i))}
+function alSet(i){if(i===alAct)return;alAct=i;[...alRows.children].forEach((li,k)=>li.classList.toggle("on",k===i));alPlay()}
+/* Só o vídeo da aula ativa toca; os vizinhos já vão carregando */
+function alPlay(){[...aview.querySelectorAll("video")].forEach(v=>{const k=[...aview.children].indexOf(v.closest(".av"));if(Math.abs(k-alAct)<=1&&!v.src&&v.dataset.src){v.src=v.dataset.src;v.preload="auto"}
+  if(k===alAct&&!aview.hidden&&!calm){const p=v.play();if(p)p.catch(()=>{})}else v.pause()})}
 function alSync(){const items=aview.children,top=aview.getBoundingClientRect().top+40;let best=0,bd=1e9;for(let k=0;k<items.length;k++){const d=Math.abs(items[k].getBoundingClientRect().top-top);if(d<bd){bd=d;best=k}}
   if(aview.scrollTop+aview.clientHeight>=aview.scrollHeight-2)best=items.length-1;alSet(best)}
 function alGo(i){const el=aview.children[i];if(el)aview.scrollTo({top:el.offsetTop-40,behavior:calm?"auto":"smooth"});alSet(i)}
 function alTop(){if(!alist.hidden&&!small.matches)alist.style.top=Math.round(panel.getBoundingClientRect().bottom-app.getBoundingClientRect().top+22)+"px"}
 addEventListener("resize",alTop);
-function showAulas(on){app.classList.toggle("modo-lista",on);alist.hidden=!on;aview.hidden=!on;if(on){alBuild();alTop();setTimeout(alTop,900);alAct=-1;alSet(Math.max(0,homePos||0));requestAnimationFrame(()=>alGo(Math.max(0,homePos||0)))}}
+function showAulas(on){app.classList.toggle("modo-lista",on);alist.hidden=!on;aview.hidden=!on;if(!on)aview.querySelectorAll("video").forEach(v=>v.pause());if(on){alBuild();alTop();setTimeout(alTop,900);alAct=-1;alSet(Math.max(0,homePos||0));requestAnimationFrame(()=>alGo(Math.max(0,homePos||0)))}}
 /* ---------- vídeos: fita de miniaturas e player grande ---------- */
 function vidItems(){return VIDEOAULAS.map((v,i)=>({src:"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg",alt:v.t,cap:pad(i+1)+" · "+v.t,meta:v.dur,l2:v.t,l3:v.dur,video:v.id}))}
 const vp=$("vplayer");

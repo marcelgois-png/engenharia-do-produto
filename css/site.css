@@ -308,3 +308,8 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 /* Lista das aulas: só número e título completo */
 .alist a{grid-template-columns:52px 1fr}
 .alist a span{white-space:normal;overflow:visible}
+/* Aulas: vídeo em loop no lugar da capa (proporção da referência) */
+.aview .av>a{display:block;position:relative}
+.aview video{display:block;width:100%;aspect-ratio:7/6;object-fit:cover;background:#111;border-radius:2px}
+.aview .av-cr{position:absolute;right:12px;bottom:12px;color:#cfcfcf;background:rgba(0,0,0,.55);padding:4px 6px;border-radius:2px;transition:color .45s}
+.aview .av-cr:hover{color:#fff}

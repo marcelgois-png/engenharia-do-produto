@@ -148,3 +148,22 @@ const VIDEOAULAS = [
   {id:"jpxKWMN4R-o", dur:"17:03", t:"Modelagem funcional"},
   {id:"1DmjjgFmQLE", dur:"29:44", t:"Funções de interação: ergonomia"}
 ];
+
+/* Vídeo em loop de cada aula na página Aulas (Pexels, licença livre), pela numeração exibida (n) */
+const VIDEOS_AULAS = {
+  "00": {src:"https://videos.pexels.com/video-files/8198498/8198498-hd_1280_720_25fps.mp4", autor:"Yan Krukau", link:"https://www.pexels.com/video/8198498/"},
+  "01": {src:"https://videos.pexels.com/video-files/5332655/5332655-hd_1366_720_30fps.mp4", autor:"Roman Odintsov", link:"https://www.pexels.com/video/5332655/"},
+  "02": {src:"https://videos.pexels.com/video-files/7868085/7868085-hd_1280_720_25fps.mp4", autor:"Vanessa Loring", link:"https://www.pexels.com/video/7868085/"},
+  "03": {src:"https://videos.pexels.com/video-files/8126367/8126367-hd_1280_720_25fps.mp4", autor:"Ivan S", link:"https://www.pexels.com/video/8126367/"},
+  "04": {src:"https://videos.pexels.com/video-files/6563893/6563893-hd_1280_720_25fps.mp4", autor:"Mikhail Nilov", link:"https://www.pexels.com/video/6563893/"},
+  "05": {src:"https://videos.pexels.com/video-files/6062485/6062485-hd_1280_720_25fps.mp4", autor:"Bonus Studio", link:"https://www.pexels.com/video/6062485/"},
+  "06": {src:"https://videos.pexels.com/video-files/4824781/4824781-hd_1280_720_30fps.mp4", autor:"emirkhan bal", link:"https://www.pexels.com/video/4824781/"},
+  "07": {src:"https://videos.pexels.com/video-files/4116135/4116135-hd_1280_720_50fps.mp4", autor:"Marcus Aurelius", link:"https://www.pexels.com/video/4116135/"},
+  "08": {src:"https://videos.pexels.com/video-files/6650872/6650872-hd_1366_720_25fps.mp4", autor:"kaboompics", link:"https://www.pexels.com/video/6650872/"},
+  "09": {src:"https://videos.pexels.com/video-files/6646677/6646677-hd_1280_720_24fps.mp4", autor:"RDNE Stock project", link:"https://www.pexels.com/video/6646677/"},
+  "10": {src:"https://videos.pexels.com/video-files/4941469/4941469-hd_1280_720_50fps.mp4", autor:"Tima Miroshnichenko", link:"https://www.pexels.com/video/4941469/"},
+  "11": {src:"https://videos.pexels.com/video-files/4973370/4973370-hd_1280_720_50fps.mp4", autor:"Harvey Tan Villarino", link:"https://www.pexels.com/video/4973370/"},
+  "12": {src:"https://videos.pexels.com/video-files/6666287/6666287-hd_1366_658_30fps.mp4", autor:"Roman Odintsov", link:"https://www.pexels.com/video/6666287/"},
+  "13": {src:"https://videos.pexels.com/video-files/18876492/18876492-hd_1280_720_25fps.mp4", autor:"Jakub Zerdzicki", link:"https://www.pexels.com/video/18876492/"},
+  "14": {src:"https://videos.pexels.com/video-files/4477603/4477603-hd_1280_720_30fps.mp4", autor:"Paul Cruz", link:"https://www.pexels.com/video/4477603/"}
+};
