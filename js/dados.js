@@ -127,3 +127,24 @@ const VIDEOS_INICIO = [
   {src:"https://videos.pexels.com/video-files/40911925/17490185_1280_720_24fps.mp4", autor:"Cemrecan Yurtman", link:"https://www.pexels.com/video/40911925/", tema:"Impressão 3D"},
   {src:"https://videos.pexels.com/video-files/9033891/9033891-hd_1280_720_24fps.mp4", autor:"Daniel Smyth", link:"https://www.pexels.com/video/9033891/", tema:"Usinagem"}
 ];
+
+/* Vídeos da playlist do YouTube (ordem da playlist), para a fita da página Vídeos */
+const PLAYLIST = "PLWVtrvHQxsdTJjYj02VVvAfA-KGnf8A5l";
+const VIDEOAULAS = [
+  {id:"BJfUMSfWNQc", dur:"11:52", t:"Sistema produto-serviço"},
+  {id:"kvSOsPpQeiA", dur:"18:14", t:"Concepção de produtos: definições e abordagens"},
+  {id:"DgRLt7ERrsI", dur:"11:54", t:"Relação entre concepção e fabricação"},
+  {id:"raVmcfLlR_A", dur:"10:17", t:"Características dos processos de concepção"},
+  {id:"7rSXFZPkfyY", dur:"24:14", t:"Gerenciamento de projetos"},
+  {id:"b1DpH8971z0", dur:"19:55", t:"Inovação: definição e tipologias"},
+  {id:"gZz9alhu9lo", dur:"20:10", t:"Modelagem do processo de desenvolvimento"},
+  {id:"jVz7dVuyyrc", dur:"22:42", t:"Princípios: valor para o usuário"},
+  {id:"6LRKqBk0qvQ", dur:"10:29", t:"Princípios: exploração simultânea de alternativas"},
+  {id:"v8LYKzWOZlY", dur:"30:58", t:"Princípios: padronização de produto e processo"},
+  {id:"tOA7Ou2-EjM", dur:"37:48", t:"Definição de funções"},
+  {id:"UMchHcA5Zzo", dur:"34:51", t:"Caracterização dos usuários"},
+  {id:"ak5LbqagLdA", dur:"23:57", t:"Pesquisa de produtos concorrentes"},
+  {id:"MQTTzDAgcfM", dur:"28:15", t:"Contexto de utilização"},
+  {id:"jpxKWMN4R-o", dur:"17:03", t:"Modelagem funcional"},
+  {id:"1DmjjgFmQLE", dur:"29:44", t:"Funções de interação: ergonomia"}
+];
