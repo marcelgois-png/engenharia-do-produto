@@ -284,3 +284,4 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .roll>span.out{position:absolute;left:0;right:0;top:0}
 .roll>span.out.go{transform:translateY(-105%);opacity:0}
 #capM.roll>span{text-align:right}
+#capM.roll{flex:none;min-width:5ch}#capM.roll>span{white-space:nowrap}#capT.roll{flex:1 1 auto;min-width:0}
