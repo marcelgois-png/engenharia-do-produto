@@ -285,3 +285,23 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .roll>span.out.go{transform:translateY(-105%);opacity:0}
 #capM.roll>span{text-align:right}
 #capM.roll{flex:none;min-width:5ch}#capM.roll>span{white-space:nowrap}#capT.roll{flex:1 1 auto;min-width:0}
+/* Aulas: lista sob o painel e capas em coluna à direita */
+#app.modo-lista .stage,#app.modo-lista .cap,#app.modo-lista .hold{display:none}#app.modo-lista #hint{visibility:hidden}
+.alist{position:absolute;left:12px;top:calc(12px + 168px + 42px + 22px);width:calc(var(--pw) + 28px);bottom:48px;overflow:auto;z-index:4;scrollbar-width:none}
+.alist::-webkit-scrollbar{display:none}
+.alist ol{list-style:none;margin:0;padding:0 28px 0 0}
+.alist li{position:relative}
+.alist a{display:grid;grid-template-columns:52px calc(var(--pw) / 2 - 52px) 1fr;align-items:center;padding:3px 0;color:#fff;transition:background .5s cubic-bezier(.16,1,.3,1),color .5s,padding .5s cubic-bezier(.16,1,.3,1);border-radius:2px}
+.alist a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:12px}
+.alist ol:hover a{color:#9a9a9a}
+.alist ol a:hover{color:#fff}
+.alist li.on a{background:#efefef;color:#000;padding-left:5px}
+.alist li::after{content:"";position:absolute;right:-20px;top:50%;width:8px;height:12px;margin-top:-6px;background:#fff;clip-path:polygon(100% 0,0 50%,100% 100%,62% 50%);opacity:0;transform:translateX(8px);transition:opacity .5s,transform .5s cubic-bezier(.16,1,.3,1)}
+.alist li.on::after{opacity:1;transform:none}
+.aview{position:absolute;top:0;bottom:0;right:12px;left:calc(var(--pw) + 128px);overflow:auto;z-index:3;scrollbar-width:none;scroll-snap-type:y proximity;scroll-padding-top:40px;padding:40px 0 40vh}
+.aview::-webkit-scrollbar{display:none}
+.aview .av{display:block;position:relative;margin:0 0 12px;scroll-snap-align:start}
+.aview img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1a1a1a;border-radius:2px}
+.aview .av-c{position:absolute;left:12px;bottom:12px;background:#000;color:#fff;padding:4px 6px;border-radius:2px;opacity:0;transition:opacity .45s}
+.aview .av:hover .av-c{opacity:1}
+@media (max-width:860px){.aview{display:none}.alist{position:static;width:auto;margin:16px 12px 0;overflow:visible}.alist li.on a{background:none;color:#fff;padding-left:0}.alist li::after{display:none}}
