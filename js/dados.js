@@ -61,20 +61,20 @@ const PAGINAS = {
     <ul class="rows" data-programa></ul>
     <h2>Bibliografia básica</h2>
     <ul class="biblio"><li>Baxter, M. Projeto de produto. 3. ed. Blucher, 2011.</li><li>Pinto, M. G. Concepção de produtos assistivos para pessoas com deficiência. Editora UFPB, 2022.</li><li>Rozenfeld, H. et al. Gestão de desenvolvimento de produtos. Saraiva, 2006.</li></ul>`},
-  professor: {titulo:"O professor", info:true,
+  professor: {titulo:"O professor", info:true, escuro:true,
    // esq = cartões do painel da esquerda (cada linha com sep:true vira uma caixa separada); lado = coluna de fotos à direita
    esq:[
      [{t:"Formação", full:true, l:["Doutorado em Engenharia Industrial, Université Grenoble Alpes, França, 2016","Mestrado em Engenharia de Produção, UFPB, 2008","Graduação em Engenharia de Produção Mecânica, UFPB, 2006"]}],
      [{t:"Atuação", full:true, sep:true, l:["Diretor do Centro de Tecnologia da UFPB","Professor do Departamento de Engenharia de Produção desde 2009"]}],
-     [{t:"Currículo", full:true, sep:true, l:[{t:"Lattes", href:"https://busca-cv-lattes.cnpq.br/curriculo/6113769693380237"},{t:"ORCID", href:"https://orcid.org/0000-0003-0017-541X"},{t:"Portal do docente (SIGAA)", href:"https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1630306"}]}],
+     [{t:"Interesses", full:true, l:["Produtos assistivos para pessoas com deficiência","Produtos para a mobilidade urbana","Gestão baseada em indicadores"]}],
+     [{t:"Currículo", full:true, l:[{t:"Lattes", href:"https://busca-cv-lattes.cnpq.br/curriculo/6113769693380237"},{t:"ORCID", href:"https://orcid.org/0000-0003-0017-541X"},{t:"Portal do docente (SIGAA)", href:"https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1630306"}]}],
      [{t:"Redes", full:true, l:[{t:"Instagram", href:SITE.instagram},{t:"LinkedIn", href:SITE.linkedin}]}]
    ],
-   lado:{rotulo:"O professor", grade:true, fotos:[1,2,3,4,5,6].map(k=>({src:"img/professor-pop-"+k+".jpg", alt:k===1?"Retrato do professor Marcel de Gois Pinto":""}))},
+   lado:{fotos:[{src:"img/professor-pop-1.jpg", alt:"Retrato do professor Marcel de Gois Pinto"}]},
    html:`
+    <h2 class="lv-h"><span>Professor</span><span>UFPB</span></h2>
     <p>Prof. Marcel Gois foi docente na Universidade Federal do Vale do São Francisco. Desde 2009 atua no Departamento de Engenharia de Produção do Centro de Tecnologia da UFPB, onde coordenou o curso de Engenharia de Produção Mecânica e criou o Laboratório de Desenvolvimento de Produtos e Inovação (LADEPI). Foi Chefe do Departamento de Engenharia de Produção e é Diretor do Centro de Tecnologia da UFPB.</p>
-    <p>Pesquisa e faz extensão aplicadas ao desenvolvimento de produtos de Tecnologia Assistiva e de mobilidade urbana, com colaboração no PPGEPS na área de manufatura aditiva.</p>
-    <h2>Interesses</h2>
-    <ul class="rows"><li><span>01</span><span>Produtos assistivos para pessoas com deficiência</span><span></span></li><li><span>02</span><span>Produtos para a mobilidade urbana</span><span></span></li><li><span>03</span><span>Gestão baseada em indicadores</span><span></span></li></ul>`},
+    <p>Pesquisa e faz extensão aplicadas ao desenvolvimento de produtos de Tecnologia Assistiva e de mobilidade urbana, com colaboração no PPGEPS na área de manufatura aditiva.</p>`},
   livro: {titulo:"O livro", info:true, escuro:true,
    esq:[
      [{t:"Sinopse", full:true, p:[

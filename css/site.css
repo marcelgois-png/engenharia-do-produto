@@ -255,3 +255,4 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .foto-link{display:block;cursor:pointer}.page.escuro .foto-link img{transition:transform .9s cubic-bezier(.16,1,.3,1)}.page.escuro .foto-link:hover img{transform:scale(1.015)}
 .page.escuro .lv-h span{background:#000;color:#bdbdbd;padding:4px 6px;border-radius:2px;line-height:1}
 .page.escuro .lv-h{align-items:center}
+.page.escuro .pg-text p{color:#fff;max-width:none;line-height:1.4;margin:0 0 12px}.page.escuro .lv-h{margin-bottom:16px}
