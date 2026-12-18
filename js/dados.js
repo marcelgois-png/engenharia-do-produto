@@ -40,7 +40,7 @@ const AULAS = [
 ];
 
 const PAGINAS = {
-  disciplina: {titulo:"A disciplina",
+  disciplina: {titulo:"A disciplina", info:true,
    esq:[
      [{t:"Engenharia do Produto", full:true, p:"Disciplina do Departamento de Engenharia de Produção do Centro de Tecnologia da UFPB, oferecida aos cursos de Engenharia de Produção e Engenharia de Produção Mecânica. São 4 créditos e 60 horas."}],
      [{t:"Ementa", full:true, p:"Produto e inovação tecnológica: definições, tipologias, objetivos e funções. Abordagens de concepção de produtos: sequencial, simultâneo, integrado. Design universal. Acessibilidade: aspectos legais e normativos, necessidades de pessoas com deficiência e uso de tecnologias assistivas. Modelagem do processo de concepção: etapas, atividades e ferramentas. Impacto do projeto na fabricação, montagem, embalagem, distribuição e pós-venda. Projeto de produto e impactos ambientais. Aplicação de conteúdos teóricos em atividades de extensão."}]

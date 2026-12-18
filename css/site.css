@@ -174,3 +174,15 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .pg-side .grade img[src*="unsplash"]{aspect-ratio:4/3}
 .pg-side figcaption .credit{color:#8b8b8b;margin-left:auto;transition:color .45s}
 .pg-side figcaption .credit:hover{color:var(--pink)}
+
+/* Painel no estilo "information" (Disciplina) */
+.panel.info{overflow:auto;min-height:0}
+.panel.info .p-top{position:sticky;top:0;z-index:2;background:var(--paper)}
+.panel.info.compact .p-bot{max-height:120px;padding-top:12px;padding-bottom:12px;opacity:1;border-top-color:var(--line)}
+.panel.info .extra{flex:none;overflow:visible;border-top:8px solid var(--bg);animation:none}
+.panel.info .x-row{padding:12px 12px 16px;border-top:0}
+.panel.info .x-row+.x-row{border-top:1px solid var(--line)}
+.panel.info .x-row .full{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.panel.info .x-row .full h3{margin:0}
+.panel.info .x-row .full p{line-height:1.4}
+@media (max-width:860px){.panel.info{overflow:visible}.panel.info .p-top{position:static}}

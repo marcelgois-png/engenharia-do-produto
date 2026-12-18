@@ -65,8 +65,11 @@ $("listBtn").addEventListener("click",()=>setList(list.hidden));
 let curP=null;
 const menuBtn=$("menuBtn");
 function setMenu(on){panel.classList.toggle("showmenu",on);menuBtn.setAttribute("aria-expanded",on)}
-menuBtn.addEventListener("click",()=>{setMenu(true);const a=$("menu").querySelector("a");if(a)a.focus()});
-function setPage(open,p){page.hidden=!open;panel.classList.toggle("compact",open);menuBtn.hidden=!open;setMenu(false);app.classList.toggle("reading",open);const full=open&&!!(p&&p.lado),hasX=open&&!!(p&&p.esq);
+menuBtn.addEventListener("click",()=>{if(info){panel.scrollTo({top:0,behavior:"smooth"});return}setMenu(true);const a=$("menu").querySelector("a");if(a)a.focus()});
+/* Estilo "information": o painel rola por inteiro, o topo fica preso e o menu recolhe ao rolar. */
+let info=false;
+panel.addEventListener("scroll",()=>{if(!info)return;const c=panel.scrollTop>24;if(c!==panel.classList.contains("compact")){panel.classList.toggle("compact",c);menuBtn.hidden=!c;if(!c)setMenu(false)}},{passive:true});
+function setPage(open,p){page.hidden=!open;info=open&&!!(p&&p.info);panel.classList.toggle("info",info);panel.scrollTop=0;panel.classList.toggle("compact",open&&!info);menuBtn.hidden=!open||info;setMenu(false);app.classList.toggle("reading",open);const full=open&&!!(p&&p.lado),hasX=open&&!!(p&&p.esq);
   page.classList.toggle("solo",open&&!full);app.classList.toggle("full",full);extra.hidden=!hasX;panel.classList.toggle("open",hasX);
   expand.hidden=!(open||route==="aula");expand.textContent=open?"Fechar":"Sobre a aula";expand.setAttribute("aria-expanded",open);kick(900)}
 function closePage(){if(route==="aula")setPage(false);else location.hash="#aulas"}
