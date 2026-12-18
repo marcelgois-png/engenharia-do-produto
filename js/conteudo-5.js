@@ -19,6 +19,7 @@ Object.assign(CONTEUDO, {
   </svg>
   <p class="ar-out" aria-live="polite">Clique numa parte.</p>
 </div>
+${LEG("Figura",39,"Funções técnicas e de interação: as PCD e os PA",155)}
 <p>Os requisitos de interação nascem do cruzamento entre essas capacidades e as tarefas de uso. Eles respondem a três perguntas.</p>
 <div class="ar-par">
   <div><span>A</span><h5>Facilidade de uso</h5><p>A pessoa entende o que fazer e consegue fazer sem erro e sem esforço desnecessário.</p></div>
@@ -200,7 +201,8 @@ ${LADO(`<p>Um controle recebe a ação da pessoa. O mais importante é a <b>comp
       <text class="big" x="485" y="210" text-anchor="middle">6 interfaces</text></g>
   </svg>
   <p class="ar-out" aria-live="polite">Clique num caso.</p>
-</div>`,
+</div>
+${LEG("Figura",42,"Interação entre os diferentes sistemas do PA",161)}`,
 
 /* 12.3 Criação de soluções alternativas */
 `<p>Para cada função, a equipe busca <b>princípios de solução</b>: o efeito físico ou a ideia que resolve aquela função. Depois combina os princípios numa <b>matriz morfológica</b>: uma linha por função, uma coluna por princípio. Cada alternativa é um caminho que escolhe uma célula em cada linha.</p>
@@ -453,3 +455,6 @@ ${LADO(`<p>Um controle recebe a ação da pessoa. O mais importante é a <b>comp
 ]
 
 });
+
+/* figuras do livro que entram no começo dos tópicos (js/livro.js) */
+if (typeof LV_APLICA === "function") LV_APLICA();

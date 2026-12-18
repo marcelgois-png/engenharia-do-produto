@@ -151,7 +151,8 @@ ${TRIO([FOTO("5699475","Alex Green","Pessoa anotando numa prancheta durante uma 
     <g><path class="ln fl" d="M230,20 L400,75 M230,45 L330,60 M230,75 L400,75 M230,105 L320,95 M230,130 L360,90"/><rect class="z" x="396" y="69" width="12" height="12"/><text x="315" y="-10" text-anchor="middle">Funil</text></g>
     <g><path class="c1 fl" d="M440,20 C520,20 560,70 620,75 M440,45 C520,45 560,72 620,75 M440,75 L620,75 M440,105 C520,105 560,78 620,75 M440,130 C520,130 560,80 620,75"/><rect class="z" x="614" y="69" width="12" height="12"/><text x="530" y="-10" text-anchor="middle">Por conjuntos</text></g>
   </svg>
-</div>`,
+</div>
+${LEG("Figura",10,"Abordagens point-based vs. set-based",78)}`,
 
 /* 03.2 A concepção e a fabricação */
 `<p>A maioria dos produtos novos entra num sistema de produção que já existe. Por isso a concepção depende de como a fábrica trabalha, e a relação entre volume e variedade explica boa parte das escolhas. Clique em cada sistema.</p>
@@ -166,6 +167,7 @@ ${TRIO([FOTO("5699475","Alex Green","Pessoa anotando numa prancheta durante uma 
   </svg>
   <p class="ar-out" aria-live="polite">Clique num sistema de produção.</p>
 </div>
+${LEG("Figura",13,"Evolução dos paradigmas de fabricação (KOREN, 2010)",85)}
 ${TRIO([FOTO("32357250","HONG SON","Marceneiro cortando madeira numa oficina"), `Artesanal`, `Uma peça por vez, feita sob medida.`], [FOTO("13974251","Frans van Heerden","Linha de esteiras numa fábrica"), `Em massa`, `Grandes volumes do mesmo produto.`], [FOTO("19588204","Jakub Zerdzicki","Impressora 3D em funcionamento"), `Customização em massa`, `Variedade com custo próximo ao da produção em série.`])}
 <p>Para produtos assistivos a tensão é forte: cada pessoa tem necessidades próprias, mas o produto precisa de escala para ter preço acessível. Módulos e plataformas são a saída mais comum, assunto das próximas aulas.</p>`,
 
@@ -204,8 +206,8 @@ ${LADO(`<p>Na CIF, a deficiência não está só no corpo: ela surge da interaç
 <div class="ar-svg" data-svg>
   <svg viewBox="0 0 640 250" role="img" aria-label="Componentes da CIF e suas interações">
     <path class="ln" d="M320,47 L320,93 M320,47 L110,93 M320,47 L530,93 M195,113 L235,113 M405,113 L445,113 M110,133 L200,187 M320,133 L200,187 M320,133 L440,187 M530,133 L440,187"/>
-    <g data-i="Condição de saúde: doença, lesão ou distúrbio. É o ponto de partida, mas não define sozinha a deficiência."><rect class="z" x="225" y="7" width="190" height="40" rx="2"/><text x="320" y="31" text-anchor="middle">Condição de saúde</text></g>
-    <g data-i="Funções e estruturas do corpo: o que acontece no organismo. Uma perda ou um desvio importante aqui é uma deficiência."><rect class="z" x="25" y="93" width="170" height="40" rx="2"/><text x="110" y="117" text-anchor="middle">Funções e estruturas</text></g>
+    <g data-i="Problema de saúde: doença, lesão ou distúrbio. É o ponto de partida, mas não define sozinha a deficiência."><rect class="z" x="225" y="7" width="190" height="40" rx="2"/><text x="320" y="31" text-anchor="middle">Problema de saúde</text></g>
+    <g data-i="Funções orgânicas e estruturas anatômicas: o que acontece no organismo. Uma perda ou um desvio importante aqui é uma deficiência."><rect class="z" x="25" y="93" width="170" height="40" rx="2"/><text x="110" y="110" text-anchor="middle">Funções orgânicas e</text><text x="110" y="125" text-anchor="middle">estruturas anatômicas</text></g>
     <g data-i="Atividades: as tarefas que a pessoa executa. Quando ela tem dificuldade, fala-se em limitação de atividade."><rect class="z" x="235" y="93" width="170" height="40" rx="2"/><text x="320" y="117" text-anchor="middle">Atividades</text></g>
     <g data-i="Participação: o envolvimento na vida social, no trabalho, na escola. Quando é impedido, fala-se em restrição de participação."><rect class="z" x="445" y="93" width="170" height="40" rx="2"/><text x="530" y="117" text-anchor="middle">Participação</text></g>
     <g data-i="Fatores ambientais: o mundo físico, social e de atitudes. É aqui que o produto assistivo atua, como facilitador."><rect class="z" x="110" y="187" width="180" height="40" rx="2"/><text x="200" y="211" text-anchor="middle">Fatores ambientais</text></g>
@@ -213,6 +215,7 @@ ${LADO(`<p>Na CIF, a deficiência não está só no corpo: ela surge da interaç
   </svg>
   <p class="ar-out" aria-live="polite">Clique num componente.</p>
 </div>
+${LEG("Figura",1,"Componentes da CIF",21)}
 <p>Os modelos conceituais mudam onde se procura a solução: no indivíduo, que deve ser curado ou reabilitado, ou na sociedade, que deve remover barreiras.</p>
 <table class="ar-tabela ar-tabela-3">
   <thead><tr><th class="c-b">Modelo</th><th class="c-m">Tratamento</th><th class="c-s">Prevenção</th></tr></thead>
@@ -223,6 +226,7 @@ ${LADO(`<p>Na CIF, a deficiência não está só no corpo: ela surge da interaç
     <tr><td>Social · direitos humanos</td><td>Regras políticas e sociais comuns a todos</td><td>Reconhecimento dos direitos fundamentais</td></tr>
   </tbody>
 </table>
+${LEG("Tabela",2,"Os modelos conceituais das deficiências (DELCEY, 2002; RAVAUD, 1999)",16)}
 <p>No projeto, isso se traduz em duas famílias de abordagens, conforme o público. Escolha uma ponta da escala.</p>
 <div data-abas>
   <div class="ar-abas ar-espectro">
@@ -379,12 +383,13 @@ ${LADO(`<p>Com as atividades definidas, monta-se o <b>cronograma</b>. Os prazos 
     <g data-i="Definição: transformar o que foi descoberto em funções técnicas e de interação, gerar alternativas e escolher a arquitetura."><rect class="z" x="195" y="55" width="120" height="50" rx="2"/><text x="255" y="84" text-anchor="middle">Definição</text></g>
     <g data-i="Desenvolvimento: detalhar os sistemas, envolver fornecedores, prototipar e documentar o produto."><rect class="z" x="320" y="55" width="125" height="50" rx="2"/><text x="382" y="84" text-anchor="middle">Desenvolvimento</text></g>
     <g data-i="Distribuição: fabricar, embalar, levar até quem usa e acompanhar o produto depois da venda."><rect class="z" x="450" y="55" width="120" height="50" rx="2"/><text x="510" y="84" text-anchor="middle">Distribuição</text></g>
-    <g data-i="Concepção centrada no valor para o usuário: cada decisão é avaliada pelo que acrescenta à vida de quem vai usar."><rect class="z" x="70" y="120" width="500" height="20" rx="2"/><text class="lb" x="320" y="134" text-anchor="middle">Concepção centrada no valor para o usuário</text></g>
+    <g data-i="Processo centrado no valor para o usuário: cada decisão é avaliada pelo que acrescenta à vida de quem vai usar."><rect class="z" x="70" y="120" width="500" height="20" rx="2"/><text class="lb" x="320" y="134" text-anchor="middle">Processo centrado no valor para o usuário</text></g>
     <g data-i="Exploração simultânea de alternativas: várias soluções avançam juntas e só são descartadas com informação suficiente."><rect class="z" x="70" y="145" width="500" height="20" rx="2"/><text class="lb" x="320" y="159" text-anchor="middle">Exploração simultânea de alternativas</text></g>
     <g data-i="Padronização de produto e processo: módulos, plataformas e processos padronizados dão escala e reduzem custo."><rect class="z" x="70" y="170" width="500" height="20" rx="2"/><text class="lb" x="320" y="184" text-anchor="middle">Padronização de produto e processo</text></g>
   </svg>
   <p class="ar-out" aria-live="polite">Clique numa etapa ou num princípio. O modelo é detalhado na próxima aula.</p>
 </div>
+${LEG("Figura",18,"Visão geral do modelo de concepção de PA",107)}
 <p>O <b>monitoramento</b> acompanha o projeto enquanto ele acontece. Quatro frentes pedem atenção. Clique em cada uma.</p>
 <div data-abas>
   <div class="ar-abas">

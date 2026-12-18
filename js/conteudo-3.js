@@ -34,11 +34,13 @@ Object.assign(CONTEUDO, {
   <div><h6>2 · Definição do conceito</h6><span>Estrutura funcional</span><span>Princípios físicos</span><span>Princípio escolhido</span><span>Ideia do produto</span></div>
   <div><h6>3 · Projeto</h6><span>Conceito</span><span>Arranjo físico</span></div>
   <div><h6>4 · Detalhamento</h6><span>Descrição final</span></div>
-</div>`,
+</div>
+${LEG("Figura",15,"Modelo genérico para a concepção de produtos",100)}`,
 
 /* 05.2 Modelo de concepção adotado */
 `<p>A disciplina usa um modelo feito para produtos assistivos: quatro etapas em funil, atravessadas por uma espiral de atividades e envolvidas por três princípios. Arraste para girar, use a roda do mouse para aproximar, veja de lado, em 3D ou em corte, e clique em qualquer parte: etapas, atividades, espiral, transições, princípios, entradas e saídas. Com as caixas de baixo você apaga ou traz de volta cada elemento, para montar o modelo aos poucos.</p>
 <div class="m3d" data-m3d></div>
+${LEG("Figura",18,"Visão geral do modelo de concepção de PA",107)}
 <p>O modelo tem quatro componentes. Clique em cada um.</p>
 <div data-abas>
   <div class="ar-abas">
@@ -66,24 +68,31 @@ Object.assign(CONTEUDO, {
   </svg>
   <p class="ar-out" aria-live="polite">Clique num passo do ciclo.</p>
 </div>
-<p>O usuário percebe valor em seis dimensões, em três relações diferentes.</p>
-<table class="ar-tabela ar-tabela-3 ar-tabela-ic">
-  <thead><tr><th class="c-b">O produto em si</th><th class="c-m">O produto em uso</th><th class="c-s">As pessoas do entorno</th></tr></thead>
+${LEG("Figura",19,"A dinâmica da criação e da percepção de valor",110)}
+<p>O usuário percebe valor em seis dimensões, que nascem do cruzamento de dois eixos: de um lado, o produto e o produto em uso; do outro, o usuário e as pessoas do seu entorno.</p>
+<table class="ar-tabela ar-tabela-ic ar-t13">
+  <thead><tr><th></th><th class="c-b">Produto</th><th class="c-m">Produto em uso</th></tr></thead>
   <tbody>
-    <tr><td>${IC("gema")}<b>Essência</b>: a natureza do produto, como qualidade, materiais e robustez</td><td>${IC("alvo")}<b>Utilidade</b>: o objetivo do produto, as funções técnicas que entrega</td><td>${IC("retrato")}<b>Imagem</b>: como o usuário acha que será visto usando o produto</td></tr>
-    <tr><td>${IC("olho")}<b>Estética</b>: a percepção de beleza e de que algo é agradável</td><td>${IC("cursor")}<b>Utilizabilidade</b>: a facilidade de uso num dado contexto</td><td>${IC("iguais")}<b>Inclusão</b>: a participação social que o produto torna possível</td></tr>
+    <tr><th>Usuário</th><td><div>${IC("gema")}<span><b>Essência</b>: a natureza do produto, como qualidade, materiais e robustez</span></div><div>${IC("olho")}<span><b>Estética</b>: a percepção de beleza e de que algo é agradável</span></div></td><td><div>${IC("alvo")}<span><b>Utilidade</b>: o objetivo do produto, as funções técnicas que entrega</span></div><div>${IC("cursor")}<span><b>Usabilidade</b>: a facilidade de uso num dado contexto</span></div></td></tr>
+    <tr><th>Entorno do utilizador</th><td><div>${IC("retrato")}<span><b>Imagem</b>: como o usuário acha que será visto usando o produto</span></div></td><td><div>${IC("iguais")}<span><b>Inclusão</b>: a participação social que o produto torna possível</span></div></td></tr>
   </tbody>
 </table>
+${LEG("Tabela",13,"Dimensões de valor de um PA aos olhos do PCD",116)}
 <p>A interação acontece antes, durante e depois do consumo, ora com o usuário ativo, ora reagindo.</p>
 <div class="ar-barras">
-  <div class="r">Antes · reativo<div class="t"><i style="left:0;width:33%"></i></div></div>
-  <div class="r">Durante · ativo<div class="t"><i style="left:33%;width:34%"></i></div></div>
-  <div class="r">Depois · reativo<div class="t"><i style="left:67%;width:33%"></i></div></div>
+  <div class="r">Antes · reativa<div class="t"><i style="left:0;width:33%"></i></div></div>
+  <div class="r">Durante · ativa<div class="t"><i style="left:33%;width:34%"></i></div></div>
+  <div class="r">Após · reativa<div class="t"><i style="left:67%;width:33%"></i></div></div>
 </div>
-<table class="ar-tabela ar-tabela-3">
-  <thead><tr><th class="c-b">Antes do consumo</th><th class="c-m">Durante o consumo</th><th class="c-s">Após o consumo</th></tr></thead>
-  <tbody><tr><td>Pesquisa, seleção, configuração, testes, aquisição</td><td>Instalação, utilização, acompanhamento, atualizações</td><td>Substituição, abandono, lembranças</td></tr></tbody>
+<table class="ar-tabela">
+  <thead><tr><th>Situações de interação</th><th class="c-b">O que acontece</th><th class="c-m">Tipo de interação</th></tr></thead>
+  <tbody>
+    <tr><th>Antes do consumo</th><td>Procura, seleção, configuração, testes, aquisição</td><td><b>Reativa</b>: baseada nas expectativas, de natureza sensorial</td></tr>
+    <tr><th>Durante o consumo</th><td>Instalação, uso contínuo, acompanhamento, manutenção, atualizações</td><td><b>Ativa</b>: baseada na experiência de uso do produto, mais ligada aos aspectos motores</td></tr>
+    <tr><th>Após o consumo</th><td>Substituição, abandono, lembranças</td><td><b>Reativa</b>: baseada nas experiências vividas, de natureza estritamente emocional</td></tr>
+  </tbody>
 </table>
+${LEG("Tabela",12,"Interação entre a PCD e o PA",113)}
 <h5>2 · Exploração simultânea de alternativas</h5>
 <p>Em vez de apostar cedo numa ideia, a equipe mantém várias soluções vivas e as faz convergir. Clique em cada passo da convergência.</p>
 <div data-abas>
@@ -127,6 +136,7 @@ Object.assign(CONTEUDO, {
   </svg>
   <p class="ar-out" aria-live="polite">Clique numa atividade.</p>
 </div>
+${LEG("Figura",27,"As atividades de transição e equipe de concepção",133)}
 <p>No projeto da disciplina, essas transições coincidem com as entregas E0 a E3: cada entrega documenta a etapa e abre a seguinte.</p>`
 ],
 
@@ -221,6 +231,7 @@ Object.assign(CONTEUDO, {
     <tr><th>Mesa de marcha</th><td></td><td></td><td class="x" data-col="3"></td><td></td><td></td><td class="x" data-col="6"></td><td></td><td class="x" data-col="8"></td><td></td><td class="x" data-col="10"></td></tr>
   </tbody>
 </table>
+${LEG("Figura",30,"Definição de Famílias e Plataformas de PA",139)}
 <p>Daí saem opções de plataforma. Uma plataforma de <b>haste</b> serviria a bengalas e muletas, trocando apenas o tipo de suporte. Uma plataforma de <b>quadro</b> serviria a quadros e andadores, com ou sem rodas e assento. Uma terceira opção junta as duas a partir de punhos e ponteiras comuns. A família também cruza com produtos de outros grupos, como patinetes e carrinhos do grande público, o que abre caminho para economias de escala.</p>
 <!--/caso-->`
 ],

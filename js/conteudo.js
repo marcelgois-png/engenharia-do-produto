@@ -94,7 +94,8 @@ const CONTEUDO = {
     <tr><th>Papel do cliente</th><td>Não participa da produção</td><td>É coprodutor</td></tr>
     <tr><th>Produção e consumo</th><td>Desacoplados</td><td>Simultâneos</td></tr>
   </tbody>
-</table>`,
+</table>
+${LEG("Tabela",7,"Diferenças entre bens e serviços: visão tradicional",67)}`,
 
 /* 01.2 Sistema produto-serviço */
 `<p>Entre o produto puro e o serviço puro há uma faixa contínua, chamada de sistema produto-serviço. Quanto mais à esquerda, mais o valor está no conteúdo tangível; quanto mais à direita, mais ele está no conteúdo intangível. Clique nas colunas para ver um exemplo.</p>
@@ -112,7 +113,8 @@ const CONTEUDO = {
     <button type="button" class="sps-c sps-puro" data-x="100" data-i="Serviço puro: um serviço de transporte adaptado. Não há produto entregue ao cliente, só o resultado.">Serviço<br>puro</button>
   </div>
   <p class="sps-i ar-out" aria-live="polite">Orientado ao uso: a cadeira é alugada ou compartilhada. O cliente paga pelo uso e não precisa ser dono.</p>
-</div>`,
+</div>
+${LEG("Figura",8,"Tipos de sistemas de produto-serviço",69)}`,
 
 /* 01.3 Classes de produtos assistivos */
 `<p>Produto assistivo é qualquer produto (dispositivo, equipamento, instrumento ou software) feito para:</p>
@@ -138,6 +140,7 @@ const CONTEUDO = {
   </svg>
   <p class="venn-i ar-out" aria-live="polite">Clique num grupo para ver o que ele reúne.</p>
 </div>
+${LEG("Figura",3,"PA e Equipamentos de Reabilitação",55)}
 <p>A diferença mais importante é entre o produto assistivo e o equipamento de reabilitação.</p>
 <table class="ar-tabela">
   <thead><tr><th></th><th class="c-b">Equipamento de reabilitação</th><th class="c-s">Produto assistivo</th></tr></thead>
@@ -166,6 +169,7 @@ const CONTEUDO = {
     <tr><td>Necessidade de ajuda</td><td>Alternativas disponíveis</td><td></td></tr>
   </tbody>
 </table>
+${LEG("Tabela",5,"Fatores de aceitação e abandono PA (PHILLIPS, ZHAO, 1993)",34)}
 <p>Destes, quatro atributos são os que mais levam ao abandono.</p>
 <ol class="ar-rank">
   <li><span>01</span>Fraco desempenho</li>

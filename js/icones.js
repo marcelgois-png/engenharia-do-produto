@@ -70,6 +70,13 @@ const ICS = {
   tomada: '<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>',
   soma: '<rect x="3" y="9" width="12" height="12"/><path d="M18.5 2v8M14.5 6h8"/>',
   brilho: '<path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',
+  /* atividades das etapas (anéis do modelo) */
+  maleta: '<rect x="3.5" y="8" width="17" height="11.5" rx="1"/><path d="M9 8V5h6v3M3.5 13.5h17M12 12v3"/>',
+  cofre: '<rect x="4" y="4" width="16" height="14.5" rx="1"/><rect x="8.5" y="8.5" width="5.5" height="5.5"/><path d="M16.8 8.5v5.5M7 18.5v2M17 18.5v2"/>',
+  pata: '<path d="M7.5 16c0-2.3 2-4.2 4.5-4.2s4.5 1.9 4.5 4.2c0 1.8-1.4 2.8-2.5 2.3-1.3-.6-2.7-.6-4 0-1.1.5-2.5-.5-2.5-2.3z"/><circle cx="5.5" cy="10.5" r="1.5"/><circle cx="9.5" cy="6.5" r="1.5"/><circle cx="14.5" cy="6.5" r="1.5"/><circle cx="18.5" cy="10.5" r="1.5"/>',
+  globo: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3.5 3 3.5 14 0 17M12 3.5c-3.5 3-3.5 14 0 17"/>',
+  lupa: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>',
+  documento: '<path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14.5 2.5V7H19M9 12h7M9 15.5h7M9 19h4"/>',
   engrenagem: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.2"/><path stroke-width="3" d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'
 };
 const IC = n => `<span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${ICS[n] || ""}</svg></span>`;
