@@ -836,3 +836,10 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 @media (max-width:860px){.ar-hbar .r{grid-template-columns:120px 1fr 36px}}
 .ar-svg .nucleo{fill:#000;stroke:var(--a1);stroke-width:1.5}#app.lendo.claro .ar-svg .nucleo{fill:#f6f6f3}
 .ar-chips,.ar-escala{margin-bottom:16px!important}
+
+/* matriz morfológica */
+.ar-morf td{cursor:pointer;transition:background .35s,color .35s}
+.ar-morf td:hover{background:color-mix(in srgb,var(--a1) 18%,transparent)}
+.ar-morf td.sel{background:var(--a1)!important;color:#000!important}
+#app.lendo.claro .ar-morf td.sel{color:#000!important}
+.ar-espectro.so{display:flex;justify-content:space-between;padding-top:16px;margin:4px 0 18px;font-size:10.5px;color:#8a8a8a;text-transform:uppercase}
