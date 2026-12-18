@@ -1198,7 +1198,7 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .ar-svg .ln.gr{stroke:#3d3d3d;stroke-width:1}
 .ar-svg .ln.esp{stroke:#8a8a8a;stroke-width:1.3;pointer-events:none}
 .ar-svg [data-k]{transition:opacity .4s}
-.ar-svg.tlk [data-k]:not(.lk):not(.on){opacity:.3}
+.ar-svg.tlk [data-k]:not(.lk):not(.on){opacity:.36}
 .ar-svg .tt{fill:rgba(255,255,255,.1);pointer-events:none}
 .ar-svg g[data-i] .z.br{fill:color-mix(in srgb,var(--gc,var(--a1)) 40%,transparent);stroke:var(--gc,var(--a1))}
 .ar-svg g[data-i]:hover .z.br{fill:color-mix(in srgb,var(--gc,var(--a1)) 60%,transparent)}
@@ -1255,3 +1255,37 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 #app.lendo.claro .ar-svg.f25 g.on .z.bl{fill:color-mix(in srgb,var(--gc,var(--a1)) 50%,transparent)}
 #app.lendo.claro .ar-svg.f23 .s1,#app.lendo.claro .ar-svg.f23 .s2{opacity:.9;stroke:rgba(0,0,0,.28);stroke-width:.8}
 #app.lendo.claro .ar-svg.f23 .s0{opacity:.85}
+.ar-svg text.nm{text-transform:none}
+.ar-svg .pa39{fill:rgba(255,255,255,.07)}
+.ar-svg .bgf{fill:var(--bgc,#000)}
+.ar-svg .lc.tr{stroke-dasharray:5 4}
+.ar-svg .zona.sm{stroke:none}
+.ar-svg.f42 g[data-i] .z.itr{fill:color-mix(in srgb,var(--gc,var(--a1)) 9%,transparent)}
+.ar-svg.f42 g[data-i] .z.sis{fill:color-mix(in srgb,var(--gc,var(--a1)) 42%,transparent);stroke:var(--gc,var(--a1))}
+.ar-svg.f42 g.on .z,.ar-svg.f42 g.lk .z{fill:color-mix(in srgb,var(--gc,var(--a1)) 72%,transparent)}
+.ar-svg.f42 g.on text,.ar-svg.f42 g.lk text{fill:#fff}
+.ar-svg.f42 polygon.ln{fill:none}
+.ar-svg.f44 .pc{fill:color-mix(in srgb,var(--pc) 62%,#0b0b0b);stroke:#0b0b0b;stroke-width:1.1;stroke-linejoin:round}
+.ar-svg.f44 .pc.vz{fill:#0b0b0b;stroke:#a5a5a5;stroke-width:1.2}
+.ar-svg.f44 .pt8{fill:#cfcfcf}
+.ar-svg.f47 .bl47{fill:rgba(255,255,255,.12);stroke:#9a9a9a;stroke-width:1.3;pointer-events:none}
+.ar-svg.f49 circle{stroke:#0b0b0b;stroke-width:1.2}
+.ar-svg.f49 .n0{fill:#efefef}
+.ar-svg.f49 .n1{fill:color-mix(in srgb,var(--a2) 70%,#0b0b0b)}
+.ar-svg.f49 .n2{fill:color-mix(in srgb,var(--a3) 62%,#0b0b0b)}
+.ar-svg.f49 .n3{fill:color-mix(in srgb,var(--a4) 50%,#0b0b0b)}
+#app.lendo.claro .ar-svg .pa39{fill:rgba(0,0,0,.07)}
+#app.lendo.claro .ar-svg.f42 g.on text,#app.lendo.claro .ar-svg.f42 g.lk text{fill:#000}
+#app.lendo.claro .ar-svg.f42 g[data-i] .z.sis{fill:color-mix(in srgb,var(--gc,var(--a1)) 55%,transparent);stroke:color-mix(in srgb,var(--gc,var(--a1)) 65%,#111)}
+#app.lendo.claro .ar-svg.f42 g[data-i] .z.itr{fill:color-mix(in srgb,var(--gc,var(--a1)) 14%,transparent)}
+#app.lendo.claro .ar-svg.f42 g.on .z,#app.lendo.claro .ar-svg.f42 g.lk .z{fill:var(--gc,var(--a1))}
+#app.lendo.claro .ar-svg.f44 .pc{fill:color-mix(in srgb,var(--pc) 80%,#fff);stroke:#f6f6f3}
+#app.lendo.claro .ar-svg.f44 .pc.vz{fill:#f6f6f3;stroke:#666}
+#app.lendo.claro .ar-svg.f44 .pt8{fill:#333}
+#app.lendo.claro .ar-svg.f47 .bl47{fill:rgba(0,0,0,.1);stroke:#777}
+#app.lendo.claro .ar-svg.f49 circle{stroke:#f6f6f3}
+#app.lendo.claro .ar-svg.f49 .n0{fill:#111}
+#app.lendo.claro .ar-svg.f49 .n1{fill:color-mix(in srgb,var(--a2) 85%,#fff)}
+#app.lendo.claro .ar-svg.f49 .n2{fill:color-mix(in srgb,var(--a3) 85%,#fff)}
+#app.lendo.claro .ar-svg.f49 .n3{fill:color-mix(in srgb,var(--a4) 70%,#fff)}
+@media (max-width:860px){.ar-svg.ar-fg{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}.ar-svg.ar-fg svg{min-width:660px;margin-bottom:6px}.ar-svg.ar-fg .ar-out{position:sticky;left:0}}

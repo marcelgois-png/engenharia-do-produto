@@ -5,21 +5,8 @@ Object.assign(CONTEUDO, {
 "10": [
 /* 11.1 Análise dos requisitos dos usuários */
 `<p>As funções técnicas dizem o que o produto faz. As funções de interação dizem como a pessoa se relaciona com ele: se é fácil de usar, se é confortável, se agrada. É aqui que entram a ergonomia e a estética.</p>
-<p>O ponto de partida são as capacidades de quem vai usar, levantadas na aula <a href="#aula-06">07 Caracterização dos usuários</a>. Entre a pessoa e os mecanismos internos existe uma interface, feita de dispositivos de informação e de controle. Clique em cada parte.</p>
-<div class="ar-svg" data-svg>
-  <svg viewBox="0 0 640 230" role="img" aria-label="Relação entre as capacidades do usuário, a interface e o produto">
-    <g data-i="Capacidades sensoriais: visão, audição, tato, equilíbrio. Definem o que a pessoa consegue perceber do produto."><rect class="z" x="10" y="10" width="170" height="60" rx="2"/><text x="24" y="36">Sensoriais</text><text class="lb" x="24" y="54">perceber</text></g>
-    <g data-i="Capacidades cognitivas: atenção, memória, compreensão de sequências. Definem o que a pessoa consegue entender e lembrar."><rect class="z" x="10" y="85" width="170" height="60" rx="2"/><text x="24" y="111">Cognitivas</text><text class="lb" x="24" y="129">entender</text></g>
-    <g data-i="Capacidades motoras: força, alcance, amplitude e precisão dos movimentos. Definem o que a pessoa consegue acionar."><rect class="z" x="10" y="160" width="170" height="60" rx="2"/><text x="24" y="186">Motoras</text><text class="lb" x="24" y="204">agir</text></g>
-    <path class="ln fl" d="M180,40 L240,115 M180,115 L240,115 M180,190 L240,115"/>
-    <g data-i="Interface: o lugar onde pessoa e produto se encontram. É feita das funções adicionais de informação (mostradores, sinais, sons) e de controle (alavancas, botões, empunhaduras)."><rect class="z" x="240" y="30" width="170" height="170" rx="2"/><text x="325" y="62" text-anchor="middle">Interface</text><text class="lb" x="325" y="110" text-anchor="middle">informação</text><text class="lb" x="325" y="130" text-anchor="middle">controle</text></g>
-    <path class="ln fl" d="M410,115 L460,115"/>
-    <g data-i="Mecanismos internos: as funções estruturais e de transformação que a pessoa não precisa ver, mas que respondem ao que ela faz na interface."><rect class="z" x="460" y="30" width="170" height="80" rx="2"/><text x="545" y="66" text-anchor="middle">Mecanismos</text><text class="lb" x="545" y="84" text-anchor="middle">internos</text></g>
-    <g data-i="Transformação: o resultado que a pessoa busca, como andar com equilíbrio, alcançar um objeto ou se comunicar."><rect class="z" x="460" y="125" width="170" height="75" rx="2"/><text x="545" y="168" text-anchor="middle">Transformação</text></g>
-  </svg>
-  <p class="ar-out" aria-live="polite">Clique numa parte.</p>
-</div>
-${LEG("Figura",39,"Funções técnicas e de interação: as PCD e os PA",155)}
+<p>O ponto de partida são as capacidades de quem vai usar, levantadas na aula <a href="#aula-06">07 Caracterização dos usuários</a>. Entre a pessoa e os mecanismos internos existe uma interface, feita de dispositivos de informação e de controle. A figura da aula anterior volta aqui, agora lida pelo lado da pessoa.</p>
+${FIG(39)}
 <p>Os requisitos de interação nascem do cruzamento entre essas capacidades e as tarefas de uso. Eles respondem a três perguntas.</p>
 <div class="ar-par">
   <div><span>A</span><h5>Facilidade de uso</h5><p>A pessoa entende o que fazer e consegue fazer sem erro e sem esforço desnecessário.</p></div>
@@ -181,28 +168,8 @@ ${LADO(`<p>Um controle recebe a ação da pessoa. O mais importante é a <b>comp
   </svg>
   <p class="ar-out" aria-live="polite">Clique num sistema.</p>
 </div>
-<p>Quanto mais sistemas, mais interfaces para combinar: o número de pares cresce mais rápido que o número de sistemas. Clique em cada caso.</p>
-<div class="ar-svg" data-svg>
-  <svg viewBox="0 0 640 220" role="img" aria-label="Interfaces entre três e entre quatro sistemas">
-    <g data-i="Três sistemas, três interfaces: a equipe consegue enxergar as consequências de cada decisão e negociar entre poucos responsáveis.">
-      <rect class="zona" x="0" y="0" width="310" height="220"/>
-      <path class="c1" d="M95,60 L215,60 M95,60 L155,160 M215,60 L155,160"/>
-      <rect class="z op" x="65" y="40" width="60" height="40" rx="2"/><text x="95" y="65" text-anchor="middle">Sa</text>
-      <rect class="z op" x="185" y="40" width="60" height="40" rx="2"/><text x="215" y="65" text-anchor="middle">Sb</text>
-      <rect class="z op" x="125" y="140" width="60" height="40" rx="2"/><text x="155" y="165" text-anchor="middle">Sc</text>
-      <text class="big" x="155" y="210" text-anchor="middle">3 interfaces</text></g>
-    <g data-i="Quatro sistemas, seis interfaces: um sistema a mais dobra o número de pares. Cada mudança mexe em mais lugares, e as interfaces precisam estar bem definidas para que as equipes não se atropelem.">
-      <rect class="zona" x="330" y="0" width="310" height="220"/>
-      <path class="c1" d="M425,50 L545,50 M425,50 L425,150 M545,50 L545,150 M425,150 L545,150 M425,50 L545,150 M545,50 L425,150"/>
-      <rect class="z op" x="395" y="30" width="60" height="40" rx="2"/><text x="425" y="55" text-anchor="middle">Sa</text>
-      <rect class="z op" x="515" y="30" width="60" height="40" rx="2"/><text x="545" y="55" text-anchor="middle">Sb</text>
-      <rect class="z op" x="395" y="130" width="60" height="40" rx="2"/><text x="425" y="155" text-anchor="middle">Sc</text>
-      <rect class="z op" x="515" y="130" width="60" height="40" rx="2"/><text x="545" y="155" text-anchor="middle">Sd</text>
-      <text class="big" x="485" y="210" text-anchor="middle">6 interfaces</text></g>
-  </svg>
-  <p class="ar-out" aria-live="polite">Clique num caso.</p>
-</div>
-${LEG("Figura",42,"Interação entre os diferentes sistemas do PA",161)}`,
+<p>Quanto mais sistemas, mais interações para combinar. Dois esquemas ajudam a organizá-las, um para quatro sistemas e outro para três. As funções técnicas e de interação já definidas são colocadas na casa que liga os sistemas envolvidos, e o esquema vira um roteiro para navegar pelo produto e propor soluções. Com cinco sistemas ou mais, o desenho fica complexo demais para ajudar.</p>
+${FIG(42)}`,
 
 /* 12.3 Criação de soluções alternativas */
 `<p>Para cada função, a equipe busca <b>princípios de solução</b>: o efeito físico ou a ideia que resolve aquela função. Depois combina os princípios numa <b>matriz morfológica</b>: uma linha por função, uma coluna por princípio. Cada alternativa é um caminho que escolhe uma célula em cada linha.</p>
@@ -245,6 +212,8 @@ ${LEG("Figura",42,"Interação entre os diferentes sistemas do PA",161)}`,
   </svg>
   <p class="ar-out" aria-live="polite">Clique num tipo.</p>
 </div>
+<p>No modelo da disciplina, a modularidade varia entre dois extremos, para aumentar a variedade de produtos de forma controlada.</p>
+${FIG(44)}
 <p>A definição da arquitetura tem três atividades, que se repetem até o arranjo fechar.</p>
 <div data-abas>
   <div class="ar-abas">
@@ -270,21 +239,13 @@ ${LEG("Figura",42,"Interação entre os diferentes sistemas do PA",161)}`,
 <p>No caso dos auxílios à marcha, a equipe estudou soluções para três sistemas, a partir das bengalas e muletas existentes:</p>
 <ul class="ar-chips ic"><li>${IC("trelica")}Estrutura</li><li>${IC("assento")}Suporte do corpo</li><li>${IC("roda")}Contato com o solo</li></ul>
 <!--/caso-->
-<p>Depois vem a decisão de <b>comprar ou fabricar</b>. Ela depende de duas coisas: o quanto a empresa domina a tecnologia do componente e o quanto aquele componente é importante para o produto. Quanto mais importante, mais a tendência é fazê-lo em casa. Clique em cada quadrante.</p>
-<div data-abas>
-  <div class="ar-abas ar-quad">
-    <button type="button" data-i="Importante, mas a empresa não domina: desenvolver junto com um fornecedor, ou investir para trazer a competência para dentro."><b>Muito importante · pouca competência</b>Parceria</button>
-    <button type="button" class="on" data-i="Importante e a empresa domina: fabricar em casa. É aqui que o produto se diferencia dos concorrentes."><b>Muito importante · muita competência</b>Fabricar</button>
-    <button type="button" data-i="Pouco importante e a empresa não domina: comprar pronto, de preferência um componente de catálogo."><b>Pouco importante · pouca competência</b>Comprar</button>
-    <button type="button" data-i="Pouco importante, mas a empresa domina: reaproveitar um componente que ela já fabrica para outros produtos, se houver capacidade."><b>Pouco importante · muita competência</b>Reusar</button>
-  </div>
-  <p class="ar-out" aria-live="polite"></p>
-</div>
-<p>Só os componentes feitos em casa precisam ser projetados do zero. Os comprados e os reusados entram com os desenhos e as especificações que já existem.</p>`,
+<p>Depois vêm duas decisões, tomadas ao mesmo tempo. <b>Comprar ou fabricar</b> depende das competências da empresa, da sua tecnologia e do seu sistema de fabricação, e também da importância do componente: quanto mais importante para o produto, maior a tendência de ser feito em casa ou por fornecedores parceiros. <b>Reutilizar ou projetar</b> vale tanto para o que se fabrica quanto para o que se compra: a equipe separa as peças centrais das comuns e compara o benefício de um componente já experimentado com o de uma atualização tecnológica ou estética.</p>
+${FIG(47)}
+<p>O projeto detalhado das peças se concentra no que é fabricado internamente e projetado do zero. O resto entra com os desenhos e as especificações que já existem, ou é detalhado pelo fornecedor.</p>`,
 
 /* 13.2 Envolvimento dos fornecedores */
-`${LADO(`<p>Quanto mais cedo os fornecedores entram no projeto, melhor. Eles conhecem materiais, processos e custos que a equipe não conhece, e podem oferecer alternativas em três níveis.</p>`, FOTO("6147023","Diva Plavalaguna","Equipe em reunião, vista de cima"), `Reuniões técnicas com os fornecedores evitam retrabalho mais adiante.`)}
-<ul class="ar-chips ic"><li>${IC("porca")}Peças</li><li>${IC("encaixe")}Submontagens</li><li>${IC("blocos")}Módulos inteiros</li></ul>
+`${LADO(`<p>Quanto mais cedo os fornecedores entram no projeto, melhor. Eles conhecem materiais, processos e custos que a equipe não conhece, e o que fornecem pode ser uma peça, uma submontagem ou um módulo. Importa saber também em que nível do produto cada item entra.</p>`, FOTO("6147023","Diva Plavalaguna","Equipe em reunião, vista de cima"), `Reuniões técnicas com os fornecedores evitam retrabalho mais adiante.`)}
+${FIG(49)}
 <p>O grau de envolvimento varia. Clique em cada um.</p>
 <div data-modo>
   <div class="ar-modos">
@@ -403,6 +364,8 @@ ${LEG("Figura",42,"Interação entre os diferentes sistemas do PA",161)}`,
   </svg>
   <p class="ar-out" aria-live="polite">Clique numa decisão.</p>
 </div>
+<p>O ponto da cadeia em que o produto genérico da plataforma ganha as características de cada oferta pode mudar. Os oito níveis de personalização se distribuem pelos elos, e o lugar do processo de embalagem é uma forma de enriquecer a oferta.</p>
+${FIG(56)}
 <p>Para produtos assistivos, a compra pública pesa muito: o SUS e as secretarias compram em lotes, por licitação, e entregam pelos centros de reabilitação. Isso muda a embalagem (volume, identificação por usuário) e o prazo.</p>`,
 
 /* 14.3 Abordagens de vendas */

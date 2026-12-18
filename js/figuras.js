@@ -152,7 +152,7 @@ const FIGS = (() => {
     const sub = (l, n) => `${l}<tspan class="sb" dy="3">${n}</tspan>`;
     const vx = [495, 600, 703, 808].map(x => Z(x, 0)[0]), hy = [230, 335, 440, 545].map(y => Z(0, y)[1]);
     const gl = hy.map(y => `<line class="ln gr" x1="44" y1="${y}" x2="382" y2="${y}"/>`).join("") + vx.map(x => `<line class="ln gr" x1="${x}" y1="9" x2="${x}" y2="418"/>`).join("");
-    const lab = ["1", "2", "n"].map((n, i) => T(54, f1((hy[i] + hy[i + 1]) / 2 + 4), sub("E", n), "rl")).join("") + ["1", "2", "n"].map((n, i) => T(f1((vx[i] + vx[i + 1]) / 2), 408, sub("F", n), "rl", "middle")).join("");
+    const lab = ["1", "2", "n"].map((n, i) => T(54, f1((hy[i] + hy[i + 1]) / 2 + 4), sub("E", n), "rl nm")).join("") + ["1", "2", "n"].map((n, i) => T(f1((vx[i] + vx[i + 1]) / 2), 408, sub("F", n), "rl nm", "middle")).join("");
     const gr = (c, d, pts, tx, ty, l, k) => { const t = Z(tx, ty); return `<g data-i="${d}" data-c="${c}"><path class="z bl${k || ""}" d="${curva(pts)}"/>${TL(t[0], t[1], l, k ? "hd" : "")}</g>`; };
     const esq = [
       gr(4, "Produtos para o grande público: feitos para qualquer pessoa. Módulos projetados para eles podem ser aproveitados em produtos inclusivos.", [[215, 40], [340, 62], [480, 150], [590, 235], [642, 330], [615, 430], [540, 515], [420, 610], [320, 705], [240, 745], [185, 715], [165, 640], [148, 575], [100, 500], [58, 400], [60, 310], [105, 195], [160, 90]], 262, 392, ["Produtos", "para o grande", "público"]),
@@ -216,7 +216,135 @@ const FIGS = (() => {
     ].join(""), "Clique numa atividade ou no quadro de uma equipe.", LEG("Figura", 27, "As atividades de transição e equipe de concepção", 133));
   };
 
-  return { 19: f19, 20: f20, 21: f21, 22: f22, 23: f23, 24: f24, 25: f25, 26: f26, 27: f27, N25, G25 };
+
+  /* Figura 39 · Funções técnicas e de interação: as PCD e os PA */
+  const f39 = () => {
+    const FA = "Funções adicionais: apoiam a transformação, com o fornecimento de energia, o controle e o ajuste, a interface de comunicação e os elementos de manipulação. Estão muito ligadas à interação com o usuário e ao que entra no PA vindo de fora.";
+    const rot = (x, y, w, l, d, c, o = {}, a = "start") => `<g data-i="${d}" data-c="${c}"${o.k ? ` data-k="${o.k}"` : ""}${o.lk ? ` data-lk="${o.lk}"` : ""}><rect class="zona" x="${a === "start" ? x - 6 : a === "end" ? x - w + 6 : x - w / 2}" y="${y - l.length * 7 - 5}" width="${w}" height="${l.length * 14 + 10}" rx="2"/>${TL(x, y, l, o.cl || "", a)}</g>`;
+    return FG(39, 760, 334, "À esquerda, as capacidades sensoriais, cognitivas e motoras da pessoa; à direita, os dispositivos de informação e de controle e os mecanismos internos do produto, com as funções técnicas e estéticas", [
+      `<rect class="pa39" x="352" y="52" width="376" height="218"/>`,
+      ZN(70, 52, 432, 218, "Ergonomia física e cognitiva: as funções ergonômicas melhoram o uso do produto em termos fisiológicos, na parte corporal (sensorial e motora) e na cognitiva. Cobrem as capacidades da pessoa e os dispositivos de informação e de controle.", { c: 2 }, T(82, 260, "Ergonomia física e cognitiva", "zl")),
+      `<g data-i="Interface PCD – PA: a fronteira onde a pessoa e o produto se encontram, pelos dispositivos de informação e de controle." data-c="1" class="lac"><path class="hit" d="M352,38 V298"/><line class="lc tr" x1="352" y1="38" x2="352" y2="298"/><rect class="zona" x="296" y="2" width="112" height="34" rx="2"/>${TL(352, 19, ["Interface", "PCD – PA"], "hd")}</g>`,
+      `<path class="ln fl fl2" d="M140,137 V98 H212 M140,185 V224 H212 M328,98 H376 M328,224 H376 M492,98 H560 V137 M492,224 H560 V185"/>`,
+      `<path class="ln fl" d="M610,38 V137"/>`,
+      CX(214, 76, 112, 44, ["Capacidades", "sensoriais"], "Capacidades sensoriais: o que a pessoa consegue perceber. Os dispositivos de informação são muito sensíveis a elas e às capacidades cognitivas.", { c: 2, k: "cs", lk: "di" }),
+      CX(84, 139, 112, 44, ["Capacidades", "cognitivas"], "Capacidades cognitivas: a capacidade mental e o processamento da informação. Ligam o que a pessoa percebe ao que ela faz.", { c: 2, k: "cc", lk: "di cs cm" }),
+      CX(214, 202, 112, 44, ["Capacidades", "motoras"], "Capacidades motoras: o que a pessoa consegue acionar. O controle do PA tem mais proximidade com elas.", { c: 2, k: "cm", lk: "dc" }),
+      CX(378, 76, 112, 44, ["Dispositivos", "de informação"], "Dispositivos de informação: apresentam ao usuário as reações dos mecanismos internos. São funções adicionais, e a sua eficácia depende das capacidades sensoriais e cognitivas da pessoa.", { c: 4, k: "di", lk: "cs cc fa1 fa2" }),
+      CX(378, 202, 112, 44, ["Dispositivos", "de controle"], "Dispositivos de controle: por eles o usuário comanda os mecanismos internos. São funções adicionais, mais próximas das capacidades motoras.", { c: 4, k: "dc", lk: "cm fa3 fa1" }),
+      CX(524, 139, 112, 44, ["Mecanismos", "internos"], "Mecanismos internos: num produto hipotético, são comandados pelos dispositivos de controle, e as suas reações chegam ao usuário pelos dispositivos de informação.", { c: 3, k: "mi", lk: "di dc ft" }),
+      rot(610, 19, 96, ["Funções", "adicionais"], FA, 4, { k: "fa1", lk: "fa2 fa3 di dc" }, "middle"),
+      rot(504, 73, 84, ["Funções", "adicionais"], FA, 4, { k: "fa2", lk: "fa1 fa3 di dc" }),
+      rot(504, 249, 84, ["Funções", "adicionais"], FA, 4, { k: "fa3", lk: "fa1 fa2 di dc" }),
+      rot(646, 161, 70, ["Funções", "de transf."], "Funções de transformação: as razões que provocaram o projeto, as funções entregues pelo PA. Podem ser transformações feitas sobre o usuário, ou de energia e de informação, feitas pelo próprio produto.", 3, { k: "ft", lk: "mi" }),
+      rot(720, 249, 96, ["Funções", "estruturais"], "Funções estruturais: garantem a estabilidade e a robustez do PA e abrigam as outras funções, como um chassi, uma moldura ou uma caixa. A estrutura influencia a interação, pela estética e pela adaptação ergonômica dos elementos de informação e controle.", 1, { k: "fe" }, "end"),
+      rot(720, 285, 130, ["Funções estéticas"], "Funções estéticas: ligadas às características artísticas do PA, à beleza e à harmonia. A estrutura tem forte influência sobre elas.", 1, { cl: "zl" }, "end"),
+      `<path class="ln fl fl2" d="M72,316 H350 M354,316 H726"/><path class="ln" d="M70,306 V326 M352,306 V326 M728,306 V326"/><rect class="bgf" x="190" y="307" width="42" height="18"/><rect class="bgf" x="522" y="307" width="36" height="18"/>${T(211, 320, "PCD", "hd", "middle")}${T(540, 320, "PA", "hd", "middle")}`
+    ].join(""), "Clique numa caixa, num tipo de função ou na interface.", LEG("Figura", 39, "Funções técnicas e de interação: as PCD e os PA", 155), " f39");
+  };
+
+  /* Figura 42 · Interação entre os diferentes sistemas do PA */
+  const sbx = (l, t) => `${l}<tspan class="sb" dy="3">${t}</tspan>`;
+  const f42 = () => {
+    const NC = { a: 1, b: 2, c: 3, d: 4 };
+    const cen = p => [f1(p.reduce((a, v) => a + v[0], 0) / p.length), f1(p.reduce((a, v) => a + v[1], 0) / p.length)];
+    const cel = (pre, sis, k, pts) => {
+      const s = k.length === 1, c = cen(pts), n = sis.length, ou = sis.filter(o => o !== k[0]);
+      const d = s ? `Sistema S${k}, numa estrutura com ${n === 4 ? "quatro" : "três"} sistemas: tem uma casa de interação com cada um dos outros (${ou.map(o => "I" + k + o).join(", ")}).`
+        : `I${k}: interação entre os sistemas S${k[0]} e S${k[1]}, anotada do lado de S${k[0]}. É nesta casa que entram as funções técnicas e de interação que ligam os dois. A casa I${k[1]}${k[0]} fica do lado de S${k[1]}.`;
+      const lk = s ? ou.map(o => pre + k + o).join(" ") : `${pre}${k[0]} ${pre}${k[1]} ${pre}${k[1]}${k[0]}`;
+      return `<g data-i="${d}" data-c="${NC[k[0]]}" data-k="${pre}${k}" data-lk="${lk}"><polygon class="z ${s ? "sis" : "itr"}" points="${pts.map(v => v.join(",")).join(" ")}"/><text class="nm${s ? " hd" : ""}" x="${c[0]}" y="${c[1] + 4}" text-anchor="middle">${sbx(s ? "S" : "I", k)}</text></g>`;
+    };
+    /* (a) quatro sistemas: quadrado */
+    const x0 = 60, y0 = 16, L = 280, q = L / 4, TLc = [x0, y0], TR = [x0 + L, y0], BR = [x0 + L, y0 + L], BL = [x0, y0 + L];
+    const Tm = [x0 + L / 2, y0], Rm = [x0 + L, y0 + L / 2], Bm = [x0 + L / 2, y0 + L], Lm = [x0, y0 + L / 2], C = [x0 + L / 2, y0 + L / 2];
+    const iTL = [x0 + q, y0 + q], iTR = [x0 + 3 * q, y0 + q], iBR = [x0 + 3 * q, y0 + 3 * q], iBL = [x0 + q, y0 + 3 * q], S4 = ["a", "b", "c", "d"];
+    const A = [["a", [Tm, iTR, iTL]], ["b", [Rm, iBR, iTR]], ["c", [Bm, iBL, iBR]], ["d", [Lm, iTL, iBL]],
+      ["ad", [TLc, Tm, iTL]], ["da", [TLc, iTL, Lm]], ["ab", [Tm, TR, iTR]], ["ba", [TR, Rm, iTR]], ["bc", [Rm, BR, iBR]], ["cb", [BR, Bm, iBR]], ["cd", [Bm, BL, iBL]], ["dc", [BL, Lm, iBL]],
+      ["ac", [iTL, iTR, C]], ["bd", [iTR, iBR, C]], ["ca", [iBR, iBL, C]], ["db", [iBL, iTL, C]]].map(v => cel("q", S4, v[0], v[1])).join("");
+    /* (b) três sistemas: triângulo dividido em quatro faixas */
+    const ax = 580, ay = 26, s = 76, h = 66, P = (r, j) => [f1(ax + (j - r / 2) * s), f1(ay + r * h)], up = (r, j) => [P(r - 1, j), P(r, j + 1), P(r, j)], S3 = ["a", "b", "c"];
+    const B = `<polygon class="ln" points="${[P(0, 0), P(4, 4), P(4, 0)].map(v => v.join(",")).join(" ")}"/>` +
+      [["a", up(1, 0)], ["ab", up(2, 0)], ["ac", up(2, 1)], ["ba", up(3, 0)], ["ca", up(3, 2)], ["b", up(4, 0)], ["bc", up(4, 1)], ["cb", up(4, 2)], ["c", up(4, 3)]].map(v => cel("t", S3, v[0], v[1])).join("");
+    return FG(42, 760, 348, "Duas formas de organizar as interações entre os sistemas de um produto: um quadrado para quatro sistemas e um triângulo para três", A + B +
+      TL(x0 + L / 2, y0 + L + 30, ["(a) Interações entre sistemas para", "uma estrutura com quatro sistemas"], "lb") + TL(ax, ay + 4 * h + 30, ["(b) Interações entre sistemas para", "uma estrutura com três sistemas"], "lb"),
+      "Clique num sistema (S) ou numa interação (I).", LEG("Figura", 42, "Interação entre os diferentes sistemas do PA", 161), " f42");
+  };
+
+  /* Figura 44 · Espectro da modularidade dos PA */
+  const f44 = () => {
+    const des = (tp, sg, R) => { const m = R / 2, w = R * .16, t = R * .13 * sg; return { q: [[m - w, 0], [m - w, t], [m + w, t], [m + w, 0]], t: [[m - w, 0], [m, t], [m + w, 0]], d: [[m - w * .55, 0], [m - w, t], [m + w, t], [m + w * .55, 0]], 2: [[m - w * 1.6, 0], [m - w * 1.6, t], [m - w * .5, t], [m - w * .5, 0], [m + w * .5, 0], [m + w * .5, t], [m + w * 1.6, t], [m + w * 1.6, 0]] }[tp]; };
+    /* peça de um quarto de círculo, com o canto no ponto (0,0) e o corpo para cima e para a esquerda; h e v: encaixes das duas arestas retas */
+    const peca = (R, h, v) => `M0,0` + des(h[0], h[1], R).map(p => `L${f1(-p[0])},${f1(p[1])}`).join("") + `L${-R},0A${R},${R} 0 0 1 0,${-R}` + des(v[0], v[1], R).reverse().map(p => `L${f1(p[1])},${f1(-p[0])}`).join("") + "Z";
+    const Q = [["a", -1, -1, 1], ["c", 1, -1, 3], ["b", -1, 1, 2], ["d", 1, 1, 4]];
+    const pilha = (x, y, sx, sy, d, cor, n, cl) => `<g transform="translate(${x},${y}) scale(${sx},${sy})" style="--pc:var(--a${cor})">` + Array.from({ length: n }, (_, i) => `<path class="pc${cl || ""}" d="${d}" transform="translate(${-(n - 1 - i) * 5},${-(n - 1 - i) * 5})"/>`).join("") + "</g>";
+    const cx1 = 220, cx2 = 640, cy = 184, R1 = 76, R2 = 42;
+    const EC = { a: [["t", -1], ["q", 1]], c: [["d", 1], ["q", -1]], b: [["t", 1], ["2", -1]], d: [["d", -1], ["2", 1]] };
+    const EA = { a: [["q", -1], ["q", 1]], c: [["q", 1], ["q", -1]], b: [["q", 1], ["q", -1]], d: [["q", -1], ["q", 1]] };
+    const comb = Q.map(([k, sx, sy, c]) => pilha(cx1 + sx * 7, cy + sy * 7, -sx, -sy, peca(R1, EC[k][0], EC[k][1]), c, 3) +
+      T(cx1 + sx * (R1 + 34), cy + sy * 34 + 4, sbx("S", k), "nm hd", "middle") + TL(cx1 + sx * 16, cy + sy * (R1 + 46), ["Componentes", "do tipo " + k], "", sx < 0 ? "end" : "start")).join("");
+    const arb = Q.map(([k, sx, sy, c]) => pilha(cx2 + sx * 4, cy + sy * 4, -sx, -sy, peca(R2, EA[k][0], EA[k][1]), c, 1, " vz") + pilha(cx2 + sx * 76, cy + sy * 76, -sx, -sy, peca(R2, EA[k][0], EA[k][1]), c, 3) +
+      T(cx2 + sx * (R2 + 28), cy + sy * 16 + 4, sbx("S", k), "nm hd", "middle") + TL(cx2 + sx * 92, cy + sy * 152, ["Preferência para", "componentes do tipo " + k], "", "middle")).join("");
+    const cruz = (x, r) => `<path class="ln gd" d="M${x - r},${cy} H${x + r} M${x},${cy - r} V${cy + r}"/>`;
+    return FG(44, 860, 412, "Um eixo com dois extremos: a modularidade combinatória, com interfaces diferentes entre cada par de sistemas, e a modularidade arborescente, com lugares que aceitam componentes de vários tipos", [
+      ZN(20, 8, 400, 340, "Modularidade combinatória: o produto é pensado de forma flexível para acomodar componentes diferentes, sem ter um corpo básico. As interfaces entre cada par de sistemas são diferentes: cada sistema recebe os componentes do seu tipo.", { c: 1 }, cruz(cx1, 118) + comb, "sm"),
+      ZN(440, 8, 400, 340, "Modularidade arborescente: os sistemas são ainda mais flexíveis, porque têm lugares que podem ser preenchidos com componentes de um tipo preferido, mas não exclusivo. Para isso, as interfaces entre os pares de sistemas devem ser as mesmas, sempre que for tecnicamente possível.", { c: 3 }, cruz(cx2, 70) + arb, "sm"),
+      `<g data-i="Espectro: os dois desenhos são os casos extremos. Entre eles há possibilidades intermediárias, que aumentam a variedade de PA de forma controlada." data-c="2" class="lac"><path class="hit" d="M${cx1},372 H${cx2}"/><path class="lc" d="M${cx1},372 H${cx2} M${cx1 + 115},366 V378 M${cx1 + 230},366 V378 M${cx1 + 345},366 V378"/><rect class="pt8" x="${cx1 - 4}" y="368" width="8" height="8"/><rect class="pt8" x="${cx2 - 4}" y="368" width="8" height="8"/></g>`,
+      T(cx1, 398, "Modularidade combinatória", "hd", "middle"), T(cx2, 398, "Modularidade arborescente", "hd", "middle")
+    ].join(""), "Clique num dos extremos ou no eixo entre eles.", LEG("Figura", 44, "Espectro da modularidade dos PA", 165), " f44");
+  };
+
+  /* Figura 47 · Decisão acerca dos detalhes dos componentes do PA */
+  const f47 = () => {
+    const x0 = 250, y0 = 44, w = 190, h = 112;
+    const qd = (i, j, c, d) => `<g data-i="${d}" data-c="${c}"><rect class="zona sl" x="${x0 + i * w}" y="${y0 + j * h}" width="${w}" height="${h}"/></g>`;
+    return FG(47, 760, 290, "Quadro com duas colunas, compra e fabricação, e duas linhas, reutilização e projeto; os componentes do produto se espalham pelos quatro quadrantes", [
+      `<path class="bl47" d="M${x0 + w},${y0 + 6} C${x0 + w + 56},${y0 + 10} ${x0 + w + 106},${y0 + 62} ${x0 + w + 110},${y0 + h + 2} C${x0 + w + 108},${y0 + h + 58} ${x0 + w + 62},${y0 + 2 * h - 12} ${x0 + w + 4},${y0 + 2 * h - 8} C${x0 + w - 60},${y0 + 2 * h - 10} ${x0 + w - 112},${y0 + h + 60} ${x0 + w - 112},${y0 + h} C${x0 + w - 110},${y0 + 60} ${x0 + w - 60},${y0 + 8} ${x0 + w},${y0 + 6}Z"/>`,
+      qd(0, 0, 4, "Compra e reutilização: componente que já foi experimentado e está num catálogo. Os fornecedores de componentes comuns são escolhidos pela qualidade e confiabilidade das peças, pelos prazos e pelos preços."),
+      qd(1, 0, 2, "Fabricação e reutilização: componente que a empresa fabrica e já experimentou. Vale comparar o benefício de reutilizá-lo com o de uma atualização tecnológica ou estética."),
+      qd(0, 1, 3, "Compra e projeto: componente novo vindo de fora. Quando ele é central para o produto, é o fornecedor, tratado como parceiro, que costuma fazer o projeto detalhado."),
+      qd(1, 1, 1, "Fabricação e projeto: é aqui, no lado inferior direito, que se concentra o projeto detalhado das peças do PA, seguindo a experiência da empresa e da rede de fornecedores."),
+      `<path class="ln" pointer-events="none" d="M${x0 + w},${y0} V${y0 + 2 * h} M${x0},${y0 + h} H${x0 + 2 * w}"/>`,
+      T(x0 + w / 2, y0 - 12, "Compra", "hd", "middle"), T(x0 + w * 1.5, y0 - 12, "Fabricação", "hd", "middle"), T(x0 - 14, y0 + h / 2 + 4, "Reutilização", "hd", "end"), T(x0 - 14, y0 + h * 1.5 + 4, "Projeto", "hd", "end")
+    ].join(""), "A mancha representa os componentes do PA, espalhados pelos quatro quadrantes. Clique num quadrante.", LEG("Figura", 47, "Decisão acerca dos detalhes dos componentes do PA", 170), " f47");
+  };
+
+  /* Figura 49 · Níveis hierárquicos dos sistemas */
+  const f49 = () => {
+    const ci = (x, y, r, c) => `<circle class="n${c}" cx="${x}" cy="${y}" r="${r}"/>`, y = 112, pc = (x, yy) => ci(x, yy, 7, 0);
+    const sub = (x, yy, r) => ci(x, yy, r, 1) + pc(x - r * .28, yy - r * .34) + pc(x + r * .3, yy + r * .36);
+    const mod = (x, yy, r) => ci(x, yy, r, 2) + sub(x + r * .22, yy + r * .12, r * .6) + pc(x - r * .58, yy - r * .34) + pc(x - r * .5, yy + r * .46);
+    const col = (i, x0, x1, t, d, des) => `<g data-i="${d}" data-c="${i + 1}"><rect class="zona" x="${x0}" y="14" width="${x1 - x0}" height="184"/>${T((x0 + x1) / 2, 34, t, "hd", "middle")}${des}</g>`;
+    return FG(49, 760, 206, "Quatro níveis, da esquerda para a direita: peças, submontagens, módulos e produto assistivo, cada um contendo os anteriores", [
+      col(0, 30, 170, "Peças", "Peças: as unidades indivisíveis que compõem os sistemas de um PA. Podem ser fixadas a subconjuntos, a módulos ou diretamente ao dispositivo.", pc(100, y)),
+      col(1, 170, 340, "Submontagens", "Submontagens (subconjuntos): reúnem peças diferentes, mas não entregam uma função. Servem à montagem, porque grupos de peças sempre montados juntos podem ser planejados e montados antes, e servem como unidade de pedido a um fornecedor.", sub(255, y, 30)),
+      col(2, 340, 520, "Módulos", "Módulos: sistemas responsáveis pela entrega de uma função do produto, em geral não compartilhada com outras partes. São feitos de subconjuntos e de peças individuais.", mod(430, y, 46)),
+      col(3, 520, 730, "PA", "PA (dispositivo): o produto oferecido pela empresa. É composto de sistemas, que podem ser módulos, subconjuntos e peças. Uma peça pode entrar no PA pelo nível da submontagem, do módulo ou da estrutura do produto final.", ci(625, y, 70, 3) + mod(600, y - 14, 38) + sub(662, y - 20, 22) + sub(640, y + 40, 20) + pc(590, y + 44) + pc(672, y + 16) + pc(618, y - 58) + pc(668, y - 50)),
+      `<path class="ln gd" d="M30,14 V198 M170,14 V198 M340,14 V198 M520,14 V198 M730,14 V198"/>`
+    ].join(""), "Clique num nível.", LEG("Figura", 49, "Níveis hierárquicos dos sistemas", 173), " f49");
+  };
+
+  /* Figura 56 · A embalagem e enriquecimento da oferta de PA */
+  const NV8 = [["Projeto", "o produto é projetado para o cliente."], ["Fabricação", "produtos feitos sob encomenda a partir de modelos básicos predefinidos."], ["Montagem", "componentes modulares são combinados em configurações diferentes, conforme o pedido."], ["Personalização adicional", "ajustes feitos no ponto de entrega."], ["Serviços adicionais", "serviços oferecidos no ponto de entrega do produto."], ["Embalagem e distribuição", "o mesmo produto em tamanhos ou embalagens diferentes, conforme o mercado."], ["Uso", "o produto se adapta a funções e situações diferentes enquanto é usado."], ["Padronização", "o mesmo produto para todos."]];
+  const f56 = () => {
+    const X = [70, 206, 342, 478, 614], w = 116, yb = 164, h = 40;
+    const cad = [["Fornecedor", "Fornecedor: entrega peças, submontagens ou módulos. Nenhum nível de personalização nasce aqui.", ""], ["Fabricante", "Fabricante: onde acontece a personalização por projeto e por fabricação.", "n0 n1"], ["Montador", "Montador: onde componentes modulares são combinados conforme o pedido. O processo de embalagem pode começar aqui.", "n2 pe"], ["Distribuidor", "Distribuidor: pode ser só um armazém intermediário, mas também o lugar onde os pedidos ganham embalagens personalizadas ou um serviço adicional. Em alguns casos, até a montagem do PA é feita aqui.", "n3 n4 n5 pe"], ["PCD", "PCD: quem recebe a oferta. A personalização no uso acontece com ela; no produto padronizado, não há personalização.", "n6 n7"]];
+    const on = [1, 1, 2, 3, 3, 3, 4, 4], NL = [["Projeto"], ["Fabricação"], ["Montagem"], ["Personalização", "adicional"], ["Serviços", "adicionais"], ["Embalagem e", "distribuição"], ["Uso"], ["Padronização"]], pos = {};
+    [1, 2, 3, 4].forEach(c => { let y = yb - 24; NL.map((n, i) => i).filter(i => on[i] === c).reverse().forEach(i => { const n = NL[i].length; pos[i] = y - (n - 1) * 14; y -= n * 14 + 9; }); });
+    const niv = NV8.map((n, i) => { const x = X[on[i]], y = pos[i], l = NL[i];
+      return `<g data-i="Nível ${i + 1} · ${n[0]}: ${n[1]}" data-c="${on[i]}" data-k="n${i}" data-lk="c${on[i]}"><rect class="zona" x="${x - 6}" y="${y - 14}" width="${w + 12}" height="${l.length * 14 + 7}" rx="2"/>${l.map((t, q) => T(x, y + q * 14, t)).join("")}</g>`; }).join("");
+    const cx = cad.map((c, i) => CX(X[i], yb, w, h, [c[0]], c[1], { c: i ? i : 1, k: "c" + i, lk: c[2] })).join("");
+    return FG(56, 760, 276, "Cadeia de suprimentos, do fornecedor à pessoa com deficiência, com os oito níveis de personalização sobre o elo em que cada um acontece e o processo de embalagem entre o montador e o distribuidor", [
+      `<line class="ln" x1="56" y1="${yb - 12}" x2="744" y2="${yb - 12}"/>`,
+      `<text class="lb" text-anchor="middle" transform="translate(24,${yb - 70}) rotate(-90)">Níveis de</text><text class="lb" text-anchor="middle" transform="translate(38,${yb - 70}) rotate(-90)">personalização</text>`,
+      `<text class="lb" text-anchor="middle" transform="translate(24,${yb + 30}) rotate(-90)">Cadeia de</text><text class="lb" text-anchor="middle" transform="translate(38,${yb + 30}) rotate(-90)">suprimentos</text>`,
+      `<path class="ln fl" d="M${X[0] + w + 2},${yb + h / 2} H${X[1] - 2} M${X[1] + w + 2},${yb + h / 2} H${X[2] - 2} M${X[2] + w + 2},${yb + h / 2} H${X[3] - 2} M${X[3] + w + 2},${yb + h / 2} H${X[4] - 2}"/>`,
+      niv, cx,
+      `<g data-i="Processo de embalagem: fica entre a montagem e a distribuição. Escolher onde ele acontece é uma forma de enriquecer a oferta para a PCD, sobretudo nos distribuidores." data-c="2" data-k="pe" data-lk="c2 c3" class="lac"><path class="hit" d="M${X[2]},${yb + h + 18} H${X[3] + w}"/><path class="lc" d="M${X[2]},${yb + h + 8} V${yb + h + 18} H${X[3] + w} V${yb + h + 8} M${(X[2] + X[3] + w) / 2},${yb + h + 18} V${yb + h + 28}"/>${T((X[2] + X[3] + w) / 2, yb + h + 46, "Processo de embalagem", "hd", "middle")}</g>`
+    ].join(""), "Clique num elo da cadeia, num nível de personalização ou no processo de embalagem.", LEG("Figura", 56, "A embalagem e enriquecimento da oferta de PA", 184), " f56");
+  };
+
+  return { 19: f19, 20: f20, 21: f21, 22: f22, 23: f23, 24: f24, 25: f25, 26: f26, 27: f27, 39: f39, 42: f42, 44: f44, 47: f47, 49: f49, 56: f56, N25, G25, NV8 };
 })();
 const FIG = n => FIGS[n]();
 
@@ -231,7 +359,8 @@ function FIG_INIT(root) {
       bx.querySelectorAll(".cel").forEach(c => c.classList.toggle("on", +c.dataset.r === r && +c.dataset.n === n));
       if (!fala || !out) return;
       bx.querySelectorAll("g[data-i].on").forEach(g => g.classList.remove("on"));
-      out.textContent = `${N[r][0]}: ${N[r][1]} Nesta oferta: estilo no nível ${nv[0]}, conforto no nível ${nv[1]} e função no nível ${nv[2]}, de 8.`;
+      const nm = i => `nível ${nv[i]} (${FIGS.NV8[nv[i] - 1][0].toLowerCase()})`;
+      out.textContent = `${N[r][0]}: ${N[r][1]} Nesta oferta: estilo no ${nm(0)}, conforto no ${nm(1)} e função no ${nm(2)}.`;
       out.style.setProperty("--ic", "color-mix(in srgb,var(--a1) 45%,transparent)"); out.classList.add("tem", "vn");
     };
     bx.querySelectorAll(".cel").forEach(c => {

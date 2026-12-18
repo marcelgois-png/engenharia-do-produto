@@ -234,6 +234,8 @@ ${LADO(`<p>A etapa começa pelas funções técnicas. Função é o que um eleme
 <p>Nos auxílios de marcha, as funções estruturais são a própria estrutura (haste ou quadro) e o ajuste de altura.</p>
 <p>Como mostrou a matriz de plataformas da aula 06, é na estrutura que se decide o que pode ser compartilhado entre bengalas, muletas e andadores.</p>
 <!--/caso-->
+<p>Num produto hipotético, as três funções técnicas se arrumam assim diante da pessoa: os mecanismos internos são comandados pelos dispositivos de controle, e as suas reações chegam ao usuário pelos dispositivos de informação.</p>
+${FIG(39)}
 <p>Ao final da modelagem funcional, a equipe tem o modelo técnico completo: as três camadas de funções, com o que cada uma precisa entregar. É a base para as funções de interação e para gerar alternativas.</p>`
 ]
 });
