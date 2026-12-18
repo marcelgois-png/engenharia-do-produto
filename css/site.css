@@ -211,3 +211,6 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 
 .hold span{letter-spacing:.04em}
 @media (max-width:860px){:root{--pw:auto}}
+.panel.info .x-row .full p+p{margin-top:9px}
+.panel.info .x-row .full ul{list-style:none;margin:0;padding:0}
+.pg-text .livro-t{font-size:15px;line-height:1.25;color:var(--pink);margin:0 0 4px;max-width:30ch}

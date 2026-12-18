@@ -75,21 +75,20 @@ const PAGINAS = {
     <p>Pesquisa e faz extensão aplicadas ao desenvolvimento de produtos de Tecnologia Assistiva e de mobilidade urbana, com colaboração no PPGEPS na área de manufatura aditiva.</p>
     <h2>Interesses</h2>
     <ul class="rows"><li><span>01</span><span>Produtos assistivos para pessoas com deficiência</span><span></span></li><li><span>02</span><span>Produtos para a mobilidade urbana</span><span></span></li><li><span>03</span><span>Gestão baseada em indicadores</span><span></span></li></ul>`},
-  livro: {titulo:"O livro",
+  livro: {titulo:"O livro", info:true,
    esq:[
-     [{t:"Ficha", l:["Editora UFPB, João Pessoa, 2022","E-book, 203 páginas","10 capítulos"]},
-      {t:"Acesso", l:[{t:"Ler o e-book na Editora UFPB", href:"https://www.editora.ufpb.br/press5/index.php/UFPB/catalog/book/874"}]}],
-     [{t:"Etapas do modelo", l:["Descoberta","Definição","Desenvolvimento","Distribuição"]},
-      {t:"Nas aulas", l:[{t:"06 a 09 · Descoberta", href:"#aula-05"},{t:"10 a 12 · Definição", href:"#aula-09"},{t:"13 · Desenvolvimento", href:"#aula-12"},{t:"14 · Distribuição", href:"#aula-13"}]}]
+     [{t:"Sinopse", full:true, p:[
+       "A inclusão social de Pessoas com Deficiência (PCD) pode ser facilitada através da acessibilidade de espaços e informações, bem como através da oferta de Produtos de Assistência (PA) que ajudam a aliviar e lidar com as dificuldades causadas pela deficiência. Estes são dois campos complementares que visam dar suporte às PCD. Neste livro, estamos interessados na relação entre a pessoa e os PA propostos.",
+       "Neste contexto, focalizamos os problemas de insatisfação ou mesmo de abandono destes produtos em um mercado onde os usuários são muito heterogêneos e os fabricantes têm dificuldade em oferecer uma variedade de produtos que satisfaçam as necessidades e características dos usuários com preços acessíveis.",
+       "Esta obra apresenta um modelo para a concepção de PA que visa conciliar o atendimento às necessidades e desejos das PCD por variedade adequada de PA garantindo a viabilidade técnica e econômica daqueles que se propõem fabricar este tipo de produto."]}],
+     [{t:"Ficha", full:true, l:["Marcel de Gois Pinto","Editora UFPB, João Pessoa","Publicado em 8 de agosto de 2022","E-book, 203 páginas","ISBN 978-65-5942-184-8"]}],
+     [{t:"Acesso", full:true, l:[{t:"Ler o e-book na Editora UFPB", href:"https://www.editora.ufpb.br/press5/index.php/UFPB/catalog/book/874"}]}],
+     [{t:"Etapas nas aulas", full:true, l:[{t:"Descoberta · aulas 06 a 09", href:"#aula-05"},{t:"Definição · aulas 10 a 12", href:"#aula-09"},{t:"Desenvolvimento · aula 13", href:"#aula-12"},{t:"Distribuição · aula 14", href:"#aula-13"}]}]
    ],
-   lado:{rotulo:"O livro", fotos:[
-     {src:"img/livro-capa.jpg", alt:"Capa do livro Concepção de produtos assistivos para pessoas com deficiência", cap:["Capa","Editora UFPB, 2022"]},
-     {src:"img/livro-modelo.jpg", alt:"Figura 18 do livro: visão geral do modelo de concepção de produtos assistivos", cap:["Figura 18","Visão geral do modelo"]}]},
+   lado:{fotos:[{src:"img/livro-capa.jpg", alt:"Capa do livro Concepção de produtos assistivos para pessoas com deficiência"}]},
    html:`
-    <h2>Concepção de produtos assistivos para pessoas com deficiência</h2>
-    <p>Marcel de Gois Pinto. João Pessoa: Editora UFPB, 2022. E-book, 203 páginas.</p>
-    <p>O livro apresenta o modelo de concepção de produtos assistivos usado na disciplina, das bases conceituais às quatro etapas do processo.</p>
-    <p><a href="https://www.editora.ufpb.br/press5/index.php/UFPB/catalog/book/874" target="_blank" rel="noopener">Ler o e-book na Editora UFPB</a></p>
+    <h2>Livro</h2>
+    <p class="livro-t">Concepção de produtos assistivos para pessoas com deficiência</p>
     <h2>Capítulos</h2>
     <ul class="rows"><li><span>01</span><span>As pessoas com deficiência (PCD)</span><span></span></li><li><span>02</span><span>Os produtos assistivos (PA)</span><span></span></li><li><span>03</span><span>A concepção de produtos e a PCD</span><span></span></li><li><span>04</span><span>O processo de concepção de produtos</span><span></span></li><li><span>05</span><span>Projetando produtos assistivos</span><span></span></li><li><span>06</span><span>Os princípios de concepção</span><span></span></li><li><span>07</span><span>Etapa de Descoberta</span><span></span></li><li><span>08</span><span>Etapa de Definição</span><span></span></li><li><span>09</span><span>Etapa de Desenvolvimento</span><span></span></li><li><span>10</span><span>Etapa de Distribuição</span><span></span></li></ul>`},
   videos: {titulo:"Os vídeos",
