@@ -114,7 +114,9 @@ ${LEG("Tabela",7,"Diferenças entre bens e serviços: visão tradicional",67)}`,
   </div>
   <p class="sps-i ar-out" aria-live="polite">Orientado ao uso: a cadeira é alugada ou compartilhada. O cliente paga pelo uso e não precisa ser dono.</p>
 </div>
-${LEG("Figura",8,"Tipos de sistemas de produto-serviço",69)}`,
+${LEG("Figura",8,"Tipos de sistemas de produto-serviço",69)}
+<p>Na prática, as duas pontas dessa faixa quase não existem: um produto é um bem e um serviço ao mesmo tempo. Clique em cada lado e na linha que os divide.</p>
+${FIG(9)}`,
 
 /* 01.3 Classes de produtos assistivos */
 `<p>Produto assistivo é qualquer produto (dispositivo, equipamento, instrumento ou software) feito para:</p>
@@ -140,8 +142,9 @@ ${LEG("Figura",8,"Tipos de sistemas de produto-serviço",69)}`,
   </svg>
   <p class="venn-i ar-out" aria-live="polite">Clique num grupo para ver o que ele reúne.</p>
 </div>
-${LEG("Figura",3,"PA e Equipamentos de Reabilitação",55)}
-<p>A diferença mais importante é entre o produto assistivo e o equipamento de reabilitação.</p>
+<p>A diferença mais importante é entre o produto assistivo e o equipamento de reabilitação. Quatro variáveis separam um do outro: a aceitação do produto, a sua propriedade, a duração da perda de capacidade e a duração do uso. Clique em cada produto e em cada seta.</p>
+${FIG(3)}
+<p>O mesmo, em forma de quadro.</p>
 <table class="ar-tabela">
   <thead><tr><th></th><th class="c-b">Equipamento de reabilitação</th><th class="c-s">Produto assistivo</th></tr></thead>
   <tbody>

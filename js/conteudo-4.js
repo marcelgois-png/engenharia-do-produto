@@ -48,6 +48,8 @@ Object.assign(CONTEUDO, {
   </div>
   <p class="ar-out" aria-live="polite"></p>
 </div>
+<p>Feita produto a produto, a decomposição mostra divisões que não coincidem. É a análise transversal, olhando todos os PA de uma plataforma ao mesmo tempo, que pode revelar uma estrutura comum, descrita por um conjunto de sistemas. Clique em cada parte.</p>
+${FIG(34)}
 <!--caso:Da bengala com assento à estrutura genérica|Dispositivos de auxílio à marcha-->
 <p>Uma bengala com assento, decomposta e com as interações entre os elementos.</p>
 <table class="ar-tabela ar-dsm">
@@ -77,7 +79,6 @@ ${LEG("Tabela",14,"Decomposição e análise de PA selecionados (PIMMLER, EPPING
   </ul></li></ul>
   <p class="ar-out" aria-live="polite"></p>
 </div>
-${LEG("Figura",34,"Estrutura transversal para a plataforma de PA",146)}
 <!--/caso-->`,
 
 /* 08.4 Análise dos produtos selecionados */

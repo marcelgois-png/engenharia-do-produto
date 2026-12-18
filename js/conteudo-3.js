@@ -14,43 +14,19 @@ Object.assign(CONTEUDO, {
   </div>
   ${ABAF}
 </div>
-<p>Um modelo procedimental combina três ritmos: etapas longas, que não se repetem; atividades curtas, que se repetem dentro de cada etapa; e decisões, que dependem da abordagem escolhida.</p>
-<div class="ar-svg">
-  <svg viewBox="0 0 640 170" role="img" aria-label="Estrutura de um modelo procedimental">
-    <text class="lb" x="0" y="74">Entradas</text><text class="lb" x="640" y="74" text-anchor="end">Saídas</text>
-    <path class="ln fl" d="M0,84 L70,84 M570,84 L640,84"/>
-    <rect class="z" x="70" y="40" width="150" height="88" rx="2"/><rect class="z" x="245" y="40" width="150" height="88" rx="2"/><rect class="z" x="420" y="40" width="150" height="88" rx="2"/>
-    <text x="145" y="30" text-anchor="middle">Etapa 1</text><text x="320" y="30" text-anchor="middle">Etapa 2</text><text x="495" y="30" text-anchor="middle">Etapa n</text>
-    <path class="c1" d="M100,100 C100,60 190,60 190,84 C190,108 120,108 120,84 C120,70 170,70 170,84"/>
-    <path class="c1" d="M275,100 C275,60 365,60 365,84 C365,108 295,108 295,84 C295,70 345,70 345,84"/>
-    <path class="c1" d="M450,100 C450,60 540,60 540,84 C540,108 470,108 470,84 C470,70 520,70 520,84"/>
-    <text class="lb tx1" x="145" y="120" text-anchor="middle">atividades</text>
-    <rect class="z" x="70" y="138" width="500" height="14" rx="2"/><text class="lb" x="320" y="149" text-anchor="middle">Abordagem e método</text>
-  </svg>
-</div>
-<p>Modelos baseados em etapas encadeiam documentos: cada etapa transforma o que recebeu em algo mais concreto.</p>
-<div class="ar-cadeia">
-  <div><h6>1 · Definição do problema</h6><span>Necessidades</span><span>Problema</span><span>Requisitos do produto</span></div>
-  <div><h6>2 · Definição do conceito</h6><span>Estrutura funcional</span><span>Princípios físicos</span><span>Princípio escolhido</span><span>Ideia do produto</span></div>
-  <div><h6>3 · Projeto</h6><span>Conceito</span><span>Arranjo físico</span></div>
-  <div><h6>4 · Detalhamento</h6><span>Descrição final</span></div>
-</div>
-${LEG("Figura",15,"Modelo genérico para a concepção de produtos",100)}`,
+<p>Os dois últimos critérios aparecem juntos na figura abaixo: nas linhas, atividades do processo de concepção; nas colunas, etapas clássicas do desenvolvimento de um produto. Cada caminho é uma abordagem. Clique nos caminhos, nas atividades e nas etapas.</p>
+${FIG(14)}
+<p>Um modelo de concepção tem três níveis, um dentro do outro: a abordagem, o método e, dentro dele, as etapas com as suas atividades.</p>
+${FIG(15)}
+<p>Etapas e atividades têm ritmos diferentes: as etapas são longas e não se repetem; as atividades são curtas e se repetem. Da combinação das duas saem quatro tipos de modelo de processo.</p>
+${FIG(16)}`,
 
 /* 05.2 Modelo de concepção adotado */
 `<p>A disciplina usa um modelo feito para produtos assistivos: quatro etapas em funil, atravessadas por uma espiral de atividades e envolvidas por três princípios. Arraste para girar, use a roda do mouse para aproximar, veja de lado, em 3D ou em corte, e clique em qualquer parte: etapas, atividades, espiral, transições, princípios, entradas e saídas. Com as caixas de baixo você apaga ou traz de volta cada elemento, para montar o modelo aos poucos.</p>
 <div class="m3d" data-m3d></div>
 ${LEG("Figura",18,"Visão geral do modelo de concepção de PA",107)}
-<p>O modelo tem quatro componentes. Clique em cada um.</p>
-<div data-abas>
-  <div class="ar-abas">
-    <button type="button" class="on" data-i="Etapas, ligadas por atividades de transição que passam o trabalho de uma equipe para a seguinte."><b>a</b>Etapas e transições</button>
-    <button type="button" data-i="Princípios de concepção, que valem para todas as etapas."><b>b</b>Princípios</button>
-    <button type="button" data-i="Uma espiral de atividades em cada etapa: as atividades se repetem até a etapa estar madura."><b>c</b>Espiral de atividades</button>
-    <button type="button" data-i="Tarefas específicas, cada uma com seus métodos e ferramentas."><b>d</b>Tarefas, métodos e ferramentas</button>
-  </div>
-  <p class="ar-out" aria-live="polite"></p>
-</div>`,
+<p>O modelo é desenhado com quatro símbolos. Clique em cada um.</p>
+${FIG(17)}`,
 
 /* 05.3 Princípios de concepção */
 `<h5>Interação e avaliação de uma oferta de PA</h5>
@@ -188,6 +164,8 @@ ${FIG(27)}
 
 /* 06.4 Plataformas para os produtos */
 `<p>Famílias com funções parecidas podem compartilhar elementos de construção e formar <b>plataformas</b>. Para encontrá-las, a equipe compara a arquitetura dos produtos: estrutura, modo de uso e tecnologias.</p>
+<p>Família e plataforma não são a mesma coisa. A família junta produtos que cumprem funções parecidas; a plataforma, produtos com estrutura parecida. A figura parte de uma classe de PA, com as suas subclasses e categorias. Clique em cada elemento.</p>
+${FIG(30)}
 <!--caso:As plataformas da família|Dispositivos de auxílio à marcha-->
 <p>A matriz cruza os produtos da família com os elementos de construção. Clique no nome de um elemento para ver que produtos o compartilham.</p>
 <table class="ar-tabela ar-cruz" data-cruz>
@@ -204,7 +182,6 @@ ${FIG(27)}
     <tr><th>Mesa de marcha</th><td></td><td></td><td class="x" data-col="3"></td><td></td><td></td><td class="x" data-col="6"></td><td></td><td class="x" data-col="8"></td><td></td><td class="x" data-col="10"></td></tr>
   </tbody>
 </table>
-${LEG("Figura",30,"Definição de Famílias e Plataformas de PA",139)}
 <p>Daí saem opções de plataforma. Uma plataforma de <b>haste</b> serviria a bengalas e muletas, trocando apenas o tipo de suporte. Uma plataforma de <b>quadro</b> serviria a quadros e andadores, com ou sem rodas e assento. Uma terceira opção junta as duas a partir de punhos e ponteiras comuns. A família também cruza com produtos de outros grupos, como patinetes e carrinhos do grande público, o que abre caminho para economias de escala.</p>
 <!--/caso-->`
 ],
@@ -221,6 +198,8 @@ ${LEG("Figura",30,"Definição de Famílias e Plataformas de PA",139)}
   </div>
   ${ABAF}
 </div>
+<p>O que as quatro frentes procuram cabe numa figura: os fatores a identificar e, saindo deles, as capacidades e as preferências de cada pessoa. Clique em cada parte.</p>
+${FIG(31)}
 <!--caso:Padrões de marcha e mapa da família|Dispositivos de auxílio à marcha-->
 <p>No caso dos auxílios de marcha, os aspectos médicos mostram as forças que o corpo e o produto recebem e os padrões de marcha de cada produto. Clique em cada padrão: a grade mostra quem avança em cada tempo (no exemplo, a perna direita é a afetada).</p>
 <div data-abas data-mat>

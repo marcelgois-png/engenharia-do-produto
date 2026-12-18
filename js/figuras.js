@@ -271,13 +271,15 @@ const FIGS = (() => {
       "Clique num sistema (S) ou numa interação (I).", LEG("Figura", 42, "Interação entre os diferentes sistemas do PA", 161), " f42");
   };
 
+  /* peças de um quarto de círculo com encaixes (Figuras 34 e 44) */
+  const des = (tp, sg, R) => { const m = R / 2, w = R * .16, t = R * .13 * sg; return { q: [[m - w, 0], [m - w, t], [m + w, t], [m + w, 0]], t: [[m - w, 0], [m, t], [m + w, 0]], d: [[m - w * .55, 0], [m - w, t], [m + w, t], [m + w * .55, 0]], 2: [[m - w * 1.6, 0], [m - w * 1.6, t], [m - w * .5, t], [m - w * .5, 0], [m + w * .5, 0], [m + w * .5, t], [m + w * 1.6, t], [m + w * 1.6, 0]] }[tp]; };
+  /* peça de um quarto de círculo, com o canto no ponto (0,0) e o corpo para cima e para a esquerda; h e v: encaixes das duas arestas retas */
+  const peca = (R, h, v) => `M0,0` + des(h[0], h[1], R).map(p => `L${f1(-p[0])},${f1(p[1])}`).join("") + `L${-R},0A${R},${R} 0 0 1 0,${-R}` + des(v[0], v[1], R).reverse().map(p => `L${f1(p[1])},${f1(-p[0])}`).join("") + "Z";
+  const pilha = (x, y, sx, sy, d, cor, n, cl) => `<g transform="translate(${x},${y}) scale(${sx},${sy})" style="--pc:var(--a${cor})">` + Array.from({ length: n }, (_, i) => `<path class="pc${cl || ""}" d="${d}" transform="translate(${-(n - 1 - i) * 5},${-(n - 1 - i) * 5})"/>`).join("") + "</g>";
+
   /* Figura 44 · Espectro da modularidade dos PA */
   const f44 = () => {
-    const des = (tp, sg, R) => { const m = R / 2, w = R * .16, t = R * .13 * sg; return { q: [[m - w, 0], [m - w, t], [m + w, t], [m + w, 0]], t: [[m - w, 0], [m, t], [m + w, 0]], d: [[m - w * .55, 0], [m - w, t], [m + w, t], [m + w * .55, 0]], 2: [[m - w * 1.6, 0], [m - w * 1.6, t], [m - w * .5, t], [m - w * .5, 0], [m + w * .5, 0], [m + w * .5, t], [m + w * 1.6, t], [m + w * 1.6, 0]] }[tp]; };
-    /* peça de um quarto de círculo, com o canto no ponto (0,0) e o corpo para cima e para a esquerda; h e v: encaixes das duas arestas retas */
-    const peca = (R, h, v) => `M0,0` + des(h[0], h[1], R).map(p => `L${f1(-p[0])},${f1(p[1])}`).join("") + `L${-R},0A${R},${R} 0 0 1 0,${-R}` + des(v[0], v[1], R).reverse().map(p => `L${f1(p[1])},${f1(-p[0])}`).join("") + "Z";
     const Q = [["a", -1, -1, 1], ["c", 1, -1, 3], ["b", -1, 1, 2], ["d", 1, 1, 4]];
-    const pilha = (x, y, sx, sy, d, cor, n, cl) => `<g transform="translate(${x},${y}) scale(${sx},${sy})" style="--pc:var(--a${cor})">` + Array.from({ length: n }, (_, i) => `<path class="pc${cl || ""}" d="${d}" transform="translate(${-(n - 1 - i) * 5},${-(n - 1 - i) * 5})"/>`).join("") + "</g>";
     const cx1 = 220, cx2 = 640, cy = 184, R1 = 76, R2 = 42;
     const EC = { a: [["t", -1], ["q", 1]], c: [["d", 1], ["q", -1]], b: [["t", 1], ["2", -1]], d: [["d", -1], ["2", 1]] };
     const EA = { a: [["q", -1], ["q", 1]], c: [["q", 1], ["q", -1]], b: [["q", 1], ["q", -1]], d: [["q", -1], ["q", 1]] };
@@ -344,7 +346,7 @@ const FIGS = (() => {
     ].join(""), "Clique num elo da cadeia, num nível de personalização ou no processo de embalagem.", LEG("Figura", 56, "A embalagem e enriquecimento da oferta de PA", 184), " f56");
   };
 
-  return { 19: f19, 20: f20, 21: f21, 22: f22, 23: f23, 24: f24, 25: f25, 26: f26, 27: f27, 39: f39, 42: f42, 44: f44, 47: f47, 49: f49, 56: f56, N25, G25, NV8 };
+  return { 19: f19, 20: f20, 21: f21, 22: f22, 23: f23, 24: f24, 25: f25, 26: f26, 27: f27, 39: f39, 42: f42, 44: f44, 47: f47, 49: f49, 56: f56, N25, G25, NV8, _: { T, TL, CX, ZN, FG, f1, sbx, peca, pilha, AT } };
 })();
 const FIG = n => FIGS[n]();
 
@@ -370,4 +372,5 @@ function FIG_INIT(root) {
     });
     bx.querySelectorAll("g[data-i]").forEach(g => g.addEventListener("click", () => bx.querySelectorAll(".cel.on").forEach(c => c.classList.remove("on"))));
   });
+  if (FIGS.init2) FIGS.init2(root);
 }

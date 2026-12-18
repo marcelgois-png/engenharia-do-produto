@@ -183,18 +183,8 @@ ${TRIO([FOTO("32357250","HONG SON","Marceneiro cortando madeira numa oficina"), 
   </div>
   <p class="ar-out" aria-live="polite"></p>
 </div>
-<p>O segundo ponto merece um gráfico. Durante a concepção gasta-se pouco, mas quase todo o custo futuro já fica decidido. Na produção, sobra uma margem pequena para reduzir custos.</p>
-<div class="ar-svg">
-  <svg viewBox="0 0 640 250" role="img" aria-label="Custo comprometido e custo incorrido ao longo do tempo">
-    <line class="ax" x1="40" y1="20" x2="40" y2="210"/><line class="ax" x1="40" y1="210" x2="630" y2="210"/>
-    <line class="ln" x1="300" y1="20" x2="300" y2="210" stroke-dasharray="3 4"/>
-    <text class="lb" x="170" y="232" text-anchor="middle">Desenvolvimento</text><text class="lb" x="465" y="232" text-anchor="middle">Produção</text>
-    <path class="c1" d="M40,210 C90,120 160,60 300,45 S520,30 620,28"/>
-    <path class="c2" d="M40,210 C200,206 280,195 320,175 S500,60 620,30"/>
-    <text class="tx1" x="120" y="70">Custo comprometido</text><text class="tx2" x="380" y="150">Custo incorrido</text>
-    <text class="big" x="310" y="70">80 a 90%</text><text class="lb" x="520" y="20">10 a 20% de margem</text>
-  </svg>
-</div>`,
+<p>O segundo ponto merece um gráfico. Durante o projeto gasta-se pouco, mas quase todo o custo futuro já fica decidido. Na produção, sobra uma margem pequena para reduzir custos. Clique nas curvas e nas faixas.</p>
+${FIG(12)}`,
 
 /* 03.4 Os produtos e as deficiências */
 `<p>Pessoa com deficiência é quem tem uma ou mais deficiências, limitações de atividade ou restrições de participação, ou uma combinação delas (ISO 9999). A Classificação Internacional de Funcionalidade, Incapacidade e Saúde (CIF), da OMS, separa as <b>funções</b> do corpo, que são fisiológicas e psicológicas, das <b>estruturas</b>, que são as partes anatômicas. Deficiência é um problema numa função ou numa estrutura.</p>

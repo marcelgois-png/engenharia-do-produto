@@ -351,7 +351,9 @@ ${FIG(49)}
     <button type="button" data-i="Reorganização do sistema: pessoas polivalentes, mudanças de arranjo físico e lotes-piloto antes da produção normal."><b>04</b>Reorganização</button>
   </div>
   <p class="ar-out" aria-live="polite"></p>
-</div>`,
+</div>
+<p>A primeira frente pede um mapa da fábrica: as operações de fabricação e de montagem e a ordem em que acontecem. Na maioria dos casos o produto novo entra numa fábrica que já existe, e é nesse mapa que se vê até onde vai o seu impacto: só nas operações ou também em setores, departamentos e linhas. Clique em cada nível.</p>
+${FIG(54)}`,
 
 /* 14.2 Embalagem e logística */
 `${LADO(`<p>A embalagem protege, informa e transporta. Em produtos personalizados, ela também pode ser o lugar onde a personalização acontece. Clique em cada decisão.</p>`, FOTO("4487383","Tiger Lily","Dois trabalhadores carregam uma caixa num armazém"), `Do armazém ao usuário, a embalagem é manuseada muitas vezes.`)}
