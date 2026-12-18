@@ -1,0 +1,113 @@
+// Conteúdo do site. Para atualizar textos, aulas ou contatos, edite só este arquivo.
+const SITE = {
+  email: "marcel.gois@academico.ufpb.br",      // e-mail acadêmico
+  instagram: "https://www.instagram.com/profmarcelgois",  // endereço completo do perfil profissional
+  linkedin: "https://www.linkedin.com/in/marcel-gois-877a0057"    // endereço completo do perfil
+};
+
+// s = número de slides em img/<id>/01.jpg ... NN.jpg
+const AULAS = [
+  {id:"00", n:"00", t:"Apresentação da disciplina", e:"Abertura", s:20, livro:"",
+   topicos:["Sobre o professor","Ementa e objetivos","Programação de aulas","Ensino e aprendizagem","Avaliações"]},
+  {id:"01", n:"01", t:"O produto", e:"Fundamentos", s:19, livro:"Capítulo 2, Os produtos assistivos",
+   topicos:["Produto e serviço","Sistema produto-serviço","Classes de produtos assistivos","Aceitação e abandono de produtos assistivos"]},
+  {id:"01b", n:"01.1", t:"Inovação", e:"Fundamentos", s:42, livro:"",
+   topicos:["Conceitos de inovação","Tipologias de inovação","Processo de inovação","Patentes"]},
+  {id:"02", n:"02", t:"Concepção de produtos", e:"Fundamentos", s:18, livro:"Capítulos 1, 3 e 4",
+   topicos:["Concepção de produtos: definições e abordagens","A concepção e a fabricação de produtos","Características do processo de concepção","Os produtos e as deficiências"]},
+  {id:"03", n:"03", t:"Gerenciamento de projetos", e:"Fundamentos", s:28, livro:"",
+   topicos:["Um projeto e sua equipe de execução","Etapas do processo de gerenciamento de projetos","Iniciação e planejamento","Execução, monitoramento e controle"]},
+  {id:"04", n:"04", t:"Modelagem do processo de concepção", e:"Fundamentos", s:33, livro:"Capítulos 5 e 6",
+   topicos:["Composição de modelos de referência","Modelo de concepção adotado na disciplina","Princípios de concepção","Atividades de transição"]},
+  {id:"05", n:"05", t:"Definição de funções", e:"Descoberta", s:48, livro:"Capítulo 7, Etapa de Descoberta",
+   topicos:["Determinação de famílias de produtos","Caracterização da utilização","Aspectos legais e normativos","Plataformas para os produtos"]},
+  {id:"06", n:"06", t:"Caracterização dos usuários", e:"Descoberta", s:40, livro:"Capítulo 7, Etapa de Descoberta",
+   topicos:["Identificação de características dos usuários","Observação dos usuários com produtos similares","Diálogos com usuários","Identificação de fatores pessoais"]},
+  {id:"07", n:"07", t:"Produtos concorrentes", e:"Descoberta", s:41, livro:"Capítulo 7, Etapa de Descoberta",
+   topicos:["Pesquisa de produtos concorrentes","Organização de produtos selecionados","Decomposição estrutural","Análise dos produtos selecionados"]},
+  {id:"08", n:"08", t:"Contexto de utilização", e:"Descoberta", s:19, livro:"Capítulo 7, Etapa de Descoberta",
+   topicos:["Ambiente e modificações","Produtos e tecnologia","Relações e atitudes","Serviços e políticas"]},
+  {id:"09", n:"09", t:"Funções técnicas", e:"Definição", s:21, livro:"Capítulo 8, Etapa de Definição",
+   topicos:["Análise dos requisitos do produto","Delimitação das funções de transformação","Delimitação das funções adicionais","Delimitação das funções estruturais"]},
+  {id:"10", n:"10", t:"Funções de interação", e:"Definição", s:45, livro:"Capítulo 8, Etapa de Definição",
+   topicos:["Análise dos requisitos dos usuários","Ergonomia física","Ergonomia cognitiva","Funções semânticas do produto"]},
+  {id:"11", n:"11", t:"Alternativas e arquitetura", e:"Definição", s:23, livro:"Capítulo 8, Etapa de Definição",
+   topicos:["Interseção entre diferentes funções","Interação entre sistemas","Criação de soluções alternativas","Módulos, interfaces e posicionamento relativo"]},
+  {id:"12", n:"12", t:"Desenvolvimento", e:"Desenvolvimento", s:32, livro:"Capítulo 9, Etapa de Desenvolvimento",
+   topicos:["Detalhamento dos sistemas do produto","Envolvimento dos fornecedores","Otimização do produto: prototipagem","Documentação do produto"]},
+  {id:"13", n:"13", t:"Distribuição", e:"Distribuição", s:30, livro:"Capítulo 10, Etapa de Distribuição",
+   topicos:["Fabricação e montagem","Embalagem e logística","Abordagens de vendas","Acompanhamento das vendas"]}
+];
+
+const PAGINAS = {
+  disciplina: {titulo:"A disciplina", fita:"00", html:`
+    <h2>Engenharia do Produto</h2>
+    <p>Disciplina do Departamento de Engenharia de Produção do Centro de Tecnologia da UFPB, oferecida aos cursos de Engenharia de Produção e Engenharia de Produção Mecânica. São 4 créditos e 60 horas.</p>
+    <h2>Ementa</h2>
+    <p>Produto e inovação tecnológica: definições, tipologias, objetivos e funções. Abordagens de concepção de produtos: sequencial, simultâneo, integrado. Design universal. Acessibilidade: aspectos legais e normativos, necessidades de pessoas com deficiência e uso de tecnologias assistivas. Modelagem do processo de concepção: etapas, atividades e ferramentas. Impacto do projeto na fabricação, montagem, embalagem, distribuição e pós-venda. Projeto de produto e impactos ambientais. Aplicação de conteúdos teóricos em atividades de extensão.</p>
+    <h2>Objetivos de aprendizagem</h2>
+    <ol><li>Atuar nas diversas fases do ciclo de vida dos produtos.</li><li>Entender as implicações de um projeto na sociedade.</li><li>Desenvolver produtos com visão empreendedora.</li></ol>
+    <h2>Programa</h2>
+    <ul class="rows" data-programa></ul>
+    <h2>Bibliografia básica</h2>
+    <ul><li>Baxter, M. Projeto de produto. 3. ed. Blucher, 2011.</li><li>Pinto, M. G. Concepção de produtos assistivos para pessoas com deficiência. Editora UFPB, 2022.</li><li>Rozenfeld, H. et al. Gestão de desenvolvimento de produtos. Saraiva, 2006.</li></ul>`},
+  professor: {titulo:"O professor",
+   // esq = o que aparece no painel da esquerda quando ele estica; lado = coluna de fotos à direita
+   esq:[
+     [{t:"Formação", l:["Doutorado em Engenharia Industrial, Université Grenoble Alpes, França, 2016","Mestrado em Engenharia de Produção, UFPB, 2008","Graduação em Engenharia de Produção Mecânica, UFPB, 2006"]},
+      {t:"Atuação", l:["Diretor do Centro de Tecnologia da UFPB","Professor do Departamento de Engenharia de Produção desde 2009","Coordenador do LADEPI"]}],
+     [{t:"Currículo", l:[{t:"Lattes", href:"https://busca-cv-lattes.cnpq.br/curriculo/6113769693380237"},{t:"ORCID", href:"https://orcid.org/0000-0003-0017-541X"},{t:"Portal do docente (SIGAA)", href:"https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1630306"}]},
+      {t:"Redes", l:[{t:"Instagram", href:SITE.instagram},{t:"LinkedIn", href:SITE.linkedin}]}]
+   ],
+   lado:{rotulo:"O professor", fotos:[{src:"img/professor.jpg", alt:"Retrato do professor Marcel de Gois Pinto", falta:"Foto a enviar", cap:["Marcel de Gois Pinto","UFPB"]}]},
+   html:`
+    <h2>Marcel de Gois Pinto</h2>
+    <p>Engenheiro de Produção Mecânica pela UFPB (2006), mestre em Engenharia de Produção pela mesma instituição (2008) e doutor em Engenharia Industrial pela Universidade Grenoble Alpes, na França (2016).</p>
+    <p>Iniciou a carreira docente na Universidade Federal do Vale do São Francisco. Desde 2009 atua no Departamento de Engenharia de Produção do Centro de Tecnologia da UFPB, onde coordenou o curso de Engenharia de Produção Mecânica e criou o Laboratório de Desenvolvimento de Produtos e Inovação (LADEPI).</p>
+    <p>Pesquisa e extensão aplicadas ao desenvolvimento de produtos de Tecnologia Assistiva e de mobilidade urbana, com colaboração no PPGEPS na área de manufatura aditiva.</p>
+    <p>Foi Chefe do Departamento de Engenharia de Produção e é Diretor do Centro de Tecnologia da UFPB.</p>
+    <h2>Interesses</h2>
+    <ul class="rows"><li><span>01</span><span>Produtos assistivos para pessoas com deficiência</span><span></span></li><li><span>02</span><span>Produtos para a mobilidade urbana</span><span></span></li><li><span>03</span><span>Gestão baseada em indicadores</span><span></span></li></ul>`},
+  livro: {titulo:"O livro",
+   esq:[
+     [{t:"Ficha", l:["Editora UFPB, João Pessoa, 2022","E-book, 203 páginas","10 capítulos"]},
+      {t:"Acesso", l:[{t:"Ler o e-book na Editora UFPB", href:"https://www.editora.ufpb.br/press5/index.php/UFPB/catalog/book/874"}]}],
+     [{t:"Etapas do modelo", l:["Descoberta","Definição","Desenvolvimento","Distribuição"]},
+      {t:"Nas aulas", l:[{t:"05 a 08 · Descoberta", href:"#aula-05"},{t:"09 a 11 · Definição", href:"#aula-09"},{t:"12 · Desenvolvimento", href:"#aula-12"},{t:"13 · Distribuição", href:"#aula-13"}]}]
+   ],
+   lado:{rotulo:"O livro", fotos:[
+     {src:"img/livro-capa.jpg", alt:"Capa do livro Concepção de produtos assistivos para pessoas com deficiência", cap:["Capa","Editora UFPB, 2022"]},
+     {src:"img/livro-modelo.jpg", alt:"Figura 18 do livro: visão geral do modelo de concepção de produtos assistivos", cap:["Figura 18","Visão geral do modelo"]}]},
+   html:`
+    <h2>Concepção de produtos assistivos para pessoas com deficiência</h2>
+    <p>Marcel de Gois Pinto. João Pessoa: Editora UFPB, 2022. E-book, 203 páginas.</p>
+    <p>O livro apresenta o modelo de concepção de produtos assistivos usado na disciplina, das bases conceituais às quatro etapas do processo.</p>
+    <p><a href="https://www.editora.ufpb.br/press5/index.php/UFPB/catalog/book/874" target="_blank" rel="noopener">Ler o e-book na Editora UFPB</a></p>
+    <h2>Capítulos</h2>
+    <ul class="rows"><li><span>01</span><span>As pessoas com deficiência (PCD)</span><span></span></li><li><span>02</span><span>Os produtos assistivos (PA)</span><span></span></li><li><span>03</span><span>A concepção de produtos e a PCD</span><span></span></li><li><span>04</span><span>O processo de concepção de produtos</span><span></span></li><li><span>05</span><span>Projetando produtos assistivos</span><span></span></li><li><span>06</span><span>Os princípios de concepção</span><span></span></li><li><span>07</span><span>Etapa de Descoberta</span><span></span></li><li><span>08</span><span>Etapa de Definição</span><span></span></li><li><span>09</span><span>Etapa de Desenvolvimento</span><span></span></li><li><span>10</span><span>Etapa de Distribuição</span><span></span></li></ul>`},
+  videos: {titulo:"Os vídeos",
+   esq:[[{t:"Playlist", l:[{t:"Abrir no YouTube", href:"https://www.youtube.com/playlist?list=PLWVtrvHQxsdTJjYj02VVvAfA-KGnf8A5l"}]},{t:"Formato", l:["Cada aula em quatro partes","Para ver antes ou depois da aula"]}]],
+   html:`
+    <h2>Videoaulas</h2>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLWVtrvHQxsdTJjYj02VVvAfA-KGnf8A5l" title="Playlist das videoaulas de Engenharia do Produto" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p><a href="https://www.youtube.com/playlist?list=PLWVtrvHQxsdTJjYj02VVvAfA-KGnf8A5l" target="_blank" rel="noopener">Abrir a playlist no YouTube</a></p>
+    <h2>Roteiro da série</h2>
+    <p>Cada aula em quatro partes.</p>
+    <ul class="rows" data-videos></ul>`},
+  acervo: {titulo:"Acervo", html:`
+    <h2>Acervo</h2>
+    <p><span class="todo">Seção a definir: quais materiais ficam públicos.</span></p>
+    <p>O que existe hoje na pasta da disciplina e pode vir para cá:</p>
+    <ul><li>Roteiros do projeto do produto, por etapa</li><li>Modelos para elaboração do trabalho</li><li>Leituras recomendadas de cada aula, por referência e endereço</li><li>Projetos desenvolvidos pelos estudantes desde 2009</li></ul>`}
+};
+
+// Frases do topo: uma série por página; elas se alternam sozinhas.
+const FRASES = {
+  aulas: ["Onde as ideias ganham forma.","Todo produto começa por uma pessoa.","Da necessidade ao produto.","Projetar é decidir antes de fabricar."],
+  aula: ["Um slide de cada vez.","Gire a fita, leia a aula.","Onde as ideias ganham forma."],
+  disciplina: ["Do problema ao produto, etapa por etapa.","Aprender projetando.","Quatro etapas, um processo."],
+  professor: ["Engenharia a serviço das pessoas.","Ensinar a projetar para quem precisa.","Do laboratório para a rua."],
+  livro: ["Um modelo para conceber produtos assistivos.","Dez capítulos, quatro etapas."],
+  videos: ["Cada aula em quatro partes.","A disciplina no seu tempo."],
+  acervo: ["O que as turmas já construíram.","Projetos de estudantes desde 2009."]
+};

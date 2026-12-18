@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engenharia do Produto</title>
+<meta name="claude:search" content="Site da disciplina Engenharia do Produto, do professor Marcel Gois, na UFPB. O visitante gira uma fita curva com as capas das aulas, abre cada aula para folhear os slides e lê as seções A disciplina, O professor, O livro, Os vídeos e Acervo num painel branco. Tela única em preto, com letra monoespaçada, no formato de portfólio ou galeria.">
+<meta name="description" content="Engenharia do Produto, UFPB. Aulas, slides, livro e materiais do professor Marcel Gois.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="app">
+  <div class="status">
+    <span id="phrase">Onde as ideias ganham forma.</span>
+    <span>João Pessoa, Paraíba, Brasil</span>
+    <span id="clock">--:--:-- BR</span>
+  </div>
+
+  <section class="panel" id="panel" aria-label="Menu do site">
+    <div class="p-top">
+      <div class="p-id"><a href="#aulas" class="p-name">Professor Marcel Gois</a><br><span class="dim">Engenharia do Produto</span></div>
+      <div class="p-nav">
+        <nav aria-label="Seções"><ul class="menu" id="menu">
+          <li><a href="#disciplina">A disciplina</a></li>
+          <li><a href="#professor">O professor</a></li>
+          <li><a href="#livro">O livro</a></li>
+          <li><a href="#aulas">As aulas</a></li>
+          <li><a href="#videos">Os vídeos</a></li>
+          <li><a href="#acervo">Acervo</a></li>
+        </ul></nav>
+        <button type="button" id="expand" aria-expanded="false" aria-controls="page" hidden>Fechar</button>
+      </div>
+    </div>
+    <div class="p-bot">
+      <div><span class="badge">UFPB</span><br>Centro de Tecnologia</div>
+      <div>Contato<br><a class="u" id="mail" href="#"></a></div>
+    </div>
+    <div class="extra" id="extra" hidden></div>
+  </section>
+
+  <section class="page" id="page" hidden aria-label="Conteúdo da seção">
+    <div class="pg-mid" id="pgMid" tabindex="0"><div class="pg-phrase" id="pgPhrase"></div><div class="pg-text" id="pgText"></div></div>
+    <div class="pg-side" id="pgSide"></div>
+  </section>
+
+  <div class="bg" id="bg" aria-hidden="true"></div>
+
+  <div class="stage" id="stage" tabindex="0" role="group" aria-label="Fita de imagens. Use as setas, a roda do mouse ou arraste.">
+    <div class="ring" id="ring"></div>
+  </div>
+  <div class="cap" id="cap">
+    <button type="button" id="prev" aria-label="Anterior">←</button>
+    <span class="cap-t"><b id="capT"></b><span class="dim" id="capM"></span></span>
+    <button type="button" id="next" aria-label="Próximo">→</button>
+  </div>
+
+  <div class="list" id="list" hidden></div>
+
+  <div class="foot">
+    <span id="hint">Role ou arraste</span>
+    <span class="social"><a id="insta" href="#">Instagram</a> <a id="linkedin" href="#">LinkedIn</a></span>
+    <span class="crumbs" id="crumbs"></span>
+    <button type="button" class="hold" id="listBtn" aria-pressed="false"><span id="listLbl">Lista</span><i aria-hidden="true"></i></button>
+  </div>
+
+  <div class="box" id="box" hidden role="dialog" aria-modal="true" aria-label="Slide ampliado">
+    <button type="button" id="boxPrev" aria-label="Slide anterior">←</button>
+    <img id="boxImg" alt="">
+    <button type="button" id="boxNext" aria-label="Próximo slide">→</button>
+    <button type="button" id="boxClose">Fechar</button>
+    <span class="box-n" id="boxN"></span>
+  </div>
+</div>
+<script src="js/dados.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
