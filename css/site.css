@@ -214,3 +214,18 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .panel.info .x-row .full p+p{margin-top:9px}
 .panel.info .x-row .full ul{list-style:none;margin:0;padding:0}
 .pg-text .livro-t{font-size:15px;line-height:1.25;color:var(--pink);margin:0 0 4px;max-width:30ch}
+/* Livro: sem caixa, capa no meio e texto branco à direita (como os prêmios em artemiilebedev.com) */
+.panel.info .x-row.sep{border-top:8px solid var(--bg)}
+.page.escuro{background:transparent;color:#fff;grid-template-columns:minmax(0,1fr) calc(27.5vw + 5px);column-gap:24px;bottom:12px;animation:none}
+.page.escuro .pg-side{order:1;border:0;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.page.escuro .pg-side figure{margin:0;height:100%;display:flex;align-items:center;justify-content:center}
+.page.escuro .pg-side img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 150px);background:none;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.page.escuro .pg-mid{order:2}
+.page.escuro .pg-text{padding:calc(33vh - 52px) 0 24px}
+.page.escuro .pg-text section{border:0;padding:0 0 32px}
+.page.escuro .lv-h{display:flex;justify-content:space-between;gap:12px;color:#9a9a9a;margin:0 0 16px}
+.page.escuro .livro-t{font-size:inherit;line-height:1.35;color:#fff;max-width:none;margin:0}
+.page.escuro .lv-cap{list-style:none;margin:0;padding:0;max-width:none}
+.page.escuro .lv-cap li{display:flex;justify-content:space-between;gap:12px;line-height:1.35;margin:0 0 6px}
+@media (max-width:860px){.page.escuro{grid-template-columns:1fr;margin:10px 12px 0}.page.escuro .pg-text{padding:24px 0}.page.escuro .pg-side img{max-height:70vh}}
+#app.full .hold,#app.full #hint{visibility:hidden}

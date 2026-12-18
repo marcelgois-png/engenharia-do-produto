@@ -70,7 +70,7 @@ menuBtn.addEventListener("click",()=>{if(info){panel.scrollTo({top:0,behavior:"s
 let info=false;
 panel.addEventListener("scroll",()=>{if(!info)return;const was=panel.classList.contains("compact"),y=panel.scrollTop,c=was?y>2:y>140;if(c!==was){panel.classList.toggle("compact",c);menuBtn.hidden=!c;if(!c)setMenu(false)}},{passive:true});
 function setPage(open,p){page.hidden=!open;info=open&&!!(p&&p.info);panel.classList.toggle("info",info);panel.scrollTop=0;panel.classList.toggle("compact",open&&!info);menuBtn.hidden=!open||info;setMenu(false);app.classList.toggle("reading",open);const full=open&&!!(p&&p.lado),hasX=open&&!!(p&&p.esq);
-  page.classList.toggle("solo",open&&!full);app.classList.toggle("full",full);extra.hidden=!hasX;panel.classList.toggle("open",hasX);
+  page.classList.toggle("solo",open&&!full);page.classList.toggle("escuro",open&&!!(p&&p.escuro));app.classList.toggle("full",full);extra.hidden=!hasX;panel.classList.toggle("open",hasX);
   expand.hidden=!(open||route==="aula");expand.textContent=open?"Fechar":"Sobre a aula";expand.setAttribute("aria-expanded",open);kick(900)}
 function closePage(){if(route==="aula")setPage(false);else location.hash="#inicio"}
 expand.addEventListener("click",()=>{if(!page.hidden)closePage();else if(aula){fillPage(aulaHtml(aula),null);setPage(true,null);$("pgMid").scrollTop=0}});
@@ -80,7 +80,7 @@ function fillPage(src,p){pgText.textContent="";pgSide.textContent="";extra.textC
   const pr=pgText.querySelector("[data-programa]");if(pr)rowsPrograma(pr);const vd=pgText.querySelector("[data-videos]");if(vd)rowsVideos(vd);
   if(p&&p.lado){if(p.lado.rotulo)pgSide.appendChild(mk("h3",p.lado.rotulo));const box_=p.lado.grade?mk("div",null,"grade"):pgSide;if(p.lado.grade)pgSide.appendChild(box_);p.lado.fotos.forEach(f=>{const fg=mk("figure");if(f.src){const im=mk("img");im.loading="lazy";im.src=f.src;im.alt=f.alt||"";fg.appendChild(im)}else fg.appendChild(mk("div",f.falta,"ph"));
       if(f.cap){const fc=mk("figcaption");f.cap.forEach(t=>{if(typeof t==="string")fc.appendChild(mk("span",t));else{const a=mk("a",t.t);a.href=t.href;a.target="_blank";a.rel="noopener";a.className="credit";fc.appendChild(a)}});fg.appendChild(fc)}box_.appendChild(fg)});if(p.lado.legenda){const lg=mk("div",null,"grade-cap");p.lado.legenda.forEach(t=>lg.appendChild(mk("span",t)));pgSide.appendChild(lg)}}
-  if(p&&p.esq)p.esq.forEach(row=>{const r=mk("div",null,"x-row");row.forEach(col=>{const d=mk("div");if(col.full)d.className="full";d.appendChild(mk("h3",col.t));if(col.p){const box=mk("div");[].concat(col.p).forEach(t=>box.appendChild(mk("p",t)));d.appendChild(box);r.appendChild(d);return}const ul=mk("ul");col.l.forEach(it=>{const li=mk("li");
+  if(p&&p.esq)p.esq.forEach(row=>{const r=mk("div",null,"x-row");if(row[0]&&row[0].sep)r.classList.add("sep");row.forEach(col=>{const d=mk("div");if(col.full)d.className="full";d.appendChild(mk("h3",col.t));if(col.p){const box=mk("div");[].concat(col.p).forEach(t=>box.appendChild(mk("p",t)));d.appendChild(box);r.appendChild(d);return}const ul=mk("ul");col.l.forEach(it=>{const li=mk("li");
       if(typeof it==="string")li.textContent=it;else if(it.href){const a=mk("a",it.t);a.href=it.href;if(!it.href.startsWith("#")){a.target="_blank";a.rel="noopener"}li.appendChild(a)}else li.appendChild(mk("span",it.falta,"todo"));ul.appendChild(li)});d.appendChild(ul);r.appendChild(d)});extra.appendChild(r)})}
 
 /* ---------- frases que se alternam ---------- */

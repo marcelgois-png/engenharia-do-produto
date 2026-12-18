@@ -75,22 +75,21 @@ const PAGINAS = {
     <p>Pesquisa e faz extensão aplicadas ao desenvolvimento de produtos de Tecnologia Assistiva e de mobilidade urbana, com colaboração no PPGEPS na área de manufatura aditiva.</p>
     <h2>Interesses</h2>
     <ul class="rows"><li><span>01</span><span>Produtos assistivos para pessoas com deficiência</span><span></span></li><li><span>02</span><span>Produtos para a mobilidade urbana</span><span></span></li><li><span>03</span><span>Gestão baseada em indicadores</span><span></span></li></ul>`},
-  livro: {titulo:"O livro", info:true,
+  livro: {titulo:"O livro", info:true, escuro:true,
    esq:[
      [{t:"Sinopse", full:true, p:[
        "A inclusão social de Pessoas com Deficiência (PCD) pode ser facilitada através da acessibilidade de espaços e informações, bem como através da oferta de Produtos de Assistência (PA) que ajudam a aliviar e lidar com as dificuldades causadas pela deficiência. Estes são dois campos complementares que visam dar suporte às PCD. Neste livro, estamos interessados na relação entre a pessoa e os PA propostos.",
        "Neste contexto, focalizamos os problemas de insatisfação ou mesmo de abandono destes produtos em um mercado onde os usuários são muito heterogêneos e os fabricantes têm dificuldade em oferecer uma variedade de produtos que satisfaçam as necessidades e características dos usuários com preços acessíveis.",
        "Esta obra apresenta um modelo para a concepção de PA que visa conciliar o atendimento às necessidades e desejos das PCD por variedade adequada de PA garantindo a viabilidade técnica e econômica daqueles que se propõem fabricar este tipo de produto."]}],
-     [{t:"Ficha", full:true, l:["Marcel de Gois Pinto","Editora UFPB, João Pessoa","Publicado em 8 de agosto de 2022","E-book, 203 páginas","ISBN 978-65-5942-184-8"]}],
-     [{t:"Acesso", full:true, l:[{t:"Ler o e-book na Editora UFPB", href:"https://www.editora.ufpb.br/press5/index.php/UFPB/catalog/book/874"}]}],
-     [{t:"Etapas nas aulas", full:true, l:[{t:"Descoberta · aulas 06 a 09", href:"#aula-05"},{t:"Definição · aulas 10 a 12", href:"#aula-09"},{t:"Desenvolvimento · aula 13", href:"#aula-12"},{t:"Distribuição · aula 14", href:"#aula-13"}]}]
+     [{t:"Ficha", full:true, sep:true, l:["Marcel de Gois Pinto","Editora UFPB, João Pessoa","Publicado em 8 de agosto de 2022","E-book, 203 páginas","ISBN 978-65-5942-184-8"]}],
+     [{t:"Acesso", full:true, l:[{t:"Ler o e-book na Editora UFPB", href:"https://www.editora.ufpb.br/press5/index.php/UFPB/catalog/book/874"}]}]
    ],
    lado:{fotos:[{src:"img/livro-capa.jpg", alt:"Capa do livro Concepção de produtos assistivos para pessoas com deficiência"}]},
    html:`
-    <h2>Livro</h2>
+    <h2 class="lv-h"><span>Livro</span><span>2022</span></h2>
     <p class="livro-t">Concepção de produtos assistivos para pessoas com deficiência</p>
-    <h2>Capítulos</h2>
-    <ul class="rows"><li><span>01</span><span>As pessoas com deficiência (PCD)</span><span></span></li><li><span>02</span><span>Os produtos assistivos (PA)</span><span></span></li><li><span>03</span><span>A concepção de produtos e a PCD</span><span></span></li><li><span>04</span><span>O processo de concepção de produtos</span><span></span></li><li><span>05</span><span>Projetando produtos assistivos</span><span></span></li><li><span>06</span><span>Os princípios de concepção</span><span></span></li><li><span>07</span><span>Etapa de Descoberta</span><span></span></li><li><span>08</span><span>Etapa de Definição</span><span></span></li><li><span>09</span><span>Etapa de Desenvolvimento</span><span></span></li><li><span>10</span><span>Etapa de Distribuição</span><span></span></li></ul>`},
+    <h2 class="lv-h"><span>Capítulos</span><span>×10</span></h2>
+    <ul class="lv-cap"><li><span>As pessoas com deficiência (PCD)</span><span>01</span></li><li><span>Os produtos assistivos (PA)</span><span>02</span></li><li><span>A concepção de produtos e a PCD</span><span>03</span></li><li><span>O processo de concepção de produtos</span><span>04</span></li><li><span>Projetando produtos assistivos</span><span>05</span></li><li><span>Os princípios de concepção</span><span>06</span></li><li><span>Etapa de Descoberta</span><span>07</span></li><li><span>Etapa de Definição</span><span>08</span></li><li><span>Etapa de Desenvolvimento</span><span>09</span></li><li><span>Etapa de Distribuição</span><span>10</span></li></ul>`},
   videos: {titulo:"Os vídeos",
    esq:[[{t:"Playlist", l:[{t:"Abrir no YouTube", href:"https://www.youtube.com/playlist?list=PLWVtrvHQxsdTJjYj02VVvAfA-KGnf8A5l"}]},{t:"Formato", l:["Cada aula em quatro partes","Para ver antes ou depois da aula"]}]],
    html:`
