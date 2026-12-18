@@ -11,7 +11,7 @@
 <link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="css/site.css?v=202612181530">
+<link rel="stylesheet" href="css/site.css?v=202612181551">
 </head>
 <body>
 <div id="app">
@@ -70,6 +70,18 @@
 
   <div class="alist" id="alist" hidden><ol id="alRows"></ol></div>
   <div class="aview" id="aview" hidden></div><div class="alist anav" id="anav" hidden><ol id="anRows"></ol></div><div class="aread" id="aread" hidden></div>
+  <div class="actrl" id="actrl" hidden aria-label="Ajustes de leitura">
+    <div class="row"><span>Paleta</span><div class="opts" id="acMode"><button type="button" data-m="escuro">Escuro</button><button type="button" data-m="claro">Claro</button></div></div>
+    <div class="row"><span></span><div class="opts" id="acPal">
+      <button type="button" class="sw" data-p="menta" title="Menta" aria-label="Paleta menta" style="--c1:#a8e6d6;--c2:#8FD1B1;--c3:#f2e86d;--c4:#ff8fb8"></button>
+      <button type="button" class="sw" data-p="mar" title="Mar" aria-label="Paleta mar" style="--c1:#B4C79C;--c2:#85CED1;--c3:#5487A4;--c4:#E6DAC4"></button>
+      <button type="button" class="sw" data-p="galaxia" title="Galáxia" aria-label="Paleta galáxia" style="--c1:#85CED1;--c2:#2A4B7C;--c3:#944E87;--c4:#D28FB0"></button>
+      <button type="button" class="sw" data-p="deserto" title="Deserto" aria-label="Paleta deserto" style="--c1:#AC6B29;--c2:#B95B3F;--c3:#2E6E9A;--c4:#AFAF5E"></button>
+      <button type="button" class="sw" data-p="verao" title="Verão" aria-label="Paleta verão" style="--c1:#EDE04F;--c2:#FF7420;--c3:#7EC845;--c4:#5F6DB0"></button>
+      <button type="button" class="sw" data-p="neutra" title="Preto e branco" aria-label="Paleta preto e branco" style="--c1:#fff;--c2:#9a9a9a;--c3:#000;--c4:#5a5a5a"></button>
+    </div></div>
+    <div class="row"><span>Zoom</span><div class="opts"><button type="button" id="zMenos" aria-label="Diminuir o texto">−</button><span class="zv" id="zVal">100%</span><button type="button" id="zMais" aria-label="Aumentar o texto">+</button></div></div>
+  </div>
   <div class="foot">
     <span id="hint">Role ou arraste</span>
     <span class="social"><a id="insta" href="#">Instagram</a> <a id="linkedin" href="#">LinkedIn</a></span>
@@ -85,8 +97,8 @@
     <span class="box-n" id="boxN"></span>
   </div>
 </div>
-<script src="js/dados.js?v=202612181530"></script>
-<script src="js/conteudo.js?v=202612181530"></script>
-<script src="js/site.js?v=202612181530"></script>
+<script src="js/dados.js?v=202612181551"></script>
+<script src="js/conteudo.js?v=202612181551"></script>
+<script src="js/site.js?v=202612181551"></script>
 </body>
 </html>

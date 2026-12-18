@@ -194,11 +194,22 @@ function arInter(root){
     sp.querySelectorAll(".sps-c").forEach(b=>{b.addEventListener("click",()=>set(b));b.addEventListener("mouseenter",()=>set(b))});set(sp.querySelector(".sps-c.on"))});
   root.querySelectorAll("[data-venn]").forEach(vn=>{const out=vn.querySelector(".venn-i");vn.querySelectorAll("g[data-g]").forEach(g=>{g.setAttribute("tabindex","0");g.setAttribute("role","button");const go=()=>{vn.querySelectorAll("g[data-g]").forEach(x=>x.classList.toggle("on",x===g));out.textContent=g.dataset.i};g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})})});
   root.querySelectorAll("[data-und]").forEach(u=>{const out=u.querySelector(".ar-und-i"),d=out.textContent;u.querySelectorAll(".bar span").forEach(sp=>{sp.addEventListener("mouseenter",()=>{out.textContent=sp.dataset.i;sp.classList.add("on")});sp.addEventListener("mouseleave",()=>{out.textContent=d;sp.classList.remove("on")})})})}
-function arShow(a){arBuild();aread.hidden=false;app.classList.add("lendo");arCur=-1;arTopPad();requestAnimationFrame(()=>{arGo(a,-1,true);arSync()})}
-function arHide(){aread.hidden=true;app.classList.remove("lendo");aread.querySelectorAll("video").forEach(v=>v.pause())}
+function arShow(a){arBuild();aread.hidden=false;actrl.hidden=false;app.classList.add("lendo");acApply(false);arCur=-1;arTopPad();requestAnimationFrame(()=>{arGo(a,-1,true);arSync()})}
+function arHide(){aread.hidden=true;actrl.hidden=true;app.classList.remove("lendo","claro");app.removeAttribute("data-pal");aread.querySelectorAll("video").forEach(v=>v.pause())}
 function arTopPad(){aread.style.paddingTop=Math.round(panel.getBoundingClientRect().bottom-app.getBoundingClientRect().top+22)+"px"}
 function arGo(a,k,now){arStopAnim();const sec=aread.querySelector('.ar-aula[data-id="'+a.id+'"]');if(!sec)return;const el=k>=0?sec.querySelector('.ar-sec[data-k="'+k+'"]'):sec;const pt=parseFloat(aread.style.paddingTop)||0;
-  aread.scrollTo({top:el.offsetTop-pt,behavior:(now||calm)?"auto":"smooth"})}
+  const y=aread.scrollTop+el.getBoundingClientRect().top-aread.getBoundingClientRect().top-pt;aread.scrollTo({top:y,behavior:(now||calm)?"auto":"smooth"})}
+/* ajustes de leitura: paleta (escuro/claro e cores) e zoom, guardados no navegador */
+const actrl=$("actrl"),ZS=[1,1.15,1.3,1.5,1.75,2];let pref={m:"escuro",p:"menta",z:0};try{Object.assign(pref,JSON.parse(localStorage.getItem("ep-leitura")||"{}"))}catch(e){}
+function acApply(keep){let anchor=null,off=0;if(keep&&!aread.hidden){const pt=aread.getBoundingClientRect().top+(parseFloat(aread.style.paddingTop)||0);for(const b of aread.querySelectorAll(".ar-sec")){const r=b.getBoundingClientRect();if(r.bottom>pt){anchor=b;off=r.top-pt;break}}}
+  app.classList.toggle("claro",pref.m==="claro");app.dataset.pal=pref.p;pref.z=Math.max(0,Math.min(ZS.length-1,pref.z|0));app.style.setProperty("--z",ZS[pref.z]);$("zVal").textContent=Math.round(ZS[pref.z]*100)+"%";
+  actrl.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===pref.m));actrl.querySelectorAll("[data-p]").forEach(b=>{b.classList.toggle("on",b.dataset.p===pref.p);b.setAttribute("aria-pressed",b.dataset.p===pref.p)});
+  try{localStorage.setItem("ep-leitura",JSON.stringify(pref))}catch(e){}
+  if(anchor){const pt=aread.getBoundingClientRect().top+(parseFloat(aread.style.paddingTop)||0);aread.scrollTop+=anchor.getBoundingClientRect().top-pt-off}}
+actrl.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{pref.m=b.dataset.m;acApply(true)}));
+actrl.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{pref.p=b.dataset.p;acApply(true)}));
+$("zMais").addEventListener("click",()=>{pref.z++;acApply(true)});$("zMenos").addEventListener("click",()=>{pref.z--;acApply(true)});
+addEventListener("keydown",e=>{if(aread.hidden||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="+"||e.key==="="){pref.z++;acApply(true)}else if(e.key==="-"){pref.z--;acApply(true)}});
 function arSync(){if(aread.hidden)return;const rb=aread.getBoundingClientRect(),pt=Math.max((parseFloat(aread.style.paddingTop)||0)+rb.top+40,rb.top+rb.height*.4);let curA=null,curK=-1;
   aread.querySelectorAll(".ar-aula").forEach(sec=>{if(sec.getBoundingClientRect().top<=pt||!curA)curA=sec});
   curA.querySelectorAll(".ar-sec").forEach(b=>{if(b.getBoundingClientRect().top<=pt)curK=+b.dataset.k});
