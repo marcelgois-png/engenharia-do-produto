@@ -110,7 +110,8 @@ function fit(yaw, pitch, pk, foco) {
 
 function init(root) {
   if (root.dataset.ok) return; root.dataset.ok = "1";
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, cine = root.hasAttribute("data-cine");
+  const ICN = cine && typeof ICS !== "undefined" ? ICS : null, ATK = typeof LV_ET !== "undefined" ? Object.keys(LV_ET).map(k => LV_ET[k].at.map(a => LV_AT[a].ic)) : [];
   const st = { view: "lateral", foco: -1, sel: null, prog: calm ? 1 : 0, run: null, vis: { pr: true, e: [true, true, true, true], esp: true, tr: true, io: true } };
   const fa = [0, 0, 0, 0];
   const c = fit(0, 0, 0, -1); c.zm = 1; c.px = 0; c.py = 0;
@@ -134,7 +135,7 @@ function init(root) {
   const wrap = Hm("div", "m3d-cena", root);
   const svg = S("svg", { viewBox: "0 0 " + W + " " + H, role: "group", "aria-label": "Modelo de concepção de produtos assistivos, em três dimensões. Arraste para girar e use a roda do mouse para aproximar." }, wrap);
   Hm("span", "m3d-dica", wrap, "Arraste para girar · roda do mouse aproxima · clique em qualquer elemento");
-  const hit = (g, lab, fn, semTab) => { if (!semTab) { g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", lab); } S("title", null, g).textContent = lab; const h = e => { tourOff(); fn(e); }; g.addEventListener("click", h); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h(e); } }); };
+  const hit = (g, lab, fn, semTab) => { if (cine) return; if (!semTab) { g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", lab); } S("title", null, g).textContent = lab; const h = e => { tourOff(); fn(e); }; g.addEventListener("click", h); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h(e); } }); };
   /* casulo dos princípios */
   const gCz = S("g", { class: "cz" }, svg), pCzF = S("path", { class: "czf" }, gCz), pCzH = S("path", { class: "cxh" }, gCz), pCz = S("path", { class: "cx" }, gCz);
   hit(gCz, "Casulo dos princípios de concepção, em forma de cilindro", () => { st.sel = { t: "c" }; info({ t: "Princípios de concepção", x: "Os três princípios envolvem o processo inteiro como um casulo: valem para todas as etapas e servem de critério nas avaliações entre elas. Clique em cada princípio no alto do modelo.", bs: PR.map((p, i) => ({ t: "Princípio " + (i + 1), f: () => selPr(i) })) }); marca(); });
@@ -154,7 +155,7 @@ function init(root) {
     o.rb = S("path", { class: "rb" }, g); o.hb = S("path", { class: "hb esp" }, g);
     for (let i = 0; i < NL; i++) o.sf.push(S("path", { class: "sp", "fill-opacity": (.05 + .27 * (i + .5) / NL).toFixed(3) }, g));
     o.rf = S("path", { class: "rf" }, g); o.re = S("path", { class: "re" }, g);
-    o.hh = S("path", { class: "hx esp" }, g); o.hf = S("path", { class: "hf esp" }, g); o.rn = S("path", { class: "rn esp" }, g);
+    o.hh = S("path", { class: "hx esp" }, g); o.hf = S("path", { class: "hf esp" }, g); o.rg = cine ? S("path", { class: "rg esp" }, g) : null; o.rn = S("path", { class: "rn esp" }, g);
     hit(o.b, "Etapa " + (k + 1) + ": " + e.n, () => selEtapa(k));
     hit(o.hh, "Espiral de atividades da etapa " + e.n, () => { if (st.foco !== k) selEtapa(k); else selEsp(k); });
     e.at.forEach((a, j) => { const p = S("path", { class: "rc esp" }, g); hit(p, "Atividade: " + a[0], ev => { ev.stopPropagation(); selAtiv(k, j); }, true); o.rc.push(p); });
@@ -164,13 +165,16 @@ function init(root) {
       const bx = S("rect", { class: "bx", rx: 1.6 }, ga), nu = S("text", { class: "nu", "text-anchor": "middle", y: 3.8 }, ga); nu.textContent = j + 1;
       const an = S("text", { class: "an", y: 3.8, textLength: f(w), lengthAdjust: "spacing" }, ga); an.textContent = a[0];
       hit(ga, "Atividade: " + a[0], ev => { ev.stopPropagation(); selAtiv(k, j); });
-      o.at.push({ g: ga, tb, bx, nu, an, w });
+      const ig = ICN && ATK[k] && ICN[ATK[k][j]] ? S("g", { class: "ig" }, ga) : null; if (ig) ig.innerHTML = ICN[ATK[k][j]];
+      o.at.push({ g: ga, tb, bx, nu, an, w, ig, amp: 0 });
     });
     o.nm = S("text", { class: "nm halo", "text-anchor": "middle" }, g); o.nm.textContent = e.n;
     return o;
   });
   /* princípios */
-  const gP = PR.map((p, i) => { const g = S("g", { class: "pr" }, svg); S("rect", { class: "hh", x: -98, y: -15, width: 196, height: 34 }, g); const t = S("text", { class: "halo", "text-anchor": "middle" }, g); S("tspan", { x: 0, y: 0 }, t).textContent = p.l[0]; S("tspan", { x: 0, y: 13 }, t).textContent = p.l[1]; hit(g, p.t, () => selPr(i)); return g; });
+  const gP = PR.map((p, i) => { const g = S("g", { class: "pr" }, svg); S("rect", { class: "hh", x: -98, y: -15, width: 196, height: 34 }, g); const t = S("text", { class: "halo", "text-anchor": "middle" }, g); S("tspan", { x: 0, y: 0 }, t).textContent = p.l[0]; S("tspan", { x: 0, y: 13 }, t).textContent = p.l[1]; hit(g, p.t, () => selPr(i));
+    if (ICN) { S("rect", { class: "pb", x: -11, y: -11, width: 22, height: 22, rx: 2 }, g); const ig = S("g", { class: "ig", transform: "translate(-7.5,-7.5) scale(.625)" }, g); ig.innerHTML = ICN[["gema", "bifurca", "blocos"][i]] || ""; }
+    return g; });
 
   /* camadas: apagar e trazer de volta cada elemento */
   const lay = Hm("div", "ar-modos m3d-cam", root); Hm("span", "m3d-rot", lay, "Apagar ou voltar");
@@ -295,7 +299,7 @@ function init(root) {
       o.hf.setAttribute("d", hF); o.hb.setAttribute("d", hB); o.hh.setAttribute("d", hA);
       /* destaque que corre pela espiral na passagem entre etapas */
       let dR = ""; if (st.run != null) { const t1 = clamp(st.run - k, ta, tb0), t0 = clamp(st.run - k - .2, ta, tb0); if (t1 > t0) for (let i = 0; i <= 44; i++) { const h3 = hx(k, t0 + (t1 - t0) * i / 44), q = P(h3[0], h3[1], h3[2]); dR += (i ? "L" : "M") + f(q[0]) + "," + f(q[1]); } }
-      o.rn.setAttribute("d", dR);
+      o.rn.setAttribute("d", dR); if (o.rg) o.rg.setAttribute("d", dR);
       /* atividades: a cada volta da espiral elas se repetem */
       const cen = P(k * LE + LE / 2, 0, 0);
       o.rc.forEach((p, j) => { let d = ""; if (fk > .02) { const on = sel && sel.t === "a" && sel.k === k && sel.j === j; for (let m = 0; m <= NV; m++) { const t = (j / 4 - .375 + m) / NV; if (t < .01 || t > Math.min(tb, .995)) continue; const h3 = hx(k, t); d += sq(P(h3[0], h3[1], h3[2]), on ? 3.6 : 2.1); } } p.setAttribute("d", d); p.style.opacity = f(fk); });
@@ -304,7 +308,8 @@ function init(root) {
         const pl = mk.map(a => [a.q[0] - 9.5, a.q[1] - 9.5, a.q[0] + 9.5, a.q[1] + 9.5]), bate = r => pl.some(p => r[0] < p[2] && r[2] > p[0] && r[1] < p[3] && r[3] > p[1]);
         mk.slice().sort((a, b) => b.q[0] - a.q[0]).forEach(a => { const w = a.m.w + 13, R = [a.q[0] + 11.5, a.q[1] - 9, a.q[0] + 11.5 + w, a.q[1] + 9], L = [a.q[0] - 11.5 - w, a.q[1] - 9, a.q[0] - 11.5, a.q[1] + 9], pf = axial && a.q[0] < cen[0] - 30 ? [L, R] : [R, L];
           const ch = bate(pf[0]) && !bate(pf[1]) ? pf[1] : pf[0]; a.lf = ch === L; pl.push(ch); }); }
-      mk.forEach(a => { const m = a.m, q = a.q, sz = 6 + 11 * fk, lo = clamp((fk - .5) / .5, 0, 1);
+      mk.forEach(a => { const m = a.m, q = a.q, sz = (6 + 11 * fk) * (1 + m.amp), lo = clamp((fk - .5) / .5, 0, 1);
+        if (m.ig) { const e = sz * .7 / 24; m.ig.setAttribute("transform", "translate(" + (-12 * e).toFixed(2) + "," + (-12 * e).toFixed(2) + ") scale(" + e.toFixed(3) + ")"); m.ig.style.opacity = f(clamp((fk - .45) / .4, 0, 1)); }
         m.g.setAttribute("transform", "translate(" + f(q[0]) + "," + f(q[1]) + ")"); m.g.classList.toggle("tras", q[2] < zax(a.h3[0]) - .01); m.g.classList.toggle("nao", a.t > tb); m.g.classList.toggle("mini", fk < .5);
         m.bx.setAttribute("x", f(-sz / 2)); m.bx.setAttribute("y", f(-sz / 2)); m.bx.setAttribute("width", f(sz)); m.bx.setAttribute("height", f(sz)); m.bx.setAttribute("rx", f(.5 + 1.2 * fk));
         m.nu.style.opacity = f(clamp((fk - .45) / .4, 0, 1)); m.tb.style.opacity = m.an.style.opacity = f(lo);
@@ -329,7 +334,8 @@ function init(root) {
     { const q = PR.map(p => P(p.x, CZ.r - 3.4, 0)), xs = q.map(p => p[0]), mid = (xs[0] + xs[1] + xs[2]) / 3, MG = 204, pin = Math.max(F, sm((Math.abs(sw) - .55) / .35), sm((c.zm - 1.04) / .4)); const g = Math.min(Math.abs(xs[1] - xs[0]), Math.abs(xs[2] - xs[1]));
       if (g < MG) { if (g < 1) { xs[0] = mid - MG; xs[1] = mid; xs[2] = mid + MG; } else { const k = MG / g; for (let i = 0; i < 3; i++) xs[i] = mid + (xs[i] - mid) * k; } }
       const lo = Math.min(xs[0], xs[1], xs[2]), hi = Math.max(xs[0], xs[1], xs[2]), sh = lo < 102 ? 102 - lo : hi > W - 102 ? W - 102 - hi : 0;
-      gP.forEach((gp, i) => { const x = xs[i] + sh, y = Math.max(20, q[i][1]), px = W * (.17 + .33 * i); gp.setAttribute("transform", "translate(" + f(x + (px - x) * pin) + "," + f(y + (20 - y) * pin) + ")"); }); }
+      if (cine) gP.forEach((gp, i) => gp.setAttribute("transform", "translate(" + f(q[i][0]) + "," + f(q[i][1]) + ")"));
+      else gP.forEach((gp, i) => { const x = xs[i] + sh, y = Math.max(20, q[i][1]), px = W * (.17 + .33 * i); gp.setAttribute("transform", "translate(" + f(x + (px - x) * pin) + "," + f(y + (20 - y) * pin) + ")"); }); }
   }
 
   /* girar arrastando */
@@ -362,6 +368,7 @@ function init(root) {
 
   /* entrada: da figura clássica para o 3D, com a espiral se desenhando */
   geral(); marca(); draw();
+  if (cine) { svg.setAttribute("aria-hidden", "true"); st.prog = 1; root.m3d = { c, st, fa, W, H, LE, svg, draw, marca, hx, rad, fit, P: () => mkP(c), amp: (k, j, v) => { gE[k].at[j].amp = v; } }; return; }
   if (calm) { st.view = "tres"; Object.assign(c, alvo()); marca(); draw(); }
   else if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.intersectionRatio > .35)) { io.disconnect(); setTimeout(() => { intro = performance.now(); if (st.view === "lateral" && st.foco < 0) { st.view = "tres"; vai(2400); marca(); } else req(); }, 500); } }, { threshold: [.35, .6] }); io.observe(svg); }
   else { st.prog = 1; st.view = "tres"; Object.assign(c, alvo()); marca(); draw(); }

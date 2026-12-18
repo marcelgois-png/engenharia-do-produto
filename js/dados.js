@@ -150,6 +150,19 @@ const VIDEOAULAS = [
 ];
 
 /* Vídeo em loop de cada aula na página Aulas (Pexels, licença livre), pela numeração exibida (n) */
+/* Página inicial: um vídeo curto por atividade do modelo, na ordem das etapas (js/tour.js).
+   t = segundo em que o trecho começa. Todos do Pexels, com crédito no rodapé enquanto tocam. */
+const VP = (arq, autor, t) => ({ src: "https://videos.pexels.com/video-files/" + arq, autor, link: "https://www.pexels.com/video/" + arq.split("/")[0] + "/", t: t || 0 });
+const VIDEOS_TOUR = [
+  /* Descoberta: determinar entregas, caracterizar usuários, produtos conexos, contexto de utilização */
+  [VP("8795487/8795487-hd_1366_720_24fps.mp4", "Anastasia Shuraeva", 2), VP("4116135/4116135-hd_1280_720_50fps.mp4", "Marcus Aurelius", 2), VP("6650872/6650872-hd_1366_720_25fps.mp4", "kaboompics", 1), VP("6646677/6646677-hd_1280_720_24fps.mp4", "RDNE Stock project", 2)],
+  /* Definição: modelagem funcional, ergonomia e estética, alternativas de solução, arquitetura do produto */
+  [VP("4824781/4824781-hd_1280_720_30fps.mp4", "emirkhan bal", 1), VP("4973370/4973370-hd_1280_720_50fps.mp4", "Harvey Tan Villarino", 2), VP("17807161/17807161-hd_720_1280_60fps.mp4", "hello aesthe", 1), VP("6666287/6666287-hd_1366_658_30fps.mp4", "Roman Odintsov", 2)],
+  /* Desenvolvimento: detalhar os sistemas, envolver fornecedores, otimização do produto, documentar o produto */
+  [VP("7504609/7504609-hd_1366_720_25fps.mp4", "cottonbro studio", 3), VP("9033891/9033891-hd_1280_720_24fps.mp4", "Daniel Smyth", 2), VP("19378586/19378586-hd_1280_720_25fps.mp4", "Jakub Zerdzicki", 2), VP("5846673/5846673-hd_1280_720_25fps.mp4", "Tima Miroshnichenko", 2)],
+  /* Distribuição: fabricação e montagem, embalagem e logística, abordagem de vendas, monitoramento pós-venda */
+  [VP("30288948/12984029_1280_720_25fps.mp4", "Emrul Kausar Emon", 3), VP("6169088/6169088-hd_1280_720_25fps.mp4", "Tima Miroshnichenko", 2), VP("5241162/5241162-hd_1280_720_50fps.mp4", "kaboompics", 2), VP("10505951/10505951-hd_1366_720_25fps.mp4", "cottonbro studio", 3)]
+];
 const VIDEOS_AULAS = {
   "00": {src:"https://videos.pexels.com/video-files/8198498/8198498-hd_1280_720_25fps.mp4", autor:"Yan Krukau", link:"https://www.pexels.com/video/8198498/"},
   "01": {src:"https://videos.pexels.com/video-files/5332655/5332655-hd_1366_720_30fps.mp4", autor:"Roman Odintsov", link:"https://www.pexels.com/video/5332655/"},

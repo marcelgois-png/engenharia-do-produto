@@ -1140,3 +1140,41 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .aread .ar-txt .ar-tabela+p.ar-fl{margin-top:-12px!important}
 .aread .ar-txt p.ar-fl{margin-bottom:22px!important}
 .aread .ar-txt figure.ar-liv p.ar-fl{margin-bottom:0!important}
+
+/* Página inicial: percurso pelo modelo de concepção (js/tour.js). Sem texto: só os símbolos do modelo. */
+.tour{position:absolute;inset:0;z-index:1;--bgc:#000;overflow:hidden;background:#000}
+.tour[hidden]{display:none}
+.tour .m3d{position:absolute;inset:0;margin:0}
+.tour .m3d-bar,.tour .m3d-cam,.tour .m3d-out,.tour .m3d-dica{display:none!important}
+.tour .m3d-cena{position:absolute;inset:0;border:0;margin:0;overflow:visible}
+.tour .m3d svg{width:100%;height:100%;max-height:none;min-height:0;overflow:visible;pointer-events:none;cursor:default}
+.tour .m3d svg text,.tour .m3d .tgb{display:none}
+.tour .m3d svg g,.tour .m3d svg .sh{transition:opacity .9s}
+.tour .m3d .ig{fill:none;stroke:#fff;stroke-width:1.35px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:none!important}
+.tour .m3d .ig *{vector-effect:non-scaling-stroke}
+.tour .m3d .at.on .ig{stroke:#000}
+.tour .m3d .pr .pb{fill:#000;stroke:#5a5a5a;stroke-width:1}
+.tour .m3d .pr .ig{stroke:#bdbdbd;stroke-width:1.1px}
+.tour .m3d .st .rn{stroke-width:4.2}
+.tour .m3d .st .rg{fill:none;stroke:#fff;stroke-opacity:.15;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+/* esmaecer sem opacidade de grupo (que pesa a cada quadro): cada traço perde força sozinho */
+.tour .m3d svg .st.dim,.tour .m3d svg .gt.dim,.tour .m3d svg .cz.dim,.tour .m3d svg.axial .st.dim,.tour .m3d svg.axial .gt.dim,.tour .m3d svg.afoco .gt:not(.on){opacity:1}
+.tour .m3d .st path,.tour .m3d .gt path,.tour .m3d .cz path{transition:stroke-opacity .9s,fill-opacity .9s}
+.tour .m3d .st.dim .sp,.tour .m3d .st.dim .b{fill-opacity:0}
+.tour .m3d .st.dim .b{stroke-opacity:.3}
+.tour .m3d .st.dim .rb,.tour .m3d .st.dim .rf,.tour .m3d .st.dim .re,.tour .m3d .st.dim .hb,.tour .m3d .st.dim .hf{stroke-opacity:.24}
+.tour .m3d .st.dim .at,.tour .m3d .st.dim .rc{opacity:.3}
+.tour .m3d .gt.dim .pl{fill-opacity:0;stroke-opacity:.22}.tour .m3d .gt.dim .sc{stroke-opacity:.25}
+.tour .m3d .cz.dim .cx{stroke-opacity:.55}
+.tour .m3d svg.axial .st.dim .b,.tour .m3d svg.axial .st.dim .rb,.tour .m3d svg.axial .st.dim .rf,.tour .m3d svg.axial .st.dim .re,.tour .m3d svg.axial .st.dim .hb,.tour .m3d svg.axial .st.dim .hf{stroke-opacity:.07}
+.tour .m3d svg.axial .st.dim .at,.tour .m3d svg.axial .st.dim .rc{opacity:.08}
+.tour .m3d svg.afoco .gt:not(.on) .pl{stroke-opacity:.3;fill-opacity:.4}
+.tour.leve .m3d .st .sp,.tour.leve .m3d .czf,.tour.leve .m3d .sh{display:none}.tour.leve .m3d .gt .pl{fill:none}
+.tour .m3d .cx{stroke:#3c3c3c}
+.tour-pop{position:absolute;left:0;top:0;width:var(--w,420px);aspect-ratio:16/9;border:1px solid var(--sc,#fff);border-radius:2.1px;overflow:hidden;background:#000;opacity:0;transform:translate(var(--x,0),var(--y,0)) scale(.05);transition:transform .62s cubic-bezier(.16,1,.3,1),opacity .3s;pointer-events:none;z-index:2;display:block}
+.tour-pop.on{opacity:1;transform:translate(var(--x,0),var(--y,0)) scale(1);pointer-events:auto}
+.hero .tour-pop video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;filter:none;transition:none}
+.tour-ln{position:absolute;left:0;top:0;width:0;height:1px;background:#fff;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+.tour-ln.on{opacity:1}
+#app.tour .hero>video{display:none}
+.tour .m3d svg .pr.dim,.tour .m3d svg.axial .pr{opacity:0}
