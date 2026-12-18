@@ -139,7 +139,13 @@ function alBuild(){if(alBuilt)return;alBuilt=true;AULAS.forEach((a,i)=>{const li
     if(vd){const cr=document.createElement("a");cr.className="av-cr";cr.href=vd.link;cr.target="_blank";cr.rel="noopener";cr.textContent="Vídeo: "+vd.autor+" / Pexels";f.appendChild(cr)}
     aview.appendChild(f)});
   aview.addEventListener("scroll",()=>{alSync();alGrow()},{passive:true});addEventListener("resize",alGrow);
-  alist.addEventListener("wheel",e=>{if(small.matches)return;e.preventDefault();aview.scrollBy({top:(e.deltaMode===1?32:1)*e.deltaY,behavior:"auto"})},{passive:false})}
+  alist.addEventListener("wheel",alWheel,{passive:false});aview.addEventListener("wheel",alWheel,{passive:false})}
+/* rolagem suave: a roda anda menos e o movimento desliza até parar */
+let alTgt=0,alCur=0,alAnim=0;
+function alWheel(e){if(small.matches)return;e.preventDefault();const max=aview.scrollHeight-aview.clientHeight;if(!alAnim){alCur=aview.scrollTop;alTgt=alCur}
+  alTgt=Math.max(0,Math.min(max,alTgt+(e.deltaMode===1?32:1)*e.deltaY*.5));if(!alAnim)alAnim=requestAnimationFrame(alStep)}
+function alStep(){const d=alTgt-alCur;if(Math.abs(d)<.4){alCur=alTgt;aview.scrollTop=alCur;alAnim=0;return}alCur+=d*(calm?1:.07);aview.scrollTop=alCur;alAnim=requestAnimationFrame(alStep)}
+function alStop(){if(alAnim){cancelAnimationFrame(alAnim);alAnim=0}}
 function alSet(i){if(i===alAct)return;alAct=i;[...alRows.children].forEach((li,k)=>li.classList.toggle("on",k===i));const li=alRows.children[i];if(li){const r=li.getBoundingClientRect(),b=alist.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)alist.scrollTo({top:li.offsetTop-b.height/2,behavior:calm?"auto":"smooth"})}alPlay()}
 /* Só o vídeo da aula ativa toca; os vizinhos já vão carregando */
 function alPlay(){[...aview.querySelectorAll("video")].forEach(v=>{const k=[...aview.children].indexOf(v.closest(".av"));if(Math.abs(k-alAct)<=1&&!v.src&&v.dataset.src){v.src=v.dataset.src;v.preload="auto"}
@@ -150,7 +156,7 @@ function alSync(){const items=aview.children,top=aview.getBoundingClientRect().t
 let alRaf=0;function alGrow(){if(alRaf)return;alRaf=requestAnimationFrame(()=>{alRaf=0;if(aview.hidden)return;const vb=aview.getBoundingClientRect(),H=vb.height,a=H*.78,b=H*.13;
   for(const it of aview.children){const t=it.getBoundingClientRect().top-vb.top;let p=(a-t)/(a-b);p=p<0?0:p>1?1:p;const f=.28+.72*(1-(1-p)*(1-p));it.style.width=(f*100).toFixed(3)+"%"}})}
 function alFull(i){return i*(aview.clientWidth*6/7+12)}
-function alGo(i){const el=aview.children[i];if(el)aview.scrollTo({top:alFull(i),behavior:calm?"auto":"smooth"});alSet(i)}
+function alGo(i){alStop();const el=aview.children[i];if(el)aview.scrollTo({top:alFull(i),behavior:calm?"auto":"smooth"});alSet(i)}
 function alTop(){if(!alist.hidden&&!small.matches)alist.style.top=Math.round(panel.getBoundingClientRect().bottom-app.getBoundingClientRect().top+22)+"px"}
 addEventListener("resize",alTop);
 function showAulas(on){app.classList.toggle("modo-lista",on);alist.hidden=!on;aview.hidden=!on;if(!on)aview.querySelectorAll("video").forEach(v=>v.pause());if(on){alBuild();alTop();setTimeout(alTop,900);alAct=-1;alSet(Math.max(0,homePos||0));requestAnimationFrame(()=>{alGo(Math.max(0,homePos||0));alGrow()})}}
