@@ -57,7 +57,7 @@ Object.assign(CONTEUDO, {
 
 /* 11.3 Ergonomia cognitiva */
 `<p>A ergonomia cognitiva cuida do encaixe entre a mente e o produto: como a pessoa percebe, processa a informação, raciocina e decide o que fazer. Quatro temas guiam a análise.</p>
-<ul class="ar-chips"><li>Processamento da informação</li><li>Lógica da sequência de uso</li><li>Modos de raciocínio</li><li>Percepção sensorial</li></ul>
+<ul class="ar-chips ic"><li>${IC("chip")}Processamento da informação</li><li>${IC("passos")}Lógica da sequência de uso</li><li>${IC("bifurca")}Modos de raciocínio</li><li>${IC("sentidos")}Percepção sensorial</li></ul>
 <h5>Mostradores</h5>
 <p>Um mostrador transmite informação. Ele pode ser quantitativo, qualitativo ou de simples verificação. Clique em cada tipo.</p>
 <div data-abas>
@@ -141,7 +141,7 @@ ${LADO(`<p>Um controle recebe a ação da pessoa. O mais importante é a <b>comp
 </div>
 <h5>Prazer e níveis de resposta</h5>
 <p>O prazer que um produto dá tem várias fontes, e a reação a ele acontece em três níveis (Norman). Clique em cada nível.</p>
-<ul class="ar-chips"><li>Fisiológico: o corpo</li><li>Sociológico: as relações</li><li>Psicológico: as emoções</li><li>Ideológico: os valores</li></ul>
+<ul class="ar-chips ic"><li>${IC("corpo")}Fisiológico: o corpo</li><li>${IC("conversa")}Sociológico: as relações</li><li>${IC("coracao")}Psicológico: as emoções</li><li>${IC("bandeira")}Ideológico: os valores</li></ul>
 <div data-abas>
   <div class="ar-abas">
     <button type="button" data-f="749061|Min An|Montanha-russa contra o céu azul" class="on" data-i="Visceral: a primeira impressão, imediata, antes de qualquer uso. Forma, cor, textura, cheiro."><b>01</b>Visceral</button>
@@ -266,7 +266,7 @@ ${LADO(`<p>Um controle recebe a ação da pessoa. O mais importante é a <b>comp
 <p>O detalhamento começa pela análise dos conceitos alternativos de cada sistema.</p>
 <!--caso:Conceitos alternativos por sistema|Dispositivos de auxílio à marcha-->
 <p>No caso dos auxílios à marcha, a equipe estudou soluções para três sistemas, a partir das bengalas e muletas existentes:</p>
-<ul class="ar-chips"><li>Estrutura</li><li>Suporte do corpo</li><li>Contato com o solo</li></ul>
+<ul class="ar-chips ic"><li>${IC("trelica")}Estrutura</li><li>${IC("assento")}Suporte do corpo</li><li>${IC("roda")}Contato com o solo</li></ul>
 <!--/caso-->
 <p>Depois vem a decisão de <b>comprar ou fabricar</b>. Ela depende de duas coisas: o quanto a empresa domina a tecnologia do componente e o quanto aquele componente é importante para o produto. Quanto mais importante, mais a tendência é fazê-lo em casa. Clique em cada quadrante.</p>
 <div data-abas>
@@ -282,7 +282,7 @@ ${LADO(`<p>Um controle recebe a ação da pessoa. O mais importante é a <b>comp
 
 /* 13.2 Envolvimento dos fornecedores */
 `${LADO(`<p>Quanto mais cedo os fornecedores entram no projeto, melhor. Eles conhecem materiais, processos e custos que a equipe não conhece, e podem oferecer alternativas em três níveis.</p>`, FOTO("6147023","Diva Plavalaguna","Equipe em reunião, vista de cima"), `Reuniões técnicas com os fornecedores evitam retrabalho mais adiante.`)}
-<ul class="ar-chips"><li>Peças</li><li>Submontagens</li><li>Módulos inteiros</li></ul>
+<ul class="ar-chips ic"><li>${IC("porca")}Peças</li><li>${IC("encaixe")}Submontagens</li><li>${IC("blocos")}Módulos inteiros</li></ul>
 <p>O grau de envolvimento varia. Clique em cada um.</p>
 <div data-modo>
   <div class="ar-modos">
@@ -376,7 +376,7 @@ ${LADO(`<p>Um controle recebe a ação da pessoa. O mais importante é a <b>comp
     <div class="r">Igual para todos<div class="t"><i data-pro="0,5" data-fab="0,25" data-mon="0,55" data-ven="0,80"></i></div></div>
     <div class="r">Diferente para cada um<div class="t"><i data-pro="5,95" data-fab="25,75" data-mon="55,45" data-ven="80,20"></i></div></div>
   </div>
-  <ul class="ar-chips"><li>Projeto</li><li>Fabricação</li><li>Montagem</li><li>Embalagem</li><li>Venda</li><li>Uso</li></ul>
+  <ul class="ar-chips ic eixo"><li>${IC("lapis")}Projeto</li><li>${IC("fabrica")}Fabricação</li><li>${IC("chave")}Montagem</li><li>${IC("pacote")}Embalagem</li><li>${IC("etiqueta")}Venda</li><li>${IC("pessoa")}Uso</li></ul>
   <p class="ar-out" aria-live="polite"></p>
 </div>
 <p>Escolhido o ponto, a fábrica se prepara em quatro frentes. Clique em cada uma.</p>
@@ -423,14 +423,14 @@ ${LADO(`<p>Um controle recebe a ação da pessoa. O mais importante é a <b>comp
     <button type="button" data-f="na">Na venda</button>
     <button type="button" data-f="depois">Depois da compra</button>
   </div>
-  <ul class="ar-chips">
-    <li data-t="antes">Período de teste</li>
-    <li data-t="antes">Treinamento de uso</li>
-    <li data-t="na">Ajuste no ato da venda</li>
-    <li data-t="na">Instalação</li>
-    <li data-t="na depois">Inclusão de módulos de função</li>
-    <li data-t="na depois">Inclusão de módulos de estilo</li>
-    <li data-t="depois">Manutenção</li>
+  <ul class="ar-chips ic">
+    <li data-t="antes">${IC("calendario")}Período de teste</li>
+    <li data-t="antes">${IC("quadro")}Treinamento de uso</li>
+    <li data-t="na">${IC("ajuste")}Ajuste no ato da venda</li>
+    <li data-t="na">${IC("tomada")}Instalação</li>
+    <li data-t="na depois">${IC("soma")}Inclusão de módulos de função</li>
+    <li data-t="na depois">${IC("brilho")}Inclusão de módulos de estilo</li>
+    <li data-t="depois">${IC("engrenagem")}Manutenção</li>
   </ul>
 </div>
 <h5>Quem vende</h5>

@@ -119,7 +119,7 @@ Object.assign(CONTEUDO, {
   <p class="ar-out" aria-live="polite">Clique numa dimensão.</p>
 </div>
 <p><b>Ambiente e modificações</b> são os elementos naturais ou construídos que afetam o uso do produto:</p>
-<ul class="ar-chips"><li>Mudanças ao longo do tempo</li><li>Clima e poluição</li><li>Eventos naturais</li><li>Flora e fauna</li><li>Geografia física</li><li>Luz, som e vibração</li><li>População local</li></ul>
+<ul class="ar-chips ic"><li>${IC("ampulheta")}Mudanças ao longo do tempo</li><li>${IC("clima")}Clima e poluição</li><li>${IC("raio")}Eventos naturais</li><li>${IC("folha")}Flora e fauna</li><li>${IC("montanha")}Geografia física</li><li>${IC("ondas")}Luz, som e vibração</li><li>${IC("grupo")}População local</li></ul>
 <!--caso:O ambiente de um projeto em João Pessoa|Exemplo local-->
 ${LADO(`<p>Como o ambiente entraria num projeto feito para João Pessoa? Cada elemento vira uma pergunta para o produto.</p>`, FOTO("8351532","thiago japyassu","Orla e cidade de João Pessoa vistas do alto"), `João Pessoa: sol forte, maresia e chuva pesada fazem parte do ambiente de uso.`)}
 <table class="ar-tabela">
@@ -136,7 +136,7 @@ ${LADO(`<p>Como o ambiente entraria num projeto feito para João Pessoa? Cada el
 
 /* 09.2 Produtos e tecnologia */
 `${LADO(`<p><b>Produtos e tecnologia</b> são os objetos, naturais ou fabricados, que a pessoa encontra no seu ambiente imediato e com os quais o produto assistivo vai conviver:</p>`, FOTO("7188737","Eren Li","Bengala longa e pés sobre piso tátil"), `O piso tátil é um produto do ambiente que conversa com outro produto, a bengala longa.`)}
-<ul class="ar-chips"><li>Planejamento urbano</li><li>Edifícios públicos e privados</li><li>Comunicação</li><li>Consumo pessoal e patrimônio</li><li>Cultura, lazer e emprego</li><li>Material de ensino</li><li>Mobilidade e transporte</li></ul>
+<ul class="ar-chips ic"><li>${IC("planta")}Planejamento urbano</li><li>${IC("predio")}Edifícios públicos e privados</li><li>${IC("balao")}Comunicação</li><li>${IC("sacola")}Consumo pessoal e patrimônio</li><li>${IC("ingresso")}Cultura, lazer e emprego</li><li>${IC("livro")}Material de ensino</li><li>${IC("onibus")}Mobilidade e transporte</li></ul>
 <p>Perguntas para o projeto:</p>
 <ol class="ar-rank">
   <li><span>01</span>O produto cabe no ônibus, no carro e no elevador que a pessoa usa?</li>
@@ -159,7 +159,7 @@ ${LADO(`<p>Como o ambiente entraria num projeto feito para João Pessoa? Cada el
 
 /* 09.4 Serviços e políticas */
 `<p><b>Serviços e políticas</b> mostram o lugar da pessoa com deficiência nas políticas públicas feitas por ela e para ela:</p>
-<ul class="ar-chips"><li>Arquitetura e habitação</li><li>Associações e ajuda mútua</li><li>Comunicação e mídia</li><li>Economia, educação e emprego</li><li>Espaços ao ar livre</li><li>Apoio à vida na cidade</li><li>Saúde</li></ul>
+<ul class="ar-chips ic"><li>${IC("casa")}Arquitetura e habitação</li><li>${IC("maos")}Associações e ajuda mútua</li><li>${IC("megafone")}Comunicação e mídia</li><li>${IC("barras")}Economia, educação e emprego</li><li>${IC("arvore")}Espaços ao ar livre</li><li>${IC("pino")}Apoio à vida na cidade</li><li>${IC("cruz")}Saúde</li></ul>
 <!--caso:Grenoble e os serviços de acessibilidade|Dispositivos de auxílio à marcha-->
 ${LADO(`<p>No estudo de caso, o contexto analisado foi o de Grenoble, na França, cidade onde o trabalho foi feito: o ambiente de uso dos dispositivos de auxílio à marcha e os serviços de acessibilidade mantidos pela prefeitura.</p>`, FOTO("5388514","Lauro Laureano","Grenoble: rio, ponte e montanhas ao fundo"), `Grenoble, nos Alpes franceses: cidade plana, cercada de montanhas e com inverno rigoroso.`)}
 <!--/caso-->
@@ -224,13 +224,13 @@ ${LADO(`<p>A etapa começa pelas funções técnicas. Função é o que um eleme
 </div>
 <!--caso:Funções adicionais|Dispositivos de auxílio à marcha-->
 <p>Nos auxílios de marcha, as funções adicionais são quatro:</p>
-<ul class="ar-chips"><li>Empunhadura adequada</li><li>Aderência ao solo</li><li>Controle do dispositivo, com retorno de informação ao usuário</li><li>Possibilidade de estender os braços com conforto</li></ul>
+<ul class="ar-chips ic larga"><li>${IC("punho")}Empunhadura adequada</li><li>${IC("aderencia")}Aderência ao solo</li><li>${IC("ciclo")}Controle do dispositivo, com retorno de informação ao usuário</li><li>${IC("alcance")}Possibilidade de estender os braços com conforto</li></ul>
 <!--/caso-->
 <p>As funções adicionais ligam a parte técnica à pessoa. Do lado de dentro estão os mecanismos internos; do lado de fora, os dispositivos de informação e de controle, que precisam respeitar as capacidades sensoriais, cognitivas e motoras de quem usa. É a ponte para a próxima aula, sobre as funções de interação.</p>`,
 
 /* 10.4 Funções estruturais */
 `${LADO(`<p>As funções estruturais garantem a estabilidade e a solidez do produto. São o recipiente das funções de transformação e das adicionais, e também influenciam a interação, pela estética e pela ergonomia.</p>`, FOTO("592672","Matthias Zomer","Bicicleta antiga encostada num muro"), `O quadro da bicicleta é função estrutural: sustenta e posiciona todo o resto.`)}
-<ul class="ar-chips"><li>Chassi</li><li>Caixa ou moldura</li><li>Qualquer arranjo que organize as outras funções</li></ul>
+<ul class="ar-chips ic"><li>${IC("chassi")}Chassi</li><li>${IC("caixa")}Caixa ou moldura</li><li>${IC("grade")}Qualquer arranjo que organize as outras funções</li></ul>
 <!--caso:Funções estruturais|Dispositivos de auxílio à marcha-->
 <p>Nos auxílios de marcha, as funções estruturais são a própria estrutura (haste ou quadro) e o ajuste de altura.</p>
 <p>Como mostrou a matriz de plataformas da aula 06, é na estrutura que se decide o que pode ser compartilhado entre bengalas, muletas e andadores.</p>

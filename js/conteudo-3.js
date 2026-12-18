@@ -67,11 +67,11 @@ Object.assign(CONTEUDO, {
   <p class="ar-out" aria-live="polite">Clique num passo do ciclo.</p>
 </div>
 <p>O usuário percebe valor em seis dimensões, em três relações diferentes.</p>
-<table class="ar-tabela ar-tabela-3">
+<table class="ar-tabela ar-tabela-3 ar-tabela-ic">
   <thead><tr><th class="c-b">O produto em si</th><th class="c-m">O produto em uso</th><th class="c-s">As pessoas do entorno</th></tr></thead>
   <tbody>
-    <tr><td><b>Essência</b>: a natureza do produto, como qualidade, materiais e robustez</td><td><b>Utilidade</b>: o objetivo do produto, as funções técnicas que entrega</td><td><b>Imagem</b>: como o usuário acha que será visto usando o produto</td></tr>
-    <tr><td><b>Estética</b>: a percepção de beleza e de que algo é agradável</td><td><b>Utilizabilidade</b>: a facilidade de uso num dado contexto</td><td><b>Inclusão</b>: a participação social que o produto torna possível</td></tr>
+    <tr><td>${IC("gema")}<b>Essência</b>: a natureza do produto, como qualidade, materiais e robustez</td><td>${IC("alvo")}<b>Utilidade</b>: o objetivo do produto, as funções técnicas que entrega</td><td>${IC("retrato")}<b>Imagem</b>: como o usuário acha que será visto usando o produto</td></tr>
+    <tr><td>${IC("olho")}<b>Estética</b>: a percepção de beleza e de que algo é agradável</td><td>${IC("cursor")}<b>Utilizabilidade</b>: a facilidade de uso num dado contexto</td><td>${IC("iguais")}<b>Inclusão</b>: a participação social que o produto torna possível</td></tr>
   </tbody>
 </table>
 <p>A interação acontece antes, durante e depois do consumo, ora com o usuário ativo, ora reagindo.</p>
