@@ -130,8 +130,8 @@ function setHero(on,home){hOn=on;hero.hidden=!on;app.classList.toggle("home",on&
 const alist=$("alist"),alRows=$("alRows"),aview=$("aview");let alAct=-1,alBuilt=false;
 function alBuild(){if(alBuilt)return;alBuilt=true;AULAS.forEach((a,i)=>{const li=document.createElement("li");const b=document.createElement("a");b.href="#aula-"+a.id;
     [a.n,a.t].forEach(t=>{const sp=document.createElement("span");sp.textContent=t;b.appendChild(sp)});
-    b.addEventListener("click",e=>{if(small.matches)return;e.preventDefault();if(i===alAct){location.hash="#aula-"+a.id;return}alGo(i)});li.appendChild(b);alRows.appendChild(li);
-    const f=document.createElement("div");f.className="av";const go=document.createElement("a");go.href="#aula-"+a.id;go.setAttribute("aria-label","Abrir a aula "+a.n+": "+a.t);
+    b.addEventListener("click",e=>{if(small.matches)return;e.preventDefault();alOpen(a.id)});li.appendChild(b);alRows.appendChild(li);
+    const f=document.createElement("div");f.className="av";const go=document.createElement("a");go.href="#aula-"+a.id;go.setAttribute("aria-label","Abrir a aula "+a.n+": "+a.t);go.addEventListener("click",e=>{e.preventDefault();alOpen(a.id)});
     const vd=(typeof VIDEOS_AULAS!=="undefined")&&VIDEOS_AULAS[a.n];
     if(vd){const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload="none";v.dataset.src=vd.src;v.setAttribute("aria-hidden","true");go.appendChild(v)}
     else{const im=document.createElement("img");im.loading="lazy";im.src=img(a.id,1);im.alt="";go.appendChild(im)}
@@ -145,6 +145,9 @@ let alTgt=0,alCur=0,alAnim=0;
 function alWheel(e){if(small.matches)return;e.preventDefault();const max=aview.scrollHeight-aview.clientHeight;if(!alAnim){alCur=aview.scrollTop;alTgt=alCur}
   alTgt=Math.max(0,Math.min(max,alTgt+(e.deltaMode===1?32:1)*e.deltaY*.5));if(!alAnim)alAnim=requestAnimationFrame(alStep)}
 function alStep(){const d=alTgt-alCur;if(Math.abs(d)<.4){alCur=alTgt;aview.scrollTop=alCur;alAnim=0;return}alCur+=d*(calm?1:.07);aview.scrollTop=alCur;alAnim=requestAnimationFrame(alStep)}
+/* como na referência: lista e vídeos somem num esmaecer com desfoque e a aula surge em fade in */
+let alBusy=false;function alOpen(id){if(alBusy)return;if(calm){location.hash="#aula-"+id;return}alBusy=true;app.classList.add("saindo");
+  setTimeout(()=>{location.hash="#aula-"+id;app.classList.remove("saindo");app.classList.add("entrando");alBusy=false;setTimeout(()=>app.classList.remove("entrando"),1100)},480)}
 function alStop(){if(alAnim){cancelAnimationFrame(alAnim);alAnim=0}}
 function alSet(i){if(i===alAct)return;alAct=i;[...alRows.children].forEach((li,k)=>li.classList.toggle("on",k===i));const li=alRows.children[i];if(li){const r=li.getBoundingClientRect(),b=alist.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)alist.scrollTo({top:li.offsetTop-b.height/2,behavior:calm?"auto":"smooth"})}alPlay()}
 /* Só o vídeo da aula ativa toca; os vizinhos já vão carregando */

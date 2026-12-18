@@ -316,3 +316,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 /* UFPB e CT: links sem aparência de link, só a mãozinha */
 a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!important;opacity:1!important;cursor:pointer;outline:none}
 .panel:hover a.mudo,.p-bot:hover a.mudo{color:inherit!important;opacity:1!important}
+/* Aulas: saída com desfoque e entrada da aula em fade in (como em artemiilebedev.com/work) */
+#app.saindo .alist,#app.saindo .aview{opacity:0;filter:blur(10px) brightness(.4);transition:opacity .48s ease,filter .48s ease}
+#app.entrando #stage{animation:alFadeO 1s both cubic-bezier(.16,1,.3,1)}#app.entrando .cap{animation:alFade 1s both cubic-bezier(.16,1,.3,1)}@keyframes alFadeO{from{opacity:0}to{opacity:1}}
+@keyframes alFade{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
