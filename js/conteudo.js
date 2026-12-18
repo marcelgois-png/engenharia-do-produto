@@ -179,6 +179,20 @@ ${LEG("Tabela",5,"Fatores de aceitação e abandono PA (PHILLIPS, ZHAO, 1993)",3
   <li><span>02</span>Não considerar a opinião do usuário</li>
   <li><span>03</span>Mudanças nas necessidades</li>
   <li><span>04</span>Facilidade de compra, que leva a escolhas sem avaliação</li>
-</ol>`
+</ol>
+<p>Outro estudo chegou a resultados parecidos ao medir a ligação de sete variáveis de aceitação com o abandono. Pesam mais a vantagem sobre outros produtos, a adequação às necessidades, o suporte dos profissionais e a participação do usuário na escolha.</p>
+<table class="ar-tabela">
+  <thead><tr><th>Variável de aceitação</th><th class="c-b">Definição</th><th class="c-s">Relação com o abandono</th></tr></thead>
+  <tbody>
+    <tr><th>Vantagem relativa</th><td>Percepção das vantagens de uma inovação diante das outras tecnologias disponíveis</td><td>Significativa</td></tr>
+    <tr><th>Compatibilidade</th><td>Grau em que a inovação é percebida como compatível com as necessidades da pessoa</td><td>Significativa</td></tr>
+    <tr><th>Reinvenção</th><td>Grau em que a tecnologia pode ser modificada pelo usuário para se adaptar às suas particularidades</td><td>Não significativa</td></tr>
+    <tr><th>Testabilidade</th><td>Grau em que o usuário pode experimentar a tecnologia antes de adotá-la</td><td>Certa ligação</td></tr>
+    <tr><th>Suporte de serviços profissionais</th><td>Serviços oferecidos aos usuários, como a formação para o uso do produto ou para a manutenção feita pelo próprio usuário</td><td>Significativa</td></tr>
+    <tr><th>Envolvimento dos usuários</th><td>Participação do usuário na seleção, na aquisição, no uso e na manutenção do dispositivo</td><td>Significativa</td></tr>
+    <tr><th>Mudança nas exigências do usuário</th><td>Mudança das exigências pela natureza da deficiência, que evolui no tempo, ou por mudanças no estilo de vida</td><td>Certa ligação</td></tr>
+  </tbody>
+</table>
+${LEG("Tabela",6,"Fatores associados ao abandono de PA (RIEMER-REISS WACKER, 2000)",36)}`
 ]
 };

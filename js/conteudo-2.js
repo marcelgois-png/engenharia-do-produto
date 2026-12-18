@@ -169,6 +169,20 @@ ${LEG("Figura",10,"Abordagens point-based vs. set-based",78)}`,
 </div>
 ${LEG("Figura",13,"Evolução dos paradigmas de fabricação (KOREN, 2010)",85)}
 ${TRIO([FOTO("32357250","HONG SON","Marceneiro cortando madeira numa oficina"), `Artesanal`, `Uma peça por vez, feita sob medida.`], [FOTO("13974251","Frans van Heerden","Linha de esteiras numa fábrica"), `Em massa`, `Grandes volumes do mesmo produto.`], [FOTO("19588204","Jakub Zerdzicki","Impressora 3D em funcionamento"), `Customização em massa`, `Variedade com custo próximo ao da produção em série.`])}
+<p>Três desses paradigmas, lado a lado.</p>
+<table class="ar-tabela">
+  <thead><tr><th>Variáveis</th><th class="c-b">Produção em massa</th><th class="c-m">Produção enxuta</th><th class="c-s">Customização em massa</th></tr></thead>
+  <tbody>
+    <tr><th>Foco</th><td>Eficiência, pela estabilidade e pelo controle</td><td>Redução de perdas e desperdícios e melhoria dos serviços</td><td>Variedade e customização, pela flexibilidade e pela rapidez de resposta</td></tr>
+    <tr><th>Objetivo</th><td>Desenvolver, produzir, vender e fornecer bens e serviços a preços baixos e em alto volume</td><td>Eliminar perdas, criar fluxo de valor e buscar a perfeição pela melhoria contínua</td><td>Fornecer uma variedade de produtos que respondem às necessidades específicas do cliente</td></tr>
+    <tr><th>Atributos principais</th><td>Demanda estável e ampla, mercados homogêneos, tempos de concepção longos e produtos de ciclo de vida longo</td><td>Evitar custos elevados, equipes qualificadas e polivalentes, máquinas adaptadas para conjugar volume e variedade</td><td>Demanda fragmentada, nichos de mercado heterogêneos, tempos de concepção longos e produtos de ciclo de vida curto</td></tr>
+    <tr><th>Mercado</th><td>Demanda maior do que a oferta</td><td>Demanda maior do que a oferta</td><td>Demanda menor do que a oferta</td></tr>
+    <tr><th>Condições</th><td>Mercados homogêneos</td><td>Mercados homogêneos</td><td>Mercados heterogêneos</td></tr>
+    <tr><th>Produtos</th><td>Pequena variedade e ciclo de vida longo</td><td>Variedade média e ciclo de vida longo</td><td>Alta variedade e ciclo de vida curto</td></tr>
+    <tr><th>Estratégia comercial</th><td>Ignorar os mercados de nicho (economias de escala)</td><td>Economias de escala</td><td>Venda focada em mercados de nicho (economias de gama)</td></tr>
+  </tbody>
+</table>
+${LEG("Tabela",10,"Paradigmas da produção industrial (MOURTZIS, DOUKAS, 2014)",89)}
 <p>Para produtos assistivos a tensão é forte: cada pessoa tem necessidades próprias, mas o produto precisa de escala para ter preço acessível. Módulos e plataformas são a saída mais comum, assunto das próximas aulas.</p>`,
 
 /* 03.3 Características do processo de concepção */

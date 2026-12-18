@@ -77,10 +77,11 @@ ${LADO(`<p>Um controle recebe a ação da pessoa. O mais importante é a <b>comp
     <button type="button" class="on" data-i="Descrever: mostrar a finalidade e o modo de uso. Uma empunhadura com marca dos dedos já diz onde segurar."><b>01</b>Descrever</button>
     <button type="button" data-i="Exprimir: mostrar as propriedades do produto, como leveza, robustez ou precisão."><b>02</b>Exprimir</button>
     <button type="button" data-i="Exortar: convidar a uma reação, a um cuidado ou a uma manipulação. Uma ponta vermelha pede atenção; uma superfície macia convida ao toque."><b>03</b>Exortar</button>
-    <button type="button" data-i="Identificar: mostrar a origem, o fabricante, a família ou a categoria do produto."><b>04</b>Identificar</button>
+    <button type="button" data-i="Identificar: mostrar o produto, a sua origem, o fabricante, a sua localização, a sua natureza e a sua categoria."><b>04</b>Identificar</button>
   </div>
   <p class="ar-out" aria-live="polite"></p>
 </div>
+${LEG("Tabela",16,"Tipos de Representação Semântica (WARELL, 2001)",158)}
 <h5>Percepção visual</h5>
 <p>Os olhos não registram tudo: o cérebro agrupa e completa o que vê, seguindo leis conhecidas como Gestalt. Clique em cada exemplo.</p>
 <div class="ar-svg" data-svg>
