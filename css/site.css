@@ -305,3 +305,6 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .aview .av-c{position:absolute;left:12px;bottom:12px;background:#000;color:#fff;padding:4px 6px;border-radius:2px;opacity:0;transition:opacity .45s}
 .aview .av:hover .av-c{opacity:1}
 @media (max-width:860px){.aview{display:none}.alist{position:static;width:auto;margin:16px 12px 0;overflow:visible}.alist li.on a{background:none;color:#fff;padding-left:0}.alist li::after{display:none}}
+/* Lista das aulas: só número e título completo */
+.alist a{grid-template-columns:52px 1fr}
+.alist a span{white-space:normal;overflow:visible}

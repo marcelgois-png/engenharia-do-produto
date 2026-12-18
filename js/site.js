@@ -129,7 +129,7 @@ function setHero(on,home){hOn=on;hero.hidden=!on;app.classList.toggle("home",on&
 /* ---------- aulas: lista à esquerda e capas em coluna à direita (como a página Work de artemiilebedev.com) ---------- */
 const alist=$("alist"),alRows=$("alRows"),aview=$("aview");let alAct=-1,alBuilt=false;
 function alBuild(){if(alBuilt)return;alBuilt=true;AULAS.forEach((a,i)=>{const li=document.createElement("li");const b=document.createElement("a");b.href="#aula-"+a.id;
-    [a.n,a.t,a.e].forEach(t=>{const sp=document.createElement("span");sp.textContent=t;b.appendChild(sp)});
+    [a.n,a.t].forEach(t=>{const sp=document.createElement("span");sp.textContent=t;b.appendChild(sp)});
     b.addEventListener("click",e=>{if(small.matches)return;e.preventDefault();if(i===alAct){location.hash="#aula-"+a.id;return}alGo(i)});li.appendChild(b);alRows.appendChild(li);
     const f=document.createElement("a");f.href="#aula-"+a.id;f.className="av";const im=document.createElement("img");im.loading=i<3?"eager":"lazy";im.src=img(a.id,1);im.alt="Capa da aula "+a.n+": "+a.t;f.appendChild(im);
     const c=document.createElement("span");c.className="av-c";c.textContent=a.n+" · "+a.t+" · "+a.s+" slides";f.appendChild(c);aview.appendChild(f)});
