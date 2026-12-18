@@ -765,3 +765,51 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .aread .ar-txt .ar-mat>b,#app.lendo.claro .aread .ar-txt .ar-mat>b{color:#9a9a9a}
 .ar-eixo-x{margin:8px 0 0!important;font-size:10px;color:#8a8a8a;text-transform:uppercase;text-align:right}
 .ar-txt h5{margin:22px 0 4px}
+/* filtro genérico */
+[data-filtro] [data-t]{transition:opacity .45s}[data-filtro] [data-t].dim{opacity:.18}
+/* tabela de cruzamento: clicar na coluna acende os x */
+.ar-cruz th[data-col]{cursor:pointer;writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;white-space:nowrap;padding:10px 6px!important;font-size:10.5px!important}
+.ar-cruz td{text-align:center!important;color:#666!important;padding:7px 4px!important}
+.ar-cruz td.x::after{content:"■";color:#bdbdbd}
+.ar-cruz.foco td.x:not(.on)::after{color:#444}
+.ar-cruz td.x.on{background:var(--a1)}.ar-cruz td.x.on::after{color:#000}
+.ar-cruz th.on{background:var(--a1)!important;color:#000!important}
+.ar-cruz tbody th{writing-mode:horizontal-tb;width:28%}
+.ar-cruz{table-layout:auto!important}
+/* modelo de concepção clicável */
+.mc{margin:16px 0 0}
+.mc-row{display:grid;grid-template-columns:70px repeat(4,1fr) 70px;gap:6px;align-items:stretch}
+.mc-io{display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#8a8a8a;text-transform:uppercase;border-top:1px solid #444;align-self:center;padding-top:6px}
+.mc-et{--ec:var(--a1);display:flex;flex-direction:column;gap:4px;border:1px solid #333;border-radius:2.1px;padding:6px;transition:border-color .45s,background .45s}
+.mc-et:nth-child(3){--ec:var(--a4)}.mc-et:nth-child(4){--ec:var(--a2)}.mc-et:nth-child(5){--ec:var(--a3)}
+.mc-et.sel{border-color:var(--ec);background:color-mix(in srgb,var(--ec) 10%,transparent)}
+.mc button{font:inherit;text-align:left;text-transform:uppercase;font-size:10.5px;line-height:1.3;color:#bdbdbd;border:1px solid transparent;border-radius:2.1px;padding:6px 8px;transition:background .35s,color .35s,border-color .35s}
+.mc button:hover{color:#fff;border-color:#555}
+.mc .mc-h{font-size:12px;color:#000;background:var(--ec);padding:10px 8px}
+.mc .mc-h:hover{color:#000}
+.mc button.on{background:var(--ec);color:#000}
+.mc .mc-h.on{outline:1px solid #fff;outline-offset:2px}
+.mc-pr{display:grid;gap:6px;margin-top:8px;grid-template-columns:1fr}
+.mc-pr button{border:1px solid #333;text-align:center;--ec:#d9d9d9}
+.mc-pr button:nth-child(1){--ec:var(--g1)}.mc-pr button:nth-child(2){--ec:var(--g2)}.mc-pr button:nth-child(3){--ec:var(--g3)}
+.mc-pr button.on{background:var(--ec);color:#000;border-color:var(--ec)}
+.mc[data-p="1"] .mc-et,.mc[data-p="2"] .mc-et,.mc[data-p="3"] .mc-et{border-color:#555}
+.mc[data-p="1"] .mc-et{box-shadow:inset 0 -3px 0 var(--g1)}.mc[data-p="2"] .mc-et{box-shadow:inset 0 -3px 0 var(--g2)}.mc[data-p="3"] .mc-et{box-shadow:inset 0 -3px 0 var(--g3)}
+.ar-out a.ar-ir{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+/* cadeia de documentos */
+.ar-cadeia{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 0}
+.ar-cadeia>div{border-top:3px solid var(--a1);padding-top:8px}
+.ar-cadeia>div:nth-child(2){border-color:var(--a4)}.ar-cadeia>div:nth-child(3){border-color:var(--a2)}.ar-cadeia>div:nth-child(4){border-color:var(--a3)}
+.ar-cadeia h6{margin:0 0 8px;font-weight:400;font-size:11px;color:#9a9a9a;text-transform:uppercase}
+.ar-cadeia span{display:block;font-size:11px;text-transform:uppercase;border:1px solid #333;border-radius:2.1px;padding:6px 8px;margin-bottom:4px;color:#ddd}
+/* ficha (cartão de perfil) */
+.ar-ficha{border:1px solid #3a3a3a;border-radius:2.1px;display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 0}
+.ar-ficha div{padding:12px;border-right:1px solid #2a2a2a;border-bottom:1px solid #2a2a2a}
+.ar-ficha div:nth-child(3n){border-right:0}
+.ar-ficha b{display:block;font-size:10.5px;text-transform:uppercase;color:#9a9a9a!important;margin-bottom:6px}
+.ar-ficha span{color:#ddd}
+#app.lendo.claro .mc-et,#app.lendo.claro .mc-pr button,#app.lendo.claro .ar-cadeia span,#app.lendo.claro .ar-ficha,#app.lendo.claro .ar-ficha div{border-color:#cfcfcf}
+#app.lendo.claro .mc button,#app.lendo.claro .ar-cadeia span,#app.lendo.claro .ar-ficha span{color:#222}
+#app.lendo.claro .mc .mc-h,#app.lendo.claro .mc button.on{color:#000}
+#app.lendo.claro .ar-cruz td.x::after{color:#666}
+@media (max-width:860px){.mc-row{grid-template-columns:1fr}.mc-io{display:none}.ar-cadeia,.ar-ficha{grid-template-columns:1fr 1fr}}
