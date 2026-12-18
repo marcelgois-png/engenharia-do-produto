@@ -189,7 +189,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .panel.info .p-top,.panel.info .p-nav nav{transition:none}
 .panel.info .p-top{position:sticky;top:0;z-index:2;background:var(--paper)}
 .panel.info>*{flex:none}
-.panel.info.compact .p-bot{max-height:120px;padding-top:12px;padding-bottom:12px;opacity:1;border-top-color:var(--line)}
+
 .panel.info .extra{flex:none;overflow:visible;border-top:8px solid var(--bg);animation:none}
 .panel.info .x-row{padding:12px 12px 16px;border-top:0}
 .panel.info .x-row+.x-row{border-top:1px solid var(--line)}
@@ -229,3 +229,9 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .page.escuro .lv-cap li{display:flex;justify-content:space-between;gap:12px;line-height:1.35;margin:0 0 6px}
 @media (max-width:860px){.page.escuro{grid-template-columns:1fr;margin:10px 12px 0}.page.escuro .pg-text{padding:24px 0}.page.escuro .pg-side img{max-height:70vh}}
 #app.full .hold,#app.full #hint{visibility:hidden}
+/* Menu recolhido: mostra a seção atual com a setinha, alinhada como o item ativo */
+#menuBtn{position:relative;transform:translateX(12px);text-align:left}
+#menuBtn::before{content:"";position:absolute;left:-12px;top:50%;width:6px;height:8px;margin-top:-4px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%,38% 50%)}
+.panel.info .x-row .full{column-gap:0}
+.x-row{column-gap:0}.x-row>div{padding-right:12px}.panel.info .x-row .full>*{padding-right:12px}
+.x-row>div.full{padding-right:0}
