@@ -138,7 +138,7 @@ function alBuild(){if(alBuilt)return;alBuilt=true;AULAS.forEach((a,i)=>{const li
     const c=document.createElement("span");c.className="av-c";c.textContent=a.n+" · "+a.t+" · "+a.s+" slides";go.appendChild(c);f.appendChild(go);
     if(vd){const cr=document.createElement("a");cr.className="av-cr";cr.href=vd.link;cr.target="_blank";cr.rel="noopener";cr.textContent="Vídeo: "+vd.autor+" / Pexels";f.appendChild(cr)}
     aview.appendChild(f)});
-  aview.addEventListener("scroll",alSync,{passive:true});
+  aview.addEventListener("scroll",()=>{alSync();alGrow()},{passive:true});addEventListener("resize",alGrow);
   alist.addEventListener("wheel",e=>{if(small.matches)return;e.preventDefault();aview.scrollBy({top:(e.deltaMode===1?32:1)*e.deltaY,behavior:"auto"})},{passive:false})}
 function alSet(i){if(i===alAct)return;alAct=i;[...alRows.children].forEach((li,k)=>li.classList.toggle("on",k===i));const li=alRows.children[i];if(li){const r=li.getBoundingClientRect(),b=alist.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)alist.scrollTo({top:li.offsetTop-b.height/2,behavior:calm?"auto":"smooth"})}alPlay()}
 /* Só o vídeo da aula ativa toca; os vizinhos já vão carregando */
@@ -146,10 +146,14 @@ function alPlay(){[...aview.querySelectorAll("video")].forEach(v=>{const k=[...a
   if(k===alAct&&!aview.hidden&&!calm){const p=v.play();if(p)p.catch(()=>{})}else v.pause()})}
 function alSync(){const items=aview.children,top=aview.getBoundingClientRect().top+40;let best=0,bd=1e9;for(let k=0;k<items.length;k++){const d=Math.abs(items[k].getBoundingClientRect().top-top);if(d<bd){bd=d;best=k}}
   if(aview.scrollTop+aview.clientHeight>=aview.scrollHeight-2)best=items.length-1;alSet(best)}
-function alGo(i){const el=aview.children[i];if(el)aview.scrollTo({top:el.offsetTop-40,behavior:calm?"auto":"smooth"});alSet(i)}
+/* como em artemiilebedev.com/work: o vídeo entra pequeno no canto inferior direito e cresce até a largura toda ao subir */
+let alRaf=0;function alGrow(){if(alRaf)return;alRaf=requestAnimationFrame(()=>{alRaf=0;if(aview.hidden)return;const vb=aview.getBoundingClientRect(),H=vb.height,a=H*.78,b=H*.13;
+  for(const it of aview.children){const t=it.getBoundingClientRect().top-vb.top;let p=(a-t)/(a-b);p=p<0?0:p>1?1:p;const f=.28+.72*(1-(1-p)*(1-p));it.style.width=(f*100).toFixed(3)+"%"}})}
+function alFull(i){return i*(aview.clientWidth*6/7+12)}
+function alGo(i){const el=aview.children[i];if(el)aview.scrollTo({top:alFull(i),behavior:calm?"auto":"smooth"});alSet(i)}
 function alTop(){if(!alist.hidden&&!small.matches)alist.style.top=Math.round(panel.getBoundingClientRect().bottom-app.getBoundingClientRect().top+22)+"px"}
 addEventListener("resize",alTop);
-function showAulas(on){app.classList.toggle("modo-lista",on);alist.hidden=!on;aview.hidden=!on;if(!on)aview.querySelectorAll("video").forEach(v=>v.pause());if(on){alBuild();alTop();setTimeout(alTop,900);alAct=-1;alSet(Math.max(0,homePos||0));requestAnimationFrame(()=>alGo(Math.max(0,homePos||0)))}}
+function showAulas(on){app.classList.toggle("modo-lista",on);alist.hidden=!on;aview.hidden=!on;if(!on)aview.querySelectorAll("video").forEach(v=>v.pause());if(on){alBuild();alTop();setTimeout(alTop,900);alAct=-1;alSet(Math.max(0,homePos||0));requestAnimationFrame(()=>{alGo(Math.max(0,homePos||0));alGrow()})}}
 /* ---------- vídeos: fita de miniaturas e player grande ---------- */
 function vidItems(){return VIDEOAULAS.map((v,i)=>({src:"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg",alt:v.t,cap:pad(i+1)+" · "+v.t,meta:v.dur,l2:v.t,l3:v.dur,video:v.id}))}
 const vp=$("vplayer");
