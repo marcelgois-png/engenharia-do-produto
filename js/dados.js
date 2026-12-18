@@ -43,7 +43,7 @@ const PAGINAS = {
   disciplina: {titulo:"A disciplina", info:true,
    esq:[
      [{t:"Engenharia do Produto", full:true, p:"Disciplina do Departamento de Engenharia de Produção do Centro de Tecnologia da UFPB, oferecida aos cursos de Engenharia de Produção e Engenharia de Produção Mecânica. São 4 créditos e 60 horas."}],
-     [{t:"Ementa", full:true, p:"Produto e inovação tecnológica: definições, tipologias, objetivos e funções. Abordagens de concepção de produtos: sequencial, simultâneo, integrado. Design universal. Acessibilidade: aspectos legais e normativos, necessidades de pessoas com deficiência e uso de tecnologias assistivas. Modelagem do processo de concepção: etapas, atividades e ferramentas. Impacto do projeto na fabricação, montagem, embalagem, distribuição e pós-venda. Projeto de produto e impactos ambientais. Aplicação de conteúdos teóricos em atividades de extensão."}]
+     [{t:"Ementa", full:true, sep:true, p:"Produto e inovação tecnológica: definições, tipologias, objetivos e funções. Abordagens de concepção de produtos: sequencial, simultâneo, integrado. Design universal. Acessibilidade: aspectos legais e normativos, necessidades de pessoas com deficiência e uso de tecnologias assistivas. Modelagem do processo de concepção: etapas, atividades e ferramentas. Impacto do projeto na fabricação, montagem, embalagem, distribuição e pós-venda. Projeto de produto e impactos ambientais. Aplicação de conteúdos teóricos em atividades de extensão."}]
    ],
    lado:{rotulo:"Do projeto à fábrica", grade:true, fotos:[
      {src:"https://images.unsplash.com/photo-1586868538513-51335a0c5337?w=900&q=80&auto=format&fit=crop", alt:"Projeto em CAD", cap:["Projeto em CAD",{t:"Foto: Kumpan Electric / Unsplash", href:"https://unsplash.com/photos/fJebhGIP0P4"}]},
@@ -61,13 +61,13 @@ const PAGINAS = {
     <ul class="rows" data-programa></ul>
     <h2>Bibliografia básica</h2>
     <ul class="biblio"><li>Baxter, M. Projeto de produto. 3. ed. Blucher, 2011.</li><li>Pinto, M. G. Concepção de produtos assistivos para pessoas com deficiência. Editora UFPB, 2022.</li><li>Rozenfeld, H. et al. Gestão de desenvolvimento de produtos. Saraiva, 2006.</li></ul>`},
-  professor: {titulo:"O professor",
-   // esq = o que aparece no painel da esquerda quando ele estica; lado = coluna de fotos à direita
+  professor: {titulo:"O professor", info:true,
+   // esq = cartões do painel da esquerda (cada linha com sep:true vira uma caixa separada); lado = coluna de fotos à direita
    esq:[
-     [{t:"Formação", l:["Doutorado em Engenharia Industrial, Université Grenoble Alpes, França, 2016","Mestrado em Engenharia de Produção, UFPB, 2008","Graduação em Engenharia de Produção Mecânica, UFPB, 2006"]},
-      {t:"Atuação", l:["Diretor do Centro de Tecnologia da UFPB","Professor do Departamento de Engenharia de Produção desde 2009"]}],
-     [{t:"Currículo", l:[{t:"Lattes", href:"https://busca-cv-lattes.cnpq.br/curriculo/6113769693380237"},{t:"ORCID", href:"https://orcid.org/0000-0003-0017-541X"},{t:"Portal do docente (SIGAA)", href:"https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1630306"}]},
-      {t:"Redes", l:[{t:"Instagram", href:SITE.instagram},{t:"LinkedIn", href:SITE.linkedin}]}]
+     [{t:"Formação", full:true, l:["Doutorado em Engenharia Industrial, Université Grenoble Alpes, França, 2016","Mestrado em Engenharia de Produção, UFPB, 2008","Graduação em Engenharia de Produção Mecânica, UFPB, 2006"]}],
+     [{t:"Atuação", full:true, sep:true, l:["Diretor do Centro de Tecnologia da UFPB","Professor do Departamento de Engenharia de Produção desde 2009"]}],
+     [{t:"Currículo", full:true, sep:true, l:[{t:"Lattes", href:"https://busca-cv-lattes.cnpq.br/curriculo/6113769693380237"},{t:"ORCID", href:"https://orcid.org/0000-0003-0017-541X"},{t:"Portal do docente (SIGAA)", href:"https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1630306"}]}],
+     [{t:"Redes", full:true, l:[{t:"Instagram", href:SITE.instagram},{t:"LinkedIn", href:SITE.linkedin}]}]
    ],
    lado:{rotulo:"O professor", grade:true, fotos:[1,2,3,4,5,6].map(k=>({src:"img/professor-pop-"+k+".jpg", alt:k===1?"Retrato do professor Marcel de Gois Pinto":""}))},
    html:`

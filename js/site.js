@@ -110,9 +110,9 @@ function heroLoad(v,i){const c=VIDEOS_INICIO[i];v.src=c.src;v.load()}
 function heroShow(i){const c=VIDEOS_INICIO[i];heroCr.textContent=c.tema+"  ·  Vídeo: "+c.autor+" / Pexels";heroCr.href=c.link}
 function heroNext(){if(!hOn)return;const nx=(hv+1)%VIDEOS_INICIO.length,other=hCur===vA?vB:vA;if(!other.src.endsWith(VIDEOS_INICIO[nx].src.split("/").pop()))heroLoad(other,nx);other.currentTime=0;const p=other.play();if(p)p.catch(()=>{});other.classList.add("on");hCur.classList.remove("on");const old=hCur;setTimeout(()=>old.pause(),900);hCur=other;hv=nx;heroShow(hv);const nn=(hv+1)%VIDEOS_INICIO.length,o2=hCur===vA?vB:vA;setTimeout(()=>{if(hOn)heroLoad(o2,nn)},1200)}
 [vA,vB].forEach(v=>{v.addEventListener("timeupdate",()=>{if(v===hCur&&v.duration&&v.currentTime>Math.min(v.duration-0.9,11))heroNext()});v.addEventListener("error",()=>{if(v===hCur)heroNext()})});
-function setHero(on){hOn=on;hero.hidden=!on;app.classList.toggle("home",on);if(on){if(!vA.src){heroLoad(vA,0);vA.classList.add("on");hCur=vA;hv=0;heroShow(0);heroLoad(vB,1)}const p=hCur.play();if(p)p.catch(()=>{})}else{vA.pause();vB.pause()}}
+function setHero(on,home){hOn=on;hero.hidden=!on;app.classList.toggle("home",on&&home!==false);if(on){if(!vA.src){heroLoad(vA,0);vA.classList.add("on");hCur=vA;hv=0;heroShow(0);heroLoad(vB,1)}const p=hCur.play();if(p)p.catch(()=>{})}else{vA.pause();vB.pause()}}
 function show(){const h=(location.hash||"").slice(1);setList(false);closeBox();
-  const m=/^aula-(.+)$/.exec(h);aula=m?byId(m[1]):null;route=aula?"aula":(PAGINAS[h]?h:(h==="aulas"?"aulas":"inicio"));setHero(route==="inicio");
+  const m=/^aula-(.+)$/.exec(h);aula=m?byId(m[1]):null;route=aula?"aula":(PAGINAS[h]?h:(h==="aulas"?"aulas":"inicio"));setHero(["inicio","professor","disciplina","livro"].includes(route),route==="inicio");
   document.querySelectorAll("#menu a").forEach(a=>{const r=a.getAttribute("href").slice(1);if(r===route||(r==="aulas"&&route==="aula"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(aula){const last=AULAS.indexOf(aula);build(slidesOf(aula),0);setPage(false);homePos=last;document.title=aula.n+" "+aula.t+" · Engenharia do Produto"}
   else if(route==="inicio"){build([],0);setPage(false);document.title="Engenharia do Produto · Marcel de Gois Pinto"}
