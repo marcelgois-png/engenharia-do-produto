@@ -63,7 +63,10 @@ $("listBtn").addEventListener("click",()=>setList(list.hidden));
 
 /* ---------- seção aberta ---------- */
 let curP=null;
-function setPage(open,p){page.hidden=!open;app.classList.toggle("reading",open);const full=open&&!!(p&&p.lado),hasX=open&&!!(p&&p.esq);
+const menuBtn=$("menuBtn");
+function setMenu(on){panel.classList.toggle("showmenu",on);menuBtn.setAttribute("aria-expanded",on)}
+menuBtn.addEventListener("click",()=>{setMenu(true);const a=$("menu").querySelector("a");if(a)a.focus()});
+function setPage(open,p){page.hidden=!open;panel.classList.toggle("compact",open);menuBtn.hidden=!open;setMenu(false);app.classList.toggle("reading",open);const full=open&&!!(p&&p.lado),hasX=open&&!!(p&&p.esq);
   page.classList.toggle("solo",open&&!full);app.classList.toggle("full",full);extra.hidden=!hasX;panel.classList.toggle("open",hasX);
   expand.hidden=!(open||route==="aula");expand.textContent=open?"Fechar":"Sobre a aula";expand.setAttribute("aria-expanded",open);kick(900)}
 function closePage(){if(route==="aula")setPage(false);else location.hash="#aulas"}
@@ -72,8 +75,8 @@ function mk(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.text
 function fillPage(src,p){pgText.textContent="";pgSide.textContent="";extra.textContent="";let root=src;if(typeof src==="string"){root=document.createElement("div");root.innerHTML=src}
   let sec=null;[...root.children].forEach(n=>{if(n.tagName==="H2"||!sec){sec=mk("section");pgText.appendChild(sec)}sec.appendChild(n)});
   const pr=pgText.querySelector("[data-programa]");if(pr)rowsPrograma(pr);const vd=pgText.querySelector("[data-videos]");if(vd)rowsVideos(vd);
-  if(p&&p.lado){pgSide.appendChild(mk("h3",p.lado.rotulo));p.lado.fotos.forEach(f=>{const fg=mk("figure");if(f.src){const im=mk("img");im.src=f.src;im.alt=f.alt||"";fg.appendChild(im)}else fg.appendChild(mk("div",f.falta,"ph"));
-      const fc=mk("figcaption");(f.cap||[]).forEach(t=>fc.appendChild(mk("span",t)));fg.appendChild(fc);pgSide.appendChild(fg)})}
+  if(p&&p.lado){pgSide.appendChild(mk("h3",p.lado.rotulo));const box_=p.lado.grade?mk("div",null,"grade"):pgSide;if(p.lado.grade)pgSide.appendChild(box_);p.lado.fotos.forEach(f=>{const fg=mk("figure");if(f.src){const im=mk("img");im.src=f.src;im.alt=f.alt||"";fg.appendChild(im)}else fg.appendChild(mk("div",f.falta,"ph"));
+      if(f.cap){const fc=mk("figcaption");f.cap.forEach(t=>fc.appendChild(mk("span",t)));fg.appendChild(fc)}box_.appendChild(fg)});if(p.lado.legenda){const lg=mk("div",null,"grade-cap");p.lado.legenda.forEach(t=>lg.appendChild(mk("span",t)));pgSide.appendChild(lg)}}
   if(p&&p.esq)p.esq.forEach(row=>{const r=mk("div",null,"x-row");row.forEach(col=>{const d=mk("div");d.appendChild(mk("h3",col.t));const ul=mk("ul");col.l.forEach(it=>{const li=mk("li");
       if(typeof it==="string")li.textContent=it;else if(it.href){const a=mk("a",it.t);a.href=it.href;if(!it.href.startsWith("#")){a.target="_blank";a.rel="noopener"}li.appendChild(a)}else li.appendChild(mk("span",it.falta,"todo"));ul.appendChild(li)});d.appendChild(ul);r.appendChild(d)});extra.appendChild(r)})}
 

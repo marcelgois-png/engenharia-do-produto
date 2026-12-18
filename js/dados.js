@@ -59,7 +59,7 @@ const PAGINAS = {
      [{t:"Currículo", l:[{t:"Lattes", href:"https://busca-cv-lattes.cnpq.br/curriculo/6113769693380237"},{t:"ORCID", href:"https://orcid.org/0000-0003-0017-541X"},{t:"Portal do docente (SIGAA)", href:"https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1630306"}]},
       {t:"Redes", l:[{t:"Instagram", href:SITE.instagram},{t:"LinkedIn", href:SITE.linkedin}]}]
    ],
-   lado:{rotulo:"O professor", fotos:[{src:"img/professor.jpg", alt:"Retrato do professor Marcel de Gois Pinto", falta:"Foto a enviar", cap:["Marcel de Gois Pinto","UFPB"]}]},
+   lado:{rotulo:"O professor", grade:true, legenda:["Marcel de Gois Pinto","UFPB"], fotos:[1,2,3,4,5].map(k=>({src:"img/professor-pop-"+k+".jpg", alt:k===1?"Retrato do professor Marcel de Gois Pinto em estilo pop art":""}))},
    html:`
     <h2>Marcel de Gois Pinto</h2>
     <p>Engenheiro de Produção Mecânica pela UFPB (2006), mestre em Engenharia de Produção pela mesma instituição (2008) e doutor em Engenharia Industrial pela Universidade Grenoble Alpes, na França (2016).</p>
