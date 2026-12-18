@@ -194,7 +194,7 @@ function arSync(){if(aread.hidden)return;const rb=aread.getBoundingClientRect(),
   aread.querySelectorAll(".ar-aula").forEach(sec=>{if(sec.getBoundingClientRect().top<=pt||!curA)curA=sec});
   curA.querySelectorAll(".ar-sec").forEach(b=>{if(b.getBoundingClientRect().top<=pt)curK=+b.dataset.k});
   if(aread.scrollTop+aread.clientHeight>=aread.scrollHeight-2){const all=aread.querySelectorAll(".ar-aula");curA=all[all.length-1];curK=CONTEUDO[curA.dataset.id].length-1}
-  const a=byId(curA.dataset.id);if(a!==anAula){anFill(a);aula=a;homePos=AULAS.indexOf(a);history.replaceState(null,"","#aula-"+a.id);document.title=a.n+" "+a.t+" · Engenharia do Produto"}
+  const a=byId(curA.dataset.id);if(a!==anAula){anFill(a);aula=a;homePos=AULAS.indexOf(a);history.replaceState(null,"","#aula-"+a.id);document.title=a.n+" "+a.t+" · Engenharia do Produto";crumbs()}
   [...anRows.querySelectorAll("li.sub")].forEach((li,k)=>li.classList.toggle("cur",k===curK));
   aread.querySelectorAll(".ar-cover video").forEach(v=>{const r=v.getBoundingClientRect(),vis=r.bottom>0&&r.top<innerHeight;if(vis){if(!v.getAttribute("src"))v.src=v.dataset.src;if(v.paused&&!calm){const p=v.play();if(p)p.catch(()=>{})}}else if(!v.paused)v.pause()})}
 let arTgt=0,arPos=0,arAnim=0;
