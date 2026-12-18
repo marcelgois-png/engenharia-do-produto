@@ -25,9 +25,9 @@ function build(list_,start){items=list_;ring.textContent="";els=items.map((it,i)
 /* A fita fica reta quando parada e se curva enquanto anda; o item ativo ancora logo à direita do painel. */
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,small=matchMedia("(max-width:860px)");
 let cur=0,tgt=0,kk=0,raf=0,wake=0,ax=0,aw=300,snapT=0;
-function measure(){const W=app.clientWidth;if(small.matches){aw=Math.min(260,W-90);ax=(W-aw)/2}else{aw=Math.max(240,Math.min(340,W*.21));ax=((app.classList.contains("reading")&&!page.hidden?page:panel).getBoundingClientRect().right)-app.getBoundingClientRect().left+30}
+function measure(){const W=app.clientWidth;if(small.matches){aw=Math.min(260,W-90);ax=(W-aw)/2}else{aw=Math.max(220,W*.2333);ax=((app.classList.contains("reading")&&!page.hidden?page:panel).getBoundingClientRect().right)-app.getBoundingClientRect().left+30}
   app.style.setProperty("--ax",ax+"px");app.style.setProperty("--aw",aw+"px")}
-function paint(){const step=aw+6,W=app.clientWidth,k=kk<.02?0:kk,Rk=k?R/k:0,th=k?step/Rk*180/Math.PI:0;
+function paint(){const step=aw+8,W=app.clientWidth,k=kk<.02?0:kk,Rk=k?R/k:0,th=k?step/Rk*180/Math.PI:0;
   els.forEach((el,i)=>{const d=i-cur,x=ax+d*step,vis=k?Math.abs(d*th)<=80:(x<W+step&&x>-2*step);
     el.style.transform=k?"translateX("+ax+"px) translateZ("+Rk+"px) rotateY("+(-d*th)+"deg) translateZ("+(-Rk)+"px)":"translateX("+x+"px)";
     el.style.opacity=vis?1:0;el.style.visibility=vis?"visible":"hidden"})}
@@ -143,9 +143,13 @@ show();
   let ctx=null,last=0;
   const unlock=()=>{if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)ctx=new AC()}if(ctx&&ctx.state==="suspended")ctx.resume()};
   ["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,unlock,{passive:true}));
-  function tick(f){if(!ctx||ctx.state!=="running")return;const now=ctx.currentTime;if(now-last<.04)return;last=now;
-    const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(f,now);o.frequency.exponentialRampToValueAtTime(f*.62,now+.05);
-    g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.06,now+.004);g.gain.exponentialRampToValueAtTime(.0001,now+.07);
-    o.connect(g).connect(ctx.destination);o.start(now);o.stop(now+.08)}
-  document.addEventListener("mouseover",e=>{const a=e.target.closest(".menu a,#menuBtn,#expand,.p-name");if(a&&!a.contains(e.relatedTarget))tick(a.closest(".menu")?1900:1400)});
+  /* Nota curta e suave, como um toque de vidro: seno com um harmônico leve, ataque macio e decaimento rápido.
+     Cada item do menu soa uma nota de uma escala pentatônica, da primeira à última. */
+  const NOTAS=[1046.5,1174.7,1318.5,1568,1760,2093];
+  function tick(f){if(!ctx||ctx.state!=="running")return;const now=ctx.currentTime;if(now-last<.05)return;last=now;
+    const out=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5200;out.gain.setValueAtTime(0,now);
+    out.gain.linearRampToValueAtTime(.045,now+.006);out.gain.exponentialRampToValueAtTime(.0001,now+.22);out.connect(lp).connect(ctx.destination);
+    [[1,1],[2,.18],[3.01,.05]].forEach(([m,v])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f*m;g.gain.value=v;o.connect(g).connect(out);o.start(now);o.stop(now+.24)})}
+  document.addEventListener("mouseover",e=>{const a=e.target.closest(".menu a,#menuBtn,#expand,.p-name");if(!a||a.contains(e.relatedTarget))return;
+    const li=a.closest(".menu li");const i=li?[...li.parentNode.children].indexOf(li):-1;tick(i>=0?NOTAS[i]:880)});
 })();
