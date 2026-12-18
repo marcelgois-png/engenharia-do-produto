@@ -252,3 +252,4 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .page.escuro .pg-side img{max-height:calc(100vh - 64px - var(--ct,40px))}
 .page.escuro .pg-text{padding-top:var(--ct,40px)}
 @media (max-width:860px){.page.escuro .pg-side{padding-top:0}.page.escuro .pg-text{padding-top:24px}}
+.foto-link{display:block;cursor:pointer}.page.escuro .foto-link img{transition:transform .9s cubic-bezier(.16,1,.3,1)}.page.escuro .foto-link:hover img{transform:scale(1.015)}

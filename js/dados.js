@@ -84,7 +84,7 @@ const PAGINAS = {
      [{t:"Ficha", full:true, sep:true, l:["Marcel de Gois Pinto","Editora UFPB, João Pessoa","Publicado em 8 de agosto de 2022","E-book, 203 páginas","ISBN 978-65-5942-184-8"]}],
      [{t:"Acesso", full:true, l:[{t:"Ler o e-book na Editora UFPB", href:"https://www.editora.ufpb.br/press5/index.php/UFPB/catalog/book/874"}]}]
    ],
-   lado:{fotos:[{src:"img/livro-capa.jpg", alt:"Capa do livro Concepção de produtos assistivos para pessoas com deficiência"}]},
+   lado:{fotos:[{src:"img/livro-capa.jpg", href:"https://www.editora.ufpb.br/press5/index.php/UFPB/catalog/book/874", title:"Baixar o e-book na Editora UFPB", alt:"Capa do livro Concepção de produtos assistivos para pessoas com deficiência. Abre a página da Editora UFPB para baixar o e-book"}]},
    html:`
     <h2 class="lv-h"><span>Livro</span><span>2022</span></h2>
     <p class="livro-t">Concepção de produtos assistivos para pessoas com deficiência</p>
