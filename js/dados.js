@@ -45,7 +45,15 @@ const PAGINAS = {
      [{t:"Engenharia do Produto", full:true, p:"Disciplina do Departamento de Engenharia de Produção do Centro de Tecnologia da UFPB, oferecida aos cursos de Engenharia de Produção e Engenharia de Produção Mecânica. São 4 créditos e 60 horas."}],
      [{t:"Ementa", full:true, p:"Produto e inovação tecnológica: definições, tipologias, objetivos e funções. Abordagens de concepção de produtos: sequencial, simultâneo, integrado. Design universal. Acessibilidade: aspectos legais e normativos, necessidades de pessoas com deficiência e uso de tecnologias assistivas. Modelagem do processo de concepção: etapas, atividades e ferramentas. Impacto do projeto na fabricação, montagem, embalagem, distribuição e pós-venda. Projeto de produto e impactos ambientais. Aplicação de conteúdos teóricos em atividades de extensão."}]
    ],
-   lado:{rotulo:"Apresentação da disciplina", grade:true, wide:true, fotos:[1,2,3,4,5,6].map(k=>({src:"img/00/"+String(k).padStart(2,"0")+".jpg", alt:k===1?"Slides da aula de apresentação da disciplina":""}))},
+   lado:{rotulo:"Do projeto à fábrica", grade:true, fotos:[
+     {src:"https://images.unsplash.com/photo-1586868538513-51335a0c5337?w=900&q=80&auto=format&fit=crop", alt:"Projeto em CAD", cap:["Projeto em CAD",{t:"Foto: Kumpan Electric / Unsplash", href:"https://unsplash.com/photos/fJebhGIP0P4"}]},
+     {src:"https://images.unsplash.com/photo-1769147339214-076740872485?w=900&q=80&auto=format&fit=crop", alt:"Do desenho à peça", cap:["Do desenho à peça",{t:"Foto: EnCata PD / Unsplash", href:"https://unsplash.com/photos/SRqJ3eli-4I"}]},
+     {src:"https://images.unsplash.com/photo-1758387836566-6a342434f5b4?w=900&q=80&auto=format&fit=crop", alt:"Impressão 3D", cap:["Impressão 3D",{t:"Foto: Jakub Żerdzicki / Unsplash", href:"https://unsplash.com/photos/W_SYA5yU9p8"}]},
+     {src:"https://images.unsplash.com/photo-1611505908502-5b67e53e3a76?w=900&q=80&auto=format&fit=crop", alt:"Impressão 3D", cap:["Impressão 3D",{t:"Foto: Kadir Celep / Unsplash", href:"https://unsplash.com/photos/HsefvbLbNWc"}]},
+     {src:"https://images.unsplash.com/photo-1763797833968-e9eb1835e33e?w=900&q=80&auto=format&fit=crop", alt:"Modelo e mockup", cap:["Modelo e mockup",{t:"Foto: Ellie Eshaghi / Unsplash", href:"https://unsplash.com/photos/Lvku52Ox0as"}]},
+     {src:"https://images.unsplash.com/photo-1669225088085-d16de8d8bf61?w=900&q=80&auto=format&fit=crop", alt:"Protótipo", cap:["Protótipo",{t:"Foto: Sebastien Bonneval / Unsplash", href:"https://unsplash.com/photos/1AEx2Voy8cI"}]},
+     {src:"https://images.unsplash.com/photo-1764185800646-f75f7e16e465?w=900&q=80&auto=format&fit=crop", alt:"Chão de fábrica", cap:["Chão de fábrica",{t:"Foto: MGR P / Unsplash", href:"https://unsplash.com/photos/HNLlzPGbTBM"}]},
+     {src:"https://images.unsplash.com/photo-1652211955967-99c892925469?w=900&q=80&auto=format&fit=crop", alt:"Fabricação", cap:["Fabricação",{t:"Foto: Arno Senoner / Unsplash", href:"https://unsplash.com/photos/oLS6IxceVNs"}]}]},
    html:`
     <h2>Objetivos de aprendizagem</h2>
     <ol><li>Atuar nas diversas fases do ciclo de vida dos produtos.</li><li>Entender as implicações de um projeto na sociedade.</li><li>Desenvolver produtos com visão empreendedora.</li></ol>
