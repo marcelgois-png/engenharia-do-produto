@@ -246,3 +246,9 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .panel.info .x-row:first-child,.panel.info .x-row.sep{border-radius:2.1px 2.1px 0 0}
 .panel.info .x-row.sep{border-top:0;margin-top:8px}
 .panel.info .x-row:last-child,.panel.info .x-row:has(+ .x-row.sep){border-bottom-left-radius:2.1px;border-bottom-right-radius:2.1px}
+/* Livro: topo da capa e do bloco "Livro" na altura do topo da caixa Sinopse (--ct medido no JS) */
+.page.escuro .pg-side{align-items:flex-start;padding-top:var(--ct,40px)}
+.page.escuro .pg-side figure{height:auto}
+.page.escuro .pg-side img{max-height:calc(100vh - 64px - var(--ct,40px))}
+.page.escuro .pg-text{padding-top:var(--ct,40px)}
+@media (max-width:860px){.page.escuro .pg-side{padding-top:0}.page.escuro .pg-text{padding-top:24px}}

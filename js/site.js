@@ -71,7 +71,7 @@ let info=false;
 panel.addEventListener("scroll",()=>{return;const was=panel.classList.contains("compact"),y=panel.scrollTop,c=was?y>2:y>140;if(c!==was){panel.classList.toggle("compact",c);menuBtn.hidden=!c;if(!c)setMenu(false)}},{passive:true});
 function setPage(open,p){page.hidden=!open;info=open&&!!(p&&p.info);panel.classList.toggle("info",info);panel.scrollTop=0;panel.classList.toggle("compact",open);menuBtn.hidden=!open;setMenu(false);{const cur=document.querySelector("#menu a[aria-current]");menuBtn.textContent=cur?cur.textContent:"Menu"}app.classList.toggle("reading",open);const full=open&&!!(p&&p.lado),hasX=open&&!!(p&&p.esq);
   page.classList.toggle("solo",open&&!full);page.classList.toggle("escuro",open&&!!(p&&p.escuro));app.classList.toggle("full",full);extra.hidden=!hasX;panel.classList.toggle("open",hasX);
-  expand.hidden=!(open||route==="aula");expand.textContent=open?"Fechar":"Sobre a aula";expand.setAttribute("aria-expanded",open);kick(900)}
+  if(open&&p&&p.escuro){const f=()=>page.style.setProperty("--ct",Math.max(0,Math.round(extra.getBoundingClientRect().top-page.getBoundingClientRect().top))+"px");requestAnimationFrame(f);setTimeout(f,120)}expand.hidden=!(open||route==="aula");expand.textContent=open?"Fechar":"Sobre a aula";expand.setAttribute("aria-expanded",open);kick(900)}
 function closePage(){if(route==="aula")setPage(false);else location.hash="#inicio"}
 expand.addEventListener("click",()=>{if(!page.hidden)closePage();else if(aula){fillPage(aulaHtml(aula),null);setPage(true,null);$("pgMid").scrollTop=0}});
 function mk(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
