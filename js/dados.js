@@ -110,6 +110,7 @@ const PAGINAS = {
 
 // Frases do topo: uma série por página; elas se alternam sozinhas.
 const FRASES = {
+  inicio: ["Onde as ideias ganham forma.","Da necessidade ao produto.","Projetar é decidir antes de fabricar.","Todo produto começa por uma pessoa."],
   aulas: ["Onde as ideias ganham forma.","Todo produto começa por uma pessoa.","Da necessidade ao produto.","Projetar é decidir antes de fabricar."],
   aula: ["Um slide de cada vez.","Gire a fita, leia a aula.","Onde as ideias ganham forma."],
   disciplina: ["Do problema ao produto, etapa por etapa.","Aprender projetando.","Quatro etapas, um processo."],
@@ -118,3 +119,12 @@ const FRASES = {
   videos: ["Cada aula em quatro partes.","A disciplina no seu tempo."],
   acervo: ["O que as turmas já construíram.","Projetos de estudantes desde 2009."]
 };
+
+// Vídeos da página inicial (Pexels, licença livre). Tocam em sequência, em silêncio.
+const VIDEOS_INICIO = [
+  {src:"https://videos.pexels.com/video-files/4941558/4941558-hd_1280_720_50fps.mp4", autor:"Tima Miroshnichenko", link:"https://www.pexels.com/video/4941558/", tema:"Projeto"},
+  {src:"https://videos.pexels.com/video-files/19378586/19378586-hd_1280_720_25fps.mp4", autor:"Jakub Zerdzicki", link:"https://www.pexels.com/video/19378586/", tema:"Impressão 3D"},
+  {src:"https://videos.pexels.com/video-files/40911925/17490185_1280_720_24fps.mp4", autor:"Cemrecan Yurtman", link:"https://www.pexels.com/video/40911925/", tema:"Impressão 3D"},
+  {src:"https://videos.pexels.com/video-files/31474685/13420518_1280_720_30fps.mp4", autor:"Allan González", link:"https://www.pexels.com/video/31474685/", tema:"Fabricação"},
+  {src:"https://videos.pexels.com/video-files/41392999/17748251_1280_720_25fps.mp4", autor:"Aman Bakshi", link:"https://www.pexels.com/video/41392999/", tema:"Ensaios"}
+];
