@@ -18,7 +18,7 @@ tick();setInterval(tick,1000);
 
 /* ---------- fita curva ---------- */
 function build(list_,start){items=list_;ring.textContent="";els=items.map((it,i)=>{const b=document.createElement(it.href?"a":"button");if(it.href)b.href=it.href;else b.type="button";b.className="it"+(it.href?" go":"");
-    if(it.loop){const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload="metadata";v.src=it.loop.src+"#t=0.1";v.setAttribute("aria-hidden","true");b.appendChild(v);
+    if(it.loop){b.setAttribute("aria-label",it.cap+", "+(it.meta||""));const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload="metadata";v.src=it.loop.src+"#t=0.1";v.setAttribute("aria-hidden","true");b.appendChild(v);
       const cr=document.createElement("span");cr.className="it-cr";cr.textContent="Vídeo: "+it.loop.autor+" / Pexels";b.appendChild(cr)}
     else{const im=document.createElement("img");im.alt=it.alt;im.dataset.src=it.src;im.decoding="async";b.appendChild(im)}
     b.addEventListener("click",e=>{if(moved){e.preventDefault();return}if(i!==Math.round(tgt)||i!==pos){e.preventDefault();go(i)}else if(it.video)openVid(it);else if(!it.href)openBox(i)});

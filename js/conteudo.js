@@ -48,8 +48,7 @@ const CONTEUDO = {
     <li><h4>Orientado ao resultado</h4><p>Terceirização, pagamento por unidade, resultado funcional</p></li>
     <li><h4>Serviço puro</h4></li>
   </ol>
-</div>
-<figure class="ar-fig"><img src="img/01/06.jpg" alt="Slide do sistema produto-serviço" loading="lazy"><figcaption>Slide 06 da aula</figcaption></figure>`,
+</div>`,
 
 `<p>Produto assistivo é qualquer produto (dispositivo, equipamento, instrumento ou software) destinado a:</p>
 <ul class="ar-lista"><li>favorecer a participação da pessoa com deficiência;</li><li>proteger, sustentar, treinar, medir ou substituir funções do corpo e estruturas anatômicas;</li><li>prevenir deficiências, limitações de atividades e restrições de participação.</li></ul>
