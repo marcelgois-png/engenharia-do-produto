@@ -88,7 +88,7 @@ function setPage(open,p){page.hidden=!open;info=open&&!!(p&&p.info);panel.classL
   page.classList.toggle("solo",open&&!full);page.classList.toggle("escuro",open&&!!(p&&p.escuro));app.classList.toggle("full",full);extra.hidden=!hasX;panel.classList.toggle("open",hasX);
   requestAnimationFrame(alinhaCt);setTimeout(alinhaCt,120);expand.hidden=!(open||route==="aula");expand.textContent=open?"Fechar":"Sobre a aula";expand.setAttribute("aria-expanded",open);kick(900)}
 function closePage(){if(route==="aula")setPage(false);else location.hash="#inicio"}
-expand.addEventListener("click",()=>{if(!vp.hidden){closeVid();return}if(!page.hidden)closePage();else if(aula){fillPage(aulaHtml(aula),null);setPage(true,null);$("pgMid").scrollTop=0}});
+expand.addEventListener("click",()=>{if(!vp.hidden){closeVid();return}if(route==="videos"){location.hash="#inicio";return}if(!page.hidden)closePage();else if(aula){fillPage(aulaHtml(aula),null);setPage(true,null);$("pgMid").scrollTop=0}});
 function mk(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
 function fillPage(src,p){pgText.textContent="";pgSide.textContent="";extra.textContent="";let root=src;if(typeof src==="string"){root=document.createElement("div");root.innerHTML=src}
   let sec=null;[...root.children].forEach(n=>{if(n.tagName==="H2"||!sec){sec=mk("section");pgText.appendChild(sec)}sec.appendChild(n)});
@@ -130,13 +130,13 @@ function setHero(on,home){hOn=on;hero.hidden=!on;app.classList.toggle("home",on&
 function vidItems(){return VIDEOAULAS.map((v,i)=>({src:"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg",alt:v.t,cap:pad(i+1)+" · "+v.t,meta:v.dur,l2:v.t,l3:v.dur,video:v.id}))}
 const vp=$("vplayer");
 function openVid(it){vp.textContent="";const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+it.video+"?autoplay=1&rel=0&list="+PLAYLIST;f.title=it.alt;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;vp.appendChild(f);vp.hidden=false;app.classList.add("playing");expand.hidden=false;expand.textContent="Fechar"}
-function closeVid(){if(vp.hidden)return;vp.hidden=true;vp.textContent="";app.classList.remove("playing");expand.hidden=true}
+function closeVid(){if(vp.hidden)return;vp.hidden=true;vp.textContent="";app.classList.remove("playing");expand.hidden=route!=="videos";expand.textContent="Fechar"}
 function show(){const h=(location.hash||"").slice(1);setList(false);closeBox();closeVid();
   const m=/^aula-(.+)$/.exec(h);aula=m?byId(m[1]):null;route=aula?"aula":(PAGINAS[h]?h:(h==="aulas"?"aulas":"inicio"));setHero(["inicio","professor","disciplina","livro"].includes(route),route==="inicio");
   document.querySelectorAll("#menu a").forEach(a=>{const r=a.getAttribute("href").slice(1);if(r===route||(r==="aulas"&&route==="aula"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(aula){const last=AULAS.indexOf(aula);build(slidesOf(aula),0);setPage(false);homePos=last;document.title=aula.n+" "+aula.t+" · Engenharia do Produto"}
   else if(route==="inicio"){build([],0);setPage(false);document.title="Engenharia do Produto · Marcel de Gois Pinto"}
-  else if(route==="videos"){build(vidItems(),0);setPage(false);panel.classList.add("compact");menuBtn.hidden=false;menuBtn.textContent="Vídeos";document.title="Os vídeos · Engenharia do Produto"}
+  else if(route==="videos"){build(vidItems(),0);setPage(false);panel.classList.add("compact");menuBtn.hidden=false;menuBtn.textContent="Vídeos";expand.hidden=false;expand.textContent="Fechar";document.title="Os vídeos · Engenharia do Produto"}
   else if(route==="aulas"){build(lessons(),homePos);setPage(false);document.title="As aulas · Engenharia do Produto"}
   else{const p=PAGINAS[route];fillPage(p.html,p);if(p.fita)build(slidesOf(byId(p.fita)),0);else build(lessons(),homePos);setPage(true,p);$("pgMid").scrollTop=0;document.title=p.titulo+" · Engenharia do Produto"}
   phrases(route);
