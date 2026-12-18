@@ -13,6 +13,7 @@ Object.assign(CONTEUDO, {
     <g data-i="Crescimento: as vendas sobem rápido e o lucro aparece. Surgem variações do produto para públicos diferentes."><rect class="zona" x="230" y="0" width="140" height="230"/><text class="lb" x="300" y="244" text-anchor="middle">Crescimento</text></g>
     <g data-i="Maturidade: as vendas se estabilizam. A disputa passa a ser por padronização e custo."><rect class="zona" x="370" y="0" width="130" height="230"/><text class="lb" x="435" y="244" text-anchor="middle">Maturidade</text></g>
     <g data-i="Declínio: vendas e lucros caem. É a hora de renovar o produto ou abrir espaço para a próxima inovação."><rect class="zona" x="500" y="0" width="140" height="230"/><text class="lb" x="570" y="244" text-anchor="middle">Declínio</text></g>
+    <path class="ln dv" d="M110,0 L110,230 M230,0 L230,230 M370,0 L370,230 M500,0 L500,230"/>
     <line class="ax" x1="0" y1="160" x2="640" y2="160"/>
     <path class="c1" d="M110,159 C170,156 205,120 260,90 S360,28 440,30 S565,70 635,118"/>
     <path class="c2" d="M0,160 L50,170 C85,190 115,200 145,194 C195,184 235,150 285,118 S385,72 445,78 S565,125 635,165"/>
@@ -143,10 +144,10 @@ Object.assign(CONTEUDO, {
 </div>
 <p>Há ainda a filosofia de decisão. Na abordagem <b>por ponto</b> (point-based), escolhe-se cedo uma ideia promissora e ela é aperfeiçoada, o que tende a um ótimo local. No <b>funil</b>, várias opções andam juntas e são eliminadas aos poucos. Na abordagem <b>por conjuntos</b> (set-based), as opções evoluem em paralelo e convergem, buscando um ótimo global.</p>
 <div class="ar-svg">
-  <svg viewBox="0 0 640 150" role="img" aria-label="Três filosofias de decisão">
-    <g><line class="ln" x1="20" y1="75" x2="190" y2="75"/><rect class="z" x="186" y="69" width="12" height="12"/><text class="lb" x="105" y="140" text-anchor="middle">Por ponto</text></g>
-    <g><path class="ln" d="M230,20 L400,75 M230,45 L330,60 M230,75 L400,75 M230,105 L320,95 M230,130 L360,90"/><rect class="z" x="396" y="69" width="12" height="12"/><text class="lb" x="315" y="140" text-anchor="middle">Funil</text></g>
-    <g><path class="c1" d="M440,20 C520,20 560,70 620,75 M440,45 C520,45 560,72 620,75 M440,75 L620,75 M440,105 C520,105 560,78 620,75 M440,130 C520,130 560,80 620,75"/><rect class="z" x="614" y="69" width="12" height="12"/><text class="lb" x="530" y="140" text-anchor="middle">Por conjuntos</text></g>
+  <svg viewBox="0 -30 640 180" role="img" aria-label="Três filosofias de decisão">
+    <g><line class="ln fl" x1="20" y1="75" x2="190" y2="75"/><rect class="z" x="186" y="69" width="12" height="12"/><text x="105" y="-10" text-anchor="middle">Por ponto</text></g>
+    <g><path class="ln fl" d="M230,20 L400,75 M230,45 L330,60 M230,75 L400,75 M230,105 L320,95 M230,130 L360,90"/><rect class="z" x="396" y="69" width="12" height="12"/><text x="315" y="-10" text-anchor="middle">Funil</text></g>
+    <g><path class="c1 fl" d="M440,20 C520,20 560,70 620,75 M440,45 C520,45 560,72 620,75 M440,75 L620,75 M440,105 C520,105 560,78 620,75 M440,130 C520,130 560,80 620,75"/><rect class="z" x="614" y="69" width="12" height="12"/><text x="530" y="-10" text-anchor="middle">Por conjuntos</text></g>
   </svg>
 </div>`,
 
@@ -359,7 +360,7 @@ Object.assign(CONTEUDO, {
 <div class="ar-svg" data-svg>
   <svg viewBox="0 0 640 200" role="img" aria-label="Modelo de concepção: entradas, quatro etapas e saídas">
     <text class="lb" x="10" y="70">Entradas</text><text class="lb" x="630" y="70" text-anchor="end">Saídas</text>
-    <path class="ln" d="M10,80 L70,80 M570,80 L630,80"/>
+    <path class="ln fl" d="M10,80 L70,80 M570,80 L630,80"/>
     <g data-i="Descoberta: entender quem vai usar, o contexto, as funções esperadas e os produtos que já existem."><rect class="z" x="70" y="55" width="120" height="50" rx="2"/><text x="130" y="84" text-anchor="middle">Descoberta</text></g>
     <g data-i="Definição: transformar o que foi descoberto em funções técnicas e de interação, gerar alternativas e escolher a arquitetura."><rect class="z" x="195" y="55" width="120" height="50" rx="2"/><text x="255" y="84" text-anchor="middle">Definição</text></g>
     <g data-i="Desenvolvimento: detalhar os sistemas, envolver fornecedores, prototipar e documentar o produto."><rect class="z" x="320" y="55" width="125" height="50" rx="2"/><text x="382" y="84" text-anchor="middle">Desenvolvimento</text></g>

@@ -843,3 +843,24 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .ar-morf td.sel{background:var(--a1)!important;color:#000!important}
 #app.lendo.claro .ar-morf td.sel{color:#000!important}
 .ar-espectro.so{display:flex;justify-content:space-between;padding-top:16px;margin:4px 0 18px;font-size:10.5px;color:#8a8a8a;text-transform:uppercase}
+.ar-aula[hidden]{display:none!important}
+
+/* figuras: cor por elemento, setas, grade de passos */
+.ar-svg g[data-i] .z{stroke:color-mix(in srgb,var(--gc,var(--a1)) 55%,#555);stroke-width:1.4}
+.ar-svg g[data-i]:hover .z{stroke:var(--gc,var(--a1));fill:color-mix(in srgb,var(--gc,var(--a1)) 12%,transparent)}
+.ar-svg g.on .z{fill:color-mix(in srgb,var(--gc,var(--a1)) 45%,transparent);stroke:var(--gc,var(--a1))}
+.ar-svg g.on .zona{fill:color-mix(in srgb,var(--gc,var(--a1)) 16%,transparent)}
+.ar-svg .tg{fill:var(--gc,var(--a1));pointer-events:none}
+.ar-svg .ln{stroke:#7a7a7a;stroke-width:1.4}
+.ar-svg .ln.dv{stroke:#3a3a3a;stroke-dasharray:2 5}
+.ar-svg text{font-size:11.5px}
+#app.lendo.claro .ar-svg g[data-i] .z{stroke:color-mix(in srgb,var(--gc,var(--a1)) 60%,#777)}
+#app.lendo.claro .ar-svg .ln.dv{stroke:#ccc}
+.ar-passos{display:grid;grid-template-columns:minmax(120px,18%) repeat(4,1fr);gap:4px;margin:0 0 12px;font-size:10.5px;text-transform:uppercase;align-items:center}
+.ar-passos b{font-weight:400;color:#8a8a8a}.ar-passos b.h{text-align:center;padding-bottom:2px}
+.ar-passos [data-c]{height:30px;border:1px solid #333;border-radius:2.1px;transition:background .45s,border-color .45s}
+.ar-passos [data-c].on{background:var(--a1);border-color:var(--a1)}
+.ar-passos [data-c]:nth-of-type(n+9).on{background:var(--a2);border-color:var(--a2)}
+#app.lendo.claro .ar-passos [data-c]{border-color:#c9c9c9}
+.ar-svg .z.op{fill:#0b0b0b}.ar-svg g[data-i]:hover .z.op{fill:#0b0b0b}.ar-svg g.on .z.op{fill:color-mix(in srgb,var(--gc,var(--a1)) 45%,#0b0b0b)}
+#app.lendo.claro .ar-svg .z.op,#app.lendo.claro .ar-svg g[data-i]:hover .z.op{fill:#f6f6f3}#app.lendo.claro .ar-svg g.on .z.op{fill:color-mix(in srgb,var(--gc,var(--a1)) 45%,#f6f6f3)}

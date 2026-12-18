@@ -18,7 +18,7 @@ Object.assign(CONTEUDO, {
 <div class="ar-svg">
   <svg viewBox="0 0 640 170" role="img" aria-label="Estrutura de um modelo procedimental">
     <text class="lb" x="0" y="74">Entradas</text><text class="lb" x="640" y="74" text-anchor="end">Saídas</text>
-    <path class="ln" d="M0,84 L70,84 M570,84 L640,84"/>
+    <path class="ln fl" d="M0,84 L70,84 M570,84 L640,84"/>
     <rect class="z" x="70" y="40" width="150" height="88" rx="2"/><rect class="z" x="245" y="40" width="150" height="88" rx="2"/><rect class="z" x="420" y="40" width="150" height="88" rx="2"/>
     <text x="145" y="30" text-anchor="middle">Etapa 1</text><text x="320" y="30" text-anchor="middle">Etapa 2</text><text x="495" y="30" text-anchor="middle">Etapa n</text>
     <path class="c1" d="M100,100 C100,60 190,60 190,84 C190,108 120,108 120,84 C120,70 170,70 170,84"/>
@@ -95,7 +95,7 @@ Object.assign(CONTEUDO, {
   <svg viewBox="0 0 640 210" role="img" aria-label="Ciclo de criação e percepção de valor">
     <rect class="z" x="10" y="80" width="110" height="50" rx="2"/><text x="65" y="109" text-anchor="middle">Empresa</text>
     <rect class="z" x="520" y="80" width="110" height="50" rx="2"/><text x="575" y="109" text-anchor="middle">Usuários</text>
-    <path class="c1" d="M120,95 C220,20 420,20 520,95"/><path class="c2" d="M520,115 C420,190 220,190 120,115"/>
+    <path class="c1 fl" d="M120,95 C220,20 420,20 520,95"/><path class="c2 fl" d="M520,115 C420,190 220,190 120,115"/>
     <g data-i="Concepção da oferta: a empresa transforma o que sabe sobre o usuário numa proposta de valor, o conteúdo do produto."><rect class="z" x="170" y="20" width="130" height="34" rx="2"/><text x="235" y="41" text-anchor="middle">Concepção</text></g>
     <g data-i="Comunicação da oferta: o produto chega a quem vai usar, com a promessa de valor que carrega."><rect class="z" x="340" y="20" width="130" height="34" rx="2"/><text x="405" y="41" text-anchor="middle">Comunicação</text></g>
     <g data-i="Interação com a oferta: o usuário pesquisa, compra, usa, mantém e um dia substitui o produto. É aí que o valor é percebido."><rect class="z" x="340" y="156" width="130" height="34" rx="2"/><text x="405" y="177" text-anchor="middle">Interação</text></g>
@@ -161,7 +161,7 @@ Object.assign(CONTEUDO, {
     <g data-i="Documentar lições aprendidas: o que funcionou, o que não funcionou e o que mudar da próxima vez."><rect class="z" x="40" y="140" width="220" height="40" rx="2"/><text x="150" y="164" text-anchor="middle">3 · Lições aprendidas</text></g>
     <g data-i="Estudar documentos: a equipe seguinte lê tudo antes de começar, para não refazer nem perder decisões."><rect class="z" x="380" y="55" width="220" height="40" rx="2"/><text x="490" y="79" text-anchor="middle">4 · Estudar documentos</text></g>
     <g data-i="Planejar atividades: com o que recebeu, a nova equipe planeja a sua etapa."><rect class="z" x="380" y="115" width="220" height="40" rx="2"/><text x="490" y="139" text-anchor="middle">5 · Planejar a etapa ii</text></g>
-    <path class="c1" d="M260,105 C320,105 320,75 380,75" />
+    <path class="c1 fl" d="M260,105 C320,105 320,75 380,75" />
   </svg>
   <p class="ar-out" aria-live="polite">Clique numa atividade.</p>
 </div>
@@ -214,7 +214,7 @@ Object.assign(CONTEUDO, {
   <svg viewBox="0 0 640 120" role="img" aria-label="Da ISO 9999 e da CIF ao perfil de uso">
     <rect class="z" x="0" y="20" width="180" height="40" rx="2"/><text x="90" y="44" text-anchor="middle">ISO 9999 · produtos</text>
     <rect class="z" x="0" y="70" width="180" height="40" rx="2"/><text x="90" y="94" text-anchor="middle">CIF · funções e atividades</text>
-    <path class="c1" d="M180,40 C260,40 260,65 330,65 M180,90 C260,90 260,65 330,65"/>
+    <path class="c1 fl" d="M180,40 C260,40 260,65 330,65 M180,90 C260,90 260,65 330,65"/>
     <rect class="z" x="330" y="45" width="300" height="40" rx="2"/><text x="480" y="69" text-anchor="middle">Perfis de uso de cada produto</text>
   </svg>
 </div>`,
@@ -264,13 +264,14 @@ Object.assign(CONTEUDO, {
   </div>
   <p class="ar-out" aria-live="polite"></p>
 </div>
-<p>No caso dos auxílios de marcha, os aspectos médicos mostram as forças que o corpo e o produto recebem e os padrões de marcha de cada produto. Clique em cada padrão.</p>
-<div data-abas>
+<p>No caso dos auxílios de marcha, os aspectos médicos mostram as forças que o corpo e o produto recebem e os padrões de marcha de cada produto. Clique em cada padrão: a grade mostra quem avança em cada tempo (no exemplo, a perna direita é a afetada).</p>
+<div data-abas data-mat>
+  <div class="ar-passos" aria-hidden="true"><b></b><b class="h">Tempo 1</b><b class="h">Tempo 2</b><b class="h">Tempo 3</b><b class="h">Tempo 4</b><b>Muleta esquerda</b><span data-c="0"></span><span data-c="1"></span><span data-c="2"></span><span data-c="3"></span><b>Muleta direita</b><span data-c="4"></span><span data-c="5"></span><span data-c="6"></span><span data-c="7"></span><b>Pé esquerdo</b><span data-c="8"></span><span data-c="9"></span><span data-c="10"></span><span data-c="11"></span><b>Pé direito</b><span data-c="12"></span><span data-c="13"></span><span data-c="14"></span><span data-c="15"></span></div>
   <div class="ar-abas">
-    <button type="button" class="on" data-i="Quatro pontos: muleta esquerda, pé direito, muleta direita, pé esquerdo. Sempre três apoios no chão. É lenta e muito estável."><b>4</b>Quatro pontos</button>
-    <button type="button" data-i="Três pontos: as duas muletas e a perna afetada avançam juntas, depois a perna boa. Tira o peso de uma perna."><b>3</b>Três pontos</button>
-    <button type="button" data-i="Dois pontos: muleta de um lado e pé do outro avançam juntos. Mais rápida, pede mais equilíbrio."><b>2</b>Dois pontos</button>
-    <button type="button" data-i="Pendular: as duas muletas vão à frente e o corpo balança até elas, ou além delas. Exige força nos braços."><b>P</b>Pendular</button>
+    <button type="button" class="on" data-c="0 13 6 11" data-i="Quatro pontos: muleta esquerda, pé direito, muleta direita, pé esquerdo. Sempre três apoios no chão. É lenta e muito estável."><b>4</b>Quatro pontos</button>
+    <button type="button" data-c="0 4 12 9 2 6 14 11" data-i="Três pontos: as duas muletas e a perna afetada avançam juntas, depois a perna boa. Tira o peso de uma perna."><b>3</b>Três pontos</button>
+    <button type="button" data-c="0 12 5 9 2 14 7 11" data-i="Dois pontos: muleta de um lado e pé do outro avançam juntos. Mais rápida, pede mais equilíbrio."><b>2</b>Dois pontos</button>
+    <button type="button" data-c="0 4 9 13 2 6 11 15" data-i="Pendular: as duas muletas vão à frente e o corpo balança até elas, ou além delas. Exige força nos braços."><b>P</b>Pendular</button>
   </div>
   <p class="ar-out" aria-live="polite"></p>
 </div>

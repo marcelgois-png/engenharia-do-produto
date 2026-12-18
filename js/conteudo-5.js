@@ -11,9 +11,9 @@ Object.assign(CONTEUDO, {
     <g data-i="Capacidades sensoriais: visão, audição, tato, equilíbrio. Definem o que a pessoa consegue perceber do produto."><rect class="z" x="10" y="10" width="170" height="60" rx="2"/><text x="24" y="36">Sensoriais</text><text class="lb" x="24" y="54">perceber</text></g>
     <g data-i="Capacidades cognitivas: atenção, memória, compreensão de sequências. Definem o que a pessoa consegue entender e lembrar."><rect class="z" x="10" y="85" width="170" height="60" rx="2"/><text x="24" y="111">Cognitivas</text><text class="lb" x="24" y="129">entender</text></g>
     <g data-i="Capacidades motoras: força, alcance, amplitude e precisão dos movimentos. Definem o que a pessoa consegue acionar."><rect class="z" x="10" y="160" width="170" height="60" rx="2"/><text x="24" y="186">Motoras</text><text class="lb" x="24" y="204">agir</text></g>
-    <path class="ln" d="M180,40 L240,115 M180,115 L240,115 M180,190 L240,115"/>
+    <path class="ln fl" d="M180,40 L240,115 M180,115 L240,115 M180,190 L240,115"/>
     <g data-i="Interface: o lugar onde pessoa e produto se encontram. É feita das funções adicionais de informação (mostradores, sinais, sons) e de controle (alavancas, botões, empunhaduras)."><rect class="z" x="240" y="30" width="170" height="170" rx="2"/><text x="325" y="62" text-anchor="middle">Interface</text><text class="lb" x="325" y="110" text-anchor="middle">informação</text><text class="lb" x="325" y="130" text-anchor="middle">controle</text></g>
-    <path class="ln" d="M410,115 L460,115"/>
+    <path class="ln fl" d="M410,115 L460,115"/>
     <g data-i="Mecanismos internos: as funções estruturais e de transformação que a pessoa não precisa ver, mas que respondem ao que ela faz na interface."><rect class="z" x="460" y="30" width="170" height="80" rx="2"/><text x="545" y="66" text-anchor="middle">Mecanismos</text><text class="lb" x="545" y="84" text-anchor="middle">internos</text></g>
     <g data-i="Transformação: o resultado que a pessoa busca, como andar com equilíbrio, alcançar um objeto ou se comunicar."><rect class="z" x="460" y="125" width="170" height="75" rx="2"/><text x="545" y="168" text-anchor="middle">Transformação</text></g>
   </svg>
@@ -180,19 +180,26 @@ Object.assign(CONTEUDO, {
   </svg>
   <p class="ar-out" aria-live="polite">Clique num sistema.</p>
 </div>
-<p>Quanto mais sistemas uma decisão envolve, mais difícil ela é. Compare.</p>
-<div data-modo>
-  <div class="ar-modos">
-    <button type="button" class="on" data-m="tres" data-i="Interação entre três sistemas: a equipe consegue enxergar as consequências e negociar entre poucos responsáveis.">3 sistemas</button>
-    <button type="button" data-m="quatro" data-i="Interação entre quatro sistemas: cada mudança mexe em mais lugares. As interfaces precisam estar bem definidas para que as equipes não se atropelem.">4 sistemas</button>
-  </div>
-  <div class="ar-barras">
-    <div class="r">Sa<div class="t"><i data-tres="0,30" data-quatro="0,25"></i></div></div>
-    <div class="r">Sb<div class="t"><i data-tres="25,35" data-quatro="20,30"></i></div></div>
-    <div class="r">Sc<div class="t"><i data-tres="55,45" data-quatro="40,30"></i></div></div>
-    <div class="r">Sd<div class="t"><i data-tres="100,0" data-quatro="65,35"></i></div></div>
-  </div>
-  <p class="ar-out" aria-live="polite"></p>
+<p>Quanto mais sistemas, mais interfaces para combinar: o número de pares cresce mais rápido que o número de sistemas. Clique em cada caso.</p>
+<div class="ar-svg" data-svg>
+  <svg viewBox="0 0 640 220" role="img" aria-label="Interfaces entre três e entre quatro sistemas">
+    <g data-i="Três sistemas, três interfaces: a equipe consegue enxergar as consequências de cada decisão e negociar entre poucos responsáveis.">
+      <rect class="zona" x="0" y="0" width="310" height="220"/>
+      <path class="c1" d="M95,60 L215,60 M95,60 L155,160 M215,60 L155,160"/>
+      <rect class="z op" x="65" y="40" width="60" height="40" rx="2"/><text x="95" y="65" text-anchor="middle">Sa</text>
+      <rect class="z op" x="185" y="40" width="60" height="40" rx="2"/><text x="215" y="65" text-anchor="middle">Sb</text>
+      <rect class="z op" x="125" y="140" width="60" height="40" rx="2"/><text x="155" y="165" text-anchor="middle">Sc</text>
+      <text class="big" x="155" y="210" text-anchor="middle">3 interfaces</text></g>
+    <g data-i="Quatro sistemas, seis interfaces: um sistema a mais dobra o número de pares. Cada mudança mexe em mais lugares, e as interfaces precisam estar bem definidas para que as equipes não se atropelem.">
+      <rect class="zona" x="330" y="0" width="310" height="220"/>
+      <path class="c1" d="M425,50 L545,50 M425,50 L425,150 M545,50 L545,150 M425,150 L545,150 M425,50 L545,150 M545,50 L425,150"/>
+      <rect class="z op" x="395" y="30" width="60" height="40" rx="2"/><text x="425" y="55" text-anchor="middle">Sa</text>
+      <rect class="z op" x="515" y="30" width="60" height="40" rx="2"/><text x="545" y="55" text-anchor="middle">Sb</text>
+      <rect class="z op" x="395" y="130" width="60" height="40" rx="2"/><text x="425" y="155" text-anchor="middle">Sc</text>
+      <rect class="z op" x="515" y="130" width="60" height="40" rx="2"/><text x="545" y="155" text-anchor="middle">Sd</text>
+      <text class="big" x="485" y="210" text-anchor="middle">6 interfaces</text></g>
+  </svg>
+  <p class="ar-out" aria-live="polite">Clique num caso.</p>
 </div>`,
 
 /* 12.3 Criação de soluções alternativas */
@@ -301,7 +308,7 @@ Object.assign(CONTEUDO, {
     <g data-i="Prototipar: construir protótipos funcionais. Uma versão avançada é usada pelos próprios usuários finais, no dia a dia deles."><rect class="z" x="480" y="93" width="150" height="44" rx="2"/><text x="555" y="120" text-anchor="middle">Prototipar</text></g>
     <g data-i="Testar e analisar: comparar o protótipo com as dimensões de valor, as normas técnicas e as restrições de fabricação."><rect class="z" x="250" y="176" width="140" height="44" rx="2"/><text x="320" y="203" text-anchor="middle">Testar</text></g>
     <g data-i="Refinar: corrigir o que os testes mostraram e voltar a integrar. O ciclo para quando o produto atende aos requisitos."><rect class="z" x="10" y="93" width="150" height="44" rx="2"/><text x="85" y="120" text-anchor="middle">Refinar</text></g>
-    <path class="c1" d="M390,32 C470,32 555,50 555,93 M555,137 C555,180 470,198 390,198 M250,198 C170,198 85,180 85,137 M85,93 C85,50 170,32 250,32"/>
+    <path class="c1 fl" d="M390,32 C470,32 555,50 555,93 M555,137 C555,180 470,198 390,198 M250,198 C170,198 85,180 85,137 M85,93 C85,50 170,32 250,32"/>
   </svg>
   <p class="ar-out" aria-live="polite">Clique numa etapa.</p>
 </div>
@@ -383,7 +390,7 @@ Object.assign(CONTEUDO, {
     <g data-i="Projeto da embalagem: proteger o produto, mostrar o que ele é, caber no transporte e ser fácil de abrir para quem tem pouca força ou pouca visão."><rect class="z" x="10" y="30" width="190" height="70" rx="2"/><text x="105" y="62" text-anchor="middle">Projeto da</text><text x="105" y="80" text-anchor="middle">embalagem</text></g>
     <g data-i="Processo e local de embalagem: embalar na fábrica ou no ponto de distribuição. Os pontos de distribuição podem montar kits sob medida ou vender já com a personalização feita."><rect class="z" x="225" y="30" width="190" height="70" rx="2"/><text x="320" y="62" text-anchor="middle">Onde e como</text><text x="320" y="80" text-anchor="middle">embalar</text></g>
     <g data-i="Canais e logística: por onde o produto chega à pessoa (loja, distribuidor, compra pública, envio direto) e os processos de transporte, estoque e devolução de cada canal."><rect class="z" x="440" y="30" width="190" height="70" rx="2"/><text x="535" y="62" text-anchor="middle">Canais e</text><text x="535" y="80" text-anchor="middle">logística</text></g>
-    <path class="c1" d="M200,65 L225,65 M415,65 L440,65"/>
+    <path class="c1 fl" d="M200,65 L225,65 M415,65 L440,65"/>
   </svg>
   <p class="ar-out" aria-live="polite">Clique numa decisão.</p>
 </div>
@@ -431,7 +438,7 @@ Object.assign(CONTEUDO, {
     <g data-i="Oficinas de cocriação e bricolagem: usuários adaptam seus produtos por conta própria. Reunir essas pessoas mostra soluções que a equipe nunca pensaria."><rect class="z" x="440" y="174" width="180" height="56" rx="2"/><text x="530" y="207" text-anchor="middle">Cocriação</text></g>
     <g data-i="Propostas para novos produtos: o que foi aprendido volta para a definição de funções e para o planejamento das próximas plataformas."><rect class="z" x="20" y="174" width="180" height="56" rx="2"/><text x="110" y="207" text-anchor="middle">Novos produtos</text></g>
     <rect class="nucleo" x="245" y="95" width="150" height="60" rx="2"/><text x="320" y="122" text-anchor="middle">Produto</text><text class="lb" x="320" y="140" text-anchor="middle">em uso</text>
-    <path class="c1" d="M200,48 L440,48 M530,76 L530,174 M440,202 L200,202 M110,174 L110,76"/>
+    <path class="c1 fl" d="M200,48 L440,48 M530,76 L530,174 M440,202 L200,202 M110,174 L110,76"/>
   </svg>
   <p class="ar-out" aria-live="polite">Clique numa fonte.</p>
 </div>

@@ -138,13 +138,13 @@ Object.assign(CONTEUDO, {
 <p>A etapa começa pelas funções técnicas. Função é o que um elemento do produto faz, por ação do usuário ou de forma passiva. A análise dos requisitos junta tudo o que a descoberta produziu e entrega um modelo técnico do produto.</p>
 <div class="ar-svg" data-svg>
   <svg viewBox="0 0 640 200" role="img" aria-label="Entradas e saída da modelagem funcional">
-    <path class="c1" d="M200,30 C260,30 260,100 330,100 M200,77 C260,77 260,100 330,100 M200,123 C260,123 260,100 330,100 M200,170 C260,170 260,100 330,100"/>
+    <path class="c1 fl" d="M200,30 C260,30 260,100 330,100 M200,77 C260,77 260,100 330,100 M200,123 C260,123 260,100 330,100 M200,170 C260,170 260,100 330,100"/>
     <g data-i="Famílias e plataformas: definem o espaço de produtos em que a solução vai se encaixar."><rect class="z" x="0" y="12" width="200" height="36" rx="2"/><text x="100" y="34" text-anchor="middle">Família e plataforma</text></g>
     <g data-i="Estrutura genérica: os sistemas e elementos que a família costuma ter, vindos da decomposição dos concorrentes."><rect class="z" x="0" y="59" width="200" height="36" rx="2"/><text x="100" y="81" text-anchor="middle">Estrutura genérica</text></g>
     <g data-i="Dimensões de valor: essência, estética, utilidade, utilizabilidade, imagem e inclusão, vindas da caracterização dos usuários."><rect class="z" x="0" y="105" width="200" height="36" rx="2"/><text x="100" y="127" text-anchor="middle">Dimensões de valor</text></g>
     <g data-i="Contexto tangível: ambiente, produtos e tecnologias em volta do uso."><rect class="z" x="0" y="152" width="200" height="36" rx="2"/><text x="100" y="174" text-anchor="middle">Contexto tangível</text></g>
     <g data-i="Modelo técnico: as funções de transformação, adicionais e estruturais do produto, prontas para gerar alternativas."><rect class="z" x="330" y="76" width="160" height="48" rx="2"/><text x="410" y="104" text-anchor="middle">Modelo técnico</text></g>
-    <path class="ln" d="M490,100 L560,100"/><rect class="z" x="560" y="80" width="80" height="40" rx="2"/><text class="lb" x="600" y="104" text-anchor="middle">Definição</text>
+    <path class="ln fl" d="M490,100 L560,100"/><rect class="z" x="560" y="80" width="80" height="40" rx="2"/><text class="lb" x="600" y="104" text-anchor="middle">Definição</text>
   </svg>
   <p class="ar-out" aria-live="polite">Clique numa entrada.</p>
 </div>
