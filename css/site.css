@@ -345,7 +345,7 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 #app.lendo .stage,#app.lendo .cap{display:none}#app.lendo .hold,#app.lendo #hint{visibility:hidden}
 .aread{position:absolute;top:0;bottom:0;right:12px;left:calc(var(--pw) + 128px);overflow:auto;z-index:3;scrollbar-width:none;padding:120px 0 45vh;color:#e8e8e8;font-size:12px;line-height:1.6}
 .aread::-webkit-scrollbar{display:none}
-.ar-aula{max-width:880px;margin:0 0 140px}
+.ar-aula{margin:0 0 140px}
 .ar-hd{display:grid;grid-template-columns:52px 1fr;align-items:baseline;margin-bottom:28px}
 .ar-hd>span{color:#9a9a9a}
 .ar-hd h2{margin:0;font-size:12px;font-weight:400;color:#fff}
@@ -354,7 +354,7 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .ar-sec{margin:0 0 72px}
 .ar-sec h3{display:grid;grid-template-columns:52px 1fr;margin:0 0 18px;font-size:12px;font-weight:400;color:#fff;border-top:1px solid #2a2a2a;padding-top:14px}
 .ar-sec h3 span{color:#9a9a9a}
-.ar-txt{padding-left:52px;max-width:72ch}
+.ar-txt{padding-left:52px}
 .ar-txt p{margin:0 0 14px}
 .ar-txt b{font-weight:400;color:#fff;background:#262626;padding:0 4px;border-radius:2px}
 .ar-txt h4{margin:0 0 6px;font-size:12px;font-weight:400;color:#fff}
@@ -402,7 +402,6 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .anav ol:hover li.sub.cur a{color:#fff}
 /* ===== Aulas como página, 2ª versão ===== */
 .aread .ar-txt{text-transform:none;letter-spacing:0;font-size:13px;line-height:1.65;color:#dcdcdc;max-width:none}
-.aread .ar-txt p{max-width:68ch}
 .aread .ar-txt em{font-style:normal;color:#fff;border-bottom:1px solid var(--a1)}
 .aread .ar-txt b{background:none;padding:0;color:#fff}
 .ar-txt h5{margin:10px 0 4px;font-size:11.2px;font-weight:400;text-transform:uppercase;letter-spacing:-.02em;color:#fff}
@@ -544,7 +543,6 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 #app.lendo .p-top{min-height:0}
 #app.lendo .anav{bottom:170px}
 .aread{left:calc(var(--pw) + 64px)}
-.ar-aula{max-width:1180px}
 .aread .ar-aula{zoom:var(--z)}
 /* caixa de controles */
 .actrl{position:absolute;left:12px;bottom:40px;width:calc(var(--pw));z-index:5;border-top:1px solid #333;padding-top:12px;font-size:11.2px;text-transform:uppercase}
@@ -622,9 +620,9 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 #app.lendo.claro .actrl .sw.on,#app.lendo .actrl .sw.on{background:linear-gradient(90deg,var(--c1) 0 25%,var(--c2) 0 50%,var(--c3) 0 75%,var(--c4) 0)!important;border-color:transparent}
 
 /* 18/12: transição da aula só na largura, fechar em caixinha, marcador que desce, zoom deslizante */
-.panel{transition:width 1.4s cubic-bezier(.65,0,.35,1),min-height .8s cubic-bezier(.16,1,.3,1)}
-.aread{transition:left 1.4s cubic-bezier(.65,0,.35,1)}
-.anav,.actrl{transition:width 1.4s cubic-bezier(.65,0,.35,1)}
+.panel{transition:width .8s cubic-bezier(.65,0,.35,1),min-height .8s cubic-bezier(.16,1,.3,1)}
+.aread{transition:left .8s cubic-bezier(.65,0,.35,1)}
+.anav,.actrl{transition:width .8s cubic-bezier(.65,0,.35,1)}
 #app.lendo .p-nav{flex-direction:column;align-items:flex-start;gap:2px;padding-right:14px}
 #app.lendo #menuBtn{line-height:14px}
 #app.lendo #expand{position:relative;width:12px;height:12px;margin-left:12px;padding:0;font-size:0;line-height:0;border:1px solid currentColor;border-radius:2.1px;color:var(--pink);transition:color .45s,border-color .45s}
@@ -649,3 +647,24 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 #app.lendo.claro .zs-ln,#app.lendo.claro .zs-ln::before,#app.lendo.claro .zs-ln::after{background:#bbb}
 #app.lendo.claro .zs-mk{background:#111}
 #app.lendo.claro .zs-v{color:#111}
+
+/* 18/12 16h50: conteúdo entra devagar depois do menu; Aulas entra em fade; saídas das figuras; tabelas */
+.aread.arIn{animation:arIn 1.3s .55s both ease}
+@keyframes arIn{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+#app.aulasIn .alist,#app.aulasIn .aview{animation:alFade 1.2s both cubic-bezier(.16,1,.3,1)}
+.aread .ar-txt p.ar-out,.ar-out{text-align:left!important;max-width:none!important;margin:16px 0 40px!important;padding:12px 14px;border:0!important;border-radius:2.1px;min-height:0;transition:background .45s,color .45s}
+.ar-out.tem{background:var(--ic);color:#000!important}
+.ar-out.tem.vn{color:#fff!important}
+#app.lendo.claro .ar-out.tem.vn{color:#000!important}
+.ar-fluxo-i.ar-out{grid-column:1/-1}
+.ar-und-i.ar-out{margin-left:40px!important}
+.venn text{font-size:11.5px;letter-spacing:-.02em}
+.ar-tabela{border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid #3a3a3a;border-radius:2.1px;overflow:hidden}
+.ar-tabela th,.ar-tabela td{border:0;border-right:1px solid #3a3a3a;border-bottom:1px solid #3a3a3a}
+.ar-tabela tr>*:last-child{border-right:0}
+.ar-tabela tbody tr:last-child>*{border-bottom:0}
+.ar-tabela:not(.ar-tabela-3) tr>*:first-child{width:24%}
+.ar-tabela thead th:empty{border-color:#3a3a3a;border-top:0;border-left:0}
+#app.lendo.claro .ar-tabela,#app.lendo.claro .ar-tabela th,#app.lendo.claro .ar-tabela td{border-color:#cfcfcf}
+#app.lendo.claro .ar-tabela tr>*:last-child{border-right:0}
+#app.lendo.claro .ar-tabela tbody tr:last-child>*{border-bottom:0}

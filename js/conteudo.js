@@ -14,22 +14,22 @@ const CONTEUDO = {
     <button type="button" data-f="" class="on">Tudo</button><button type="button" data-f="t">Teoria</button><button type="button" data-f="p">Prática</button><button type="button" data-f="x">Extensão</button><button type="button" data-f="a">Avaliação</button><button type="button" data-f="e">Entregas</button>
   </div>
   <ol>
-    <li data-t="t" data-s="f"><time>05/03</time><div><h5><a href="#aula-00">00 Apresentação</a> · <a href="#aula-01">01 O produto</a> · <a href="#aula-01b">02 Inovação</a></h5><p>A disciplina, o projeto do semestre e o que é um produto.</p><i>T</i></div></li>
-    <li data-t="t" data-s="f"><time>12/03</time><div><h5><a href="#aula-01">01 O produto</a>, continuação</h5><p>Pessoas com deficiência, acessibilidade (LBI, NBR 9050, CIF, ISO 9999) e abandono de produtos assistivos.</p><i>T</i></div></li>
-    <li data-t="t" data-s="f"><time>19/03</time><div><h5><a href="#aula-02">03 Concepção de produtos</a> · <a href="#aula-03">04 Gerenciamento de projetos</a></h5><p>Abordagens sequencial, simultânea e integrada. Formação das equipes e escolha das instituições parceiras.</p><i>T</i></div></li>
+    <li data-t="t" data-s="f"><time>05/03</time><div><h5>00 Apresentação · 01 O produto · 02 Inovação</h5><p>A disciplina, o projeto do semestre e o que é um produto.</p><i>T</i></div></li>
+    <li data-t="t" data-s="f"><time>12/03</time><div><h5>01 O produto, continuação</h5><p>Pessoas com deficiência, acessibilidade (LBI, NBR 9050, CIF, ISO 9999) e abandono de produtos assistivos.</p><i>T</i></div></li>
+    <li data-t="t" data-s="f"><time>19/03</time><div><h5>03 Concepção de produtos · 04 Gerenciamento de projetos</h5><p>Abordagens sequencial, simultânea e integrada. Formação das equipes e escolha das instituições parceiras.</p><i>T</i></div></li>
     <li class="tl-off"><time>26/03</time><div><h5>Sem aula</h5><p>Sexta-feira Santa.</p></div></li>
-    <li data-t="t p e" data-s="f"><time>02/04</time><div><h5><a href="#aula-04">05 Modelagem do processo de concepção</a></h5><p>Etapas, atividades, ferramentas e princípios de concepção.</p><i>T</i><i>P</i><b class="tl-e">E0</b><span class="tl-en">Problema, ideias e dimensões de valor</span></div></li>
-    <li data-t="t p" data-s="d"><time>09/04</time><div><h5><a href="#aula-05">06 Definição de funções</a> · <a href="#aula-06">07 Caracterização dos usuários</a></h5><p>Início da etapa de Descoberta e preparação do roteiro de imersão.</p><i>T</i><i>P</i></div></li>
+    <li data-t="t p e" data-s="f"><time>02/04</time><div><h5>05 Modelagem do processo de concepção</h5><p>Etapas, atividades, ferramentas e princípios de concepção.</p><i>T</i><i>P</i><b class="tl-e">E0</b><span class="tl-en">Problema, ideias e dimensões de valor</span></div></li>
+    <li data-t="t p" data-s="d"><time>09/04</time><div><h5>06 Definição de funções · 07 Caracterização dos usuários</h5><p>Início da etapa de Descoberta e preparação do roteiro de imersão.</p><i>T</i><i>P</i></div></li>
     <li data-t="x" data-s="d" class="tl-x"><time>16/04</time><div><h5>Extensão 1 · Imersão</h5><p>Na instituição parceira: observação, entrevistas e registro do contexto de uso.</p><i>Ext</i></div></li>
-    <li data-t="t p" data-s="d"><time>23/04</time><div><h5><a href="#aula-07">08 Produtos concorrentes</a> · <a href="#aula-08">09 Contexto de utilização</a></h5><p>Fim da etapa de Descoberta e orientação das equipes.</p><i>T</i><i>P</i></div></li>
+    <li data-t="t p" data-s="d"><time>23/04</time><div><h5>08 Produtos concorrentes · 09 Contexto de utilização</h5><p>Fim da etapa de Descoberta e orientação das equipes.</p><i>T</i><i>P</i></div></li>
     <li data-t="a p" data-s="d" class="tl-a"><time>30/04</time><div><h5>Prova individual</h5><p>Duas horas de prova sobre os capítulos 1 a 7 e duas de orientação da E1.</p><i>Aval</i><i>P</i></div></li>
     <li data-t="p e" data-s="d"><time>07/05</time><div><h5>Apresentação da etapa de Descoberta</h5><p>As equipes apresentam funções, usuários, produtos conexos e contexto de uso.</p><i>P</i><b class="tl-e">E1</b><span class="tl-en">Etapa de Descoberta</span></div></li>
-    <li data-t="t p" data-s="n"><time>14/05</time><div><h5><a href="#aula-09">10 Funções técnicas</a> · <a href="#aula-10">11 Funções de interação</a></h5><p>Modelagem funcional, ergonomia e estética.</p><i>T</i><i>P</i></div></li>
-    <li data-t="t p" data-s="n"><time>21/05</time><div><h5><a href="#aula-11">12 Alternativas e arquitetura</a></h5><p>Geração e seleção de alternativas, arquitetura do produto e impactos ambientais.</p><i>T</i><i>P</i></div></li>
+    <li data-t="t p" data-s="n"><time>14/05</time><div><h5>10 Funções técnicas · 11 Funções de interação</h5><p>Modelagem funcional, ergonomia e estética.</p><i>T</i><i>P</i></div></li>
+    <li data-t="t p" data-s="n"><time>21/05</time><div><h5>12 Alternativas e arquitetura</h5><p>Geração e seleção de alternativas, arquitetura do produto e impactos ambientais.</p><i>T</i><i>P</i></div></li>
     <li data-t="x" data-s="n" class="tl-x"><time>28/05</time><div><h5>Extensão 2 · Oficina de cocriação</h5><p>Validação dos conceitos com os usuários, com protótipos rápidos feitos no LADEPI.</p><i>Ext</i></div></li>
-    <li data-t="t p e" data-s="v"><time>04/06</time><div><h5><a href="#aula-12">13 Desenvolvimento</a></h5><p>Detalhamento, fabricação e montagem, fornecedores, otimização e documentação.</p><i>T</i><i>P</i><b class="tl-e">E2</b><span class="tl-en">Etapa de Definição</span></div></li>
+    <li data-t="t p e" data-s="v"><time>04/06</time><div><h5>13 Desenvolvimento</h5><p>Detalhamento, fabricação e montagem, fornecedores, otimização e documentação.</p><i>T</i><i>P</i><b class="tl-e">E2</b><span class="tl-en">Etapa de Definição</span></div></li>
     <li data-t="p a" data-s="v"><time>11/06</time><div><h5>Apresentação da etapa de Definição</h5><p>E orientação para o protótipo final.</p><i>P</i><i>Aval</i></div></li>
-    <li data-t="t p" data-s="b"><time>18/06</time><div><h5><a href="#aula-13">14 Distribuição</a></h5><p>Embalagem, logística, abordagens de vendas e acompanhamento pós-venda.</p><i>T</i><i>P</i></div></li>
+    <li data-t="t p" data-s="b"><time>18/06</time><div><h5>14 Distribuição</h5><p>Embalagem, logística, abordagens de vendas e acompanhamento pós-venda.</p><i>T</i><i>P</i></div></li>
     <li class="tl-off"><time>25/06</time><div><h5>Sem aula</h5><p>São João.</p></div></li>
     <li data-t="x e a" data-s="b" class="tl-x"><time>02/07</time><div><h5>Extensão 3 · Mostra pública</h5><p>Os projetos são mostrados à comunidade e devolvidos à instituição parceira.</p><i>Ext</i><b class="tl-e">E3</b><span class="tl-en">Projeto final, protótipo e pôster</span></div></li>
     <li data-t="p" data-s="b"><time>09/07</time><div><h5>Fechamento</h5><p>Reposição e segunda chamada, autoavaliação e relatório de extensão.</p><i>P</i></div></li>
@@ -59,7 +59,7 @@ const CONTEUDO = {
   <div class="u"><b>U1</b><div class="bar"><span style="flex:4" data-i="Prova individual sobre os fundamentos, em 30/04.">Prova · 4,0</span><span style="flex:6" class="pj" data-i="Entregas E0 (02/04) e E1 (07/05): problema, ideias, dimensões de valor e etapa de Descoberta.">E0 + E1 · 6,0</span></div></div>
   <div class="u"><b>U2</b><div class="bar"><span style="flex:7" class="pj" data-i="Relatório da E2, entregue em 04/06: etapa de Definição.">Relatório E2 · 7,0</span><span style="flex:3" class="ap" data-i="Apresentação da E2, em 11/06.">Apresentação · 3,0</span></div></div>
   <div class="u"><b>U3</b><div class="bar"><span style="flex:6" class="pj" data-i="E3, em 02/07: desenvolvimento, distribuição, protótipo e relatório.">Relatório e protótipo E3 · 6,0</span><span style="flex:4" class="ex" data-i="Mostra pública e participação nos três encontros de extensão.">Mostra e extensão · 4,0</span></div></div>
-  <p class="ar-und-i" aria-live="polite">Passe o mouse sobre as partes para ver o que cada uma avalia.</p>
+  <p class="ar-und-i ar-out" aria-live="polite">Passe o mouse sobre as partes para ver o que cada uma avalia.</p>
 </div>
 <div class="ar-trio">
   <div>${FOTO("7092593","RDNE Stock project","Estudante fazendo prova")}<h5>Prova</h5><p>Uma única prova individual, na unidade 1.</p></div>
@@ -77,7 +77,7 @@ const CONTEUDO = {
   <button type="button" data-i="A embalagem protege, informa e precisa caber no transporte. Um produto mal pensado pode exigir uma embalagem cara."><svg viewBox="0 0 40 40"><path d="M6 13 20 6l14 7v15l-14 7-14-7z M6 13l14 7 14-7 M20 20v15"/></svg>Embalado</button>
   <button type="button" data-i="Volume, peso e fragilidade definem como o produto viaja e quanto custa levá-lo até o cliente."><svg viewBox="0 0 40 40"><path d="M4 12h20v14H4z M24 17h7l5 5v4H24z"/><circle cx="11" cy="29" r="3"/><circle cx="30" cy="29" r="3"/></svg>Distribuído</button>
   <button type="button" data-i="A venda e o pós-venda mostram se o produto resolve mesmo o problema de quem o compra."><svg viewBox="0 0 40 40"><path d="M6 10h4l4 16h18l3-11H12"/><circle cx="16" cy="31" r="2.5"/><circle cx="29" cy="31" r="2.5"/></svg>Vendido</button>
-  <p class="ar-fluxo-i" aria-live="polite">É no projeto que se decide quase tudo: função, forma, materiais e custo. As outras fases herdam essas decisões.</p>
+  <p class="ar-fluxo-i ar-out" aria-live="polite">É no projeto que se decide quase tudo: função, forma, materiais e custo. As outras fases herdam essas decisões.</p>
 </div>
 <p>Um produto pode ser um bem ou um serviço. Os dois se distinguem por cinco características.</p>
 <table class="ar-tabela">
@@ -106,7 +106,7 @@ const CONTEUDO = {
     <button type="button" class="sps-c" data-x="75" data-i="Orientado ao resultado: o cliente paga pelo deslocamento feito, e não pela cadeira. Quem fornece cuida de tudo."><span class="sps-t">Orientado<br>ao resultado</span><ul><li>Terceirização</li><li>Pagamento por unidade</li><li>Resultado funcional</li></ul></button>
     <button type="button" class="sps-c sps-puro" data-x="100" data-i="Serviço puro: um serviço de transporte adaptado. Não há produto entregue ao cliente, só o resultado.">Serviço<br>puro</button>
   </div>
-  <p class="sps-i" aria-live="polite">Orientado ao uso: a cadeira é alugada ou compartilhada. O cliente paga pelo uso e não precisa ser dono.</p>
+  <p class="sps-i ar-out" aria-live="polite">Orientado ao uso: a cadeira é alugada ou compartilhada. O cliente paga pelo uso e não precisa ser dono.</p>
 </div>`,
 
 /* 01.3 Classes de produtos assistivos */
@@ -125,13 +125,13 @@ const CONTEUDO = {
 <p>Os produtos assistivos convivem com outros grupos de produtos. Eles compartilham funções e componentes, o que gera economias de escala. Clique em cada grupo.</p>
 <div class="venn" data-venn>
   <svg viewBox="0 0 520 300" role="img" aria-label="Relação entre grupos de produtos">
-    <g data-g="0" data-i="Produtos para o grande público: feitos para qualquer pessoa, sem pensar em uma deficiência específica."><ellipse cx="190" cy="105" rx="135" ry="80"/><text x="120" y="80">Grande público</text></g>
-    <g data-g="1" data-i="Produtos universais: produtos para o grande público que também atendem pessoas com deficiência, pelo design universal."><ellipse cx="330" cy="105" rx="135" ry="80"/><text x="345" y="80">Universais</text></g>
-    <g data-g="2" data-i="Produtos assistivos: reforçam capacidades de forma permanente e ficam com o usuário."><ellipse cx="260" cy="175" rx="110" ry="72"/><text x="215" y="190">Assistivos</text></g>
-    <g data-g="3" data-i="Produtos de reabilitação: restabelecem capacidades por um tempo e costumam ficar com o profissional."><ellipse cx="390" cy="225" rx="105" ry="60"/><text x="405" y="250">Reabilitação</text></g>
-    <g data-g="4" data-i="Produtos médicos: usados no diagnóstico e no tratamento, em geral por profissionais de saúde."><ellipse cx="130" cy="225" rx="105" ry="60"/><text x="60" y="250">Médicos</text></g>
+    <g data-g="0" data-i="Produtos para o grande público: feitos para qualquer pessoa, sem pensar em uma deficiência específica."><ellipse cx="190" cy="105" rx="135" ry="80"/><text x="135" y="70" text-anchor="middle" dominant-baseline="middle">Grande público</text></g>
+    <g data-g="1" data-i="Produtos universais: produtos para o grande público que também atendem pessoas com deficiência, pelo design universal."><ellipse cx="330" cy="105" rx="135" ry="80"/><text x="385" y="70" text-anchor="middle" dominant-baseline="middle">Universais</text></g>
+    <g data-g="2" data-i="Produtos assistivos: reforçam capacidades de forma permanente e ficam com o usuário."><ellipse cx="260" cy="175" rx="110" ry="72"/><text x="260" y="188" text-anchor="middle" dominant-baseline="middle">Assistivos</text></g>
+    <g data-g="3" data-i="Produtos de reabilitação: restabelecem capacidades por um tempo e costumam ficar com o profissional."><ellipse cx="390" cy="225" rx="105" ry="60"/><text x="395" y="262" text-anchor="middle" dominant-baseline="middle">Reabilitação</text></g>
+    <g data-g="4" data-i="Produtos médicos: usados no diagnóstico e no tratamento, em geral por profissionais de saúde."><ellipse cx="130" cy="225" rx="105" ry="60"/><text x="125" y="262" text-anchor="middle" dominant-baseline="middle">Médicos</text></g>
   </svg>
-  <p class="venn-i" aria-live="polite">Clique num grupo para ver o que ele reúne.</p>
+  <p class="venn-i ar-out" aria-live="polite">Clique num grupo para ver o que ele reúne.</p>
 </div>
 <p>A diferença mais importante é entre o produto assistivo e o equipamento de reabilitação.</p>
 <table class="ar-tabela">
