@@ -4,8 +4,8 @@ Object.assign(CONTEUDO, {
 
 "01b": [
 /* 02.1 Conceitos de inovação */
-`<p>Inventar não basta. Uma inovação começa quando alguém percebe um mercado novo ou uma nova oportunidade para uma invenção baseada em tecnologia, e só se completa quando essa invenção passa pelo desenvolvimento, pela produção e pelo marketing até ter sucesso comercial. É um processo que se repete: cada volta ensina algo para a próxima.</p>
-<p>Por isso, a solução de um problema científico ou um protótipo de laboratório ainda não muda a economia. Ela precisa virar produto, ser fabricada, vendida, distribuída, mantida e, depois, adaptada e atualizada.</p>
+`${LADO(`<p>Inventar não basta. Uma inovação começa quando alguém percebe um mercado novo ou uma nova oportunidade para uma invenção baseada em tecnologia, e só se completa quando essa invenção passa pelo desenvolvimento, pela produção e pelo marketing até ter sucesso comercial. É um processo que se repete: cada volta ensina algo para a próxima.</p>
+<p>Por isso, a solução de um problema científico ou um protótipo de laboratório ainda não muda a economia. Ela precisa virar produto, ser fabricada, vendida, distribuída, mantida e, depois, adaptada e atualizada.</p>`, FOTO("1136465","Johannes Plenio","Lâmpada incandescente sobre fundo escuro"), `Uma ideia só vira inovação quando chega ao mercado e passa a ser usada.`)}
 <div class="ar-svg" data-svg>
   <svg viewBox="0 0 640 250" role="img" aria-label="Ciclo de vida do produto: vendas e lucros ao longo do tempo">
     <g data-i="Concepção: só há investimento. O lucro é negativo e ainda não existem vendas."><rect class="zona" x="0" y="0" width="110" height="230"/><text class="lb" x="55" y="244" text-anchor="middle">Concepção</text></g>
@@ -66,10 +66,12 @@ Object.assign(CONTEUDO, {
   </div>
   <p class="ar-out" aria-live="polite"></p>
 </div>
-<p>Uma inovação de descontinuidade tecnológica costuma prometer desempenho de 5 a 10 vezes maior, custos 30% a 50% menores ou recursos que ninguém oferecia.</p>`,
+<p>Uma inovação de descontinuidade tecnológica costuma prometer desempenho de 5 a 10 vezes maior, custos 30% a 50% menores ou recursos que ninguém oferecia.</p>
+${TRIO([FOTO("38704002","Đậu Photograph","Teclas de uma máquina de escrever"), `Da máquina de escrever ao computador`, `O texto deixa o papel e passa a ser editado na tela.`], [FOTO("34160686","Petra Ryan","Telefone de disco"), `Do telefone fixo ao celular`, `A linha presa à parede dá lugar ao aparelho que vai no bolso.`], [FOTO("110844","Mike Bird","Carro elétrico sendo carregado"), `Do motor a combustão ao elétrico`, `Muda a fonte de energia e, com ela, a cadeia de fornecedores.`])}`,
 
 /* 02.3 Processo de inovação */
 `<p>De onde vem uma inovação? Ela pode ser <b>puxada pelo mercado</b>, quando nasce de ouvir os usuários, ou <b>empurrada</b> por uma nova tecnologia ou por um novo significado proposto pelo design. Cruzando o quanto muda a função com o quanto muda o significado do produto, aparecem quatro caminhos.</p>
+${TRIO([FOTO("5699475","Alex Green","Pessoa anotando numa prancheta durante uma conversa"), `Puxada pelo mercado`, `Nasce de ouvir e observar quem usa.`], [FOTO("8442366","Pavel Danilyuk","Pesquisadores trabalhando num laboratório"), `Empurrada pela tecnologia`, `Nasce de uma descoberta que procura aplicação.`], [FOTO("9617369","Ron Lach","Projetista desenhando numa prancheta sob a luz de uma luminária"), `Empurrada pelo design`, `Nasce de um novo significado proposto para o produto.`])}
 <div data-abas>
       <div class="ar-abas ar-quad">
       <button type="button" data-i="Muda o significado, não a técnica: o design propõe uma nova razão para usar o produto. Empurrada pelo design."><b>Significado novo · função conhecida</b>Geração de novos significados</button>
@@ -91,7 +93,7 @@ Object.assign(CONTEUDO, {
 </div>`,
 
 /* 02.4 Patentes */
-`<p>Uma inovação pode ser copiada. A propriedade industrial dá ao titular o direito de impedir que outros fabriquem ou vendam a criação sem autorização, por um tempo limitado e só no país onde foi concedida. No Brasil, o pedido é feito ao INPI, segundo a Lei da Propriedade Industrial (Lei 9.279/1996).</p>
+`${LADO(`<p>Uma inovação pode ser copiada. A propriedade industrial dá ao titular o direito de impedir que outros fabriquem ou vendam a criação sem autorização, por um tempo limitado e só no país onde foi concedida. No Brasil, o pedido é feito ao INPI, segundo a Lei da Propriedade Industrial (Lei 9.279/1996).</p>`, FOTO("6615086","Tima Miroshnichenko","Compasso sobre um desenho técnico"), `O pedido de patente descreve a solução com texto e desenhos técnicos.`)}
 <table class="ar-tabela">
   <thead><tr><th></th><th class="c-b">Patente de invenção</th><th class="c-m">Modelo de utilidade</th><th class="c-s">Desenho industrial</th></tr></thead>
   <tbody>
@@ -117,7 +119,7 @@ Object.assign(CONTEUDO, {
 
 "02": [
 /* 03.1 Definições e abordagens */
-`<p>Projetar um produto é transformar uma oportunidade de mercado e um conjunto de hipóteses sobre a tecnologia em algo que se pode comprar (Krishnan e Ulrich, 2001). Cada área enxerga essa transformação de um jeito. Clique em cada uma.</p>
+`${LADO(`<p>Projetar um produto é transformar uma oportunidade de mercado e um conjunto de hipóteses sobre a tecnologia em algo que se pode comprar (Krishnan e Ulrich, 2001). Cada área enxerga essa transformação de um jeito. Clique em cada uma.</p>`, FOTO("5324973","Anna Shvets","Equipe reunida em volta de desenhos de projeto"), `Várias áreas da empresa trabalham sobre o mesmo projeto.`)}
 <div data-abas>
   <div class="ar-abas">
     <button type="button" class="on" data-i="Para o marketing, o produto é um conjunto de atributos que atende um mercado, a um preço, com lucro."><b>01</b>Marketing</button>
@@ -164,6 +166,7 @@ Object.assign(CONTEUDO, {
   </svg>
   <p class="ar-out" aria-live="polite">Clique num sistema de produção.</p>
 </div>
+${TRIO([FOTO("32357250","HONG SON","Marceneiro cortando madeira numa oficina"), `Artesanal`, `Uma peça por vez, feita sob medida.`], [FOTO("13974251","Frans van Heerden","Linha de esteiras numa fábrica"), `Em massa`, `Grandes volumes do mesmo produto.`], [FOTO("19588204","Jakub Zerdzicki","Impressora 3D em funcionamento"), `Customização em massa`, `Variedade com custo próximo ao da produção em série.`])}
 <p>Para produtos assistivos a tensão é forte: cada pessoa tem necessidades próprias, mas o produto precisa de escala para ter preço acessível. Módulos e plataformas são a saída mais comum, assunto das próximas aulas.</p>`,
 
 /* 03.3 Características do processo de concepção */
@@ -197,7 +200,7 @@ Object.assign(CONTEUDO, {
   <div><strong>1,3 bilhão</strong><span>de pessoas vivem com alguma deficiência importante, cerca de 1 em cada 6 no mundo (OMS, 2023).</span></div>
   <div><strong>+</strong><span>A deficiência é mais comum entre mulheres, pessoas idosas e pessoas pobres.</span></div>
 </div>
-<p>Na CIF, a deficiência não está só no corpo: ela surge da interação entre a condição de saúde, o que a pessoa consegue fazer e o ambiente. Clique em cada componente.</p>
+${LADO(`<p>Na CIF, a deficiência não está só no corpo: ela surge da interação entre a condição de saúde, o que a pessoa consegue fazer e o ambiente. Clique em cada componente.</p>`, FOTO("8415506","SHVETS production","Mulher empurra um homem em cadeira de rodas diante de uma escadaria"), `A escadaria, e não a cadeira de rodas, é o que impede a entrada.`)}
 <div class="ar-svg" data-svg>
   <svg viewBox="0 0 640 250" role="img" aria-label="Componentes da CIF e suas interações">
     <path class="ln" d="M320,47 L320,93 M320,47 L110,93 M320,47 L530,93 M195,113 L235,113 M405,113 L445,113 M110,133 L200,187 M320,133 L200,187 M320,133 L440,187 M530,133 L440,187"/>
@@ -234,8 +237,8 @@ Object.assign(CONTEUDO, {
 /* 04.1 Um projeto e sua equipe de execução */
 `<p>Projeto é um esforço temporário para criar um produto, serviço ou resultado único. Tem começo e fim definidos e termina quando os objetivos são atingidos, ou quando se percebe que não serão, ou que já não fazem sentido (PMI, PMBOK).</p>
 <!--caso:Um festival de música em João Pessoa|Projeto em equipe-->
-<p>Para treinar, a turma planeja junta um projeto fora da engenharia: um festival de música de três dias, com vários estilos, que valorize a produção cultural local e se espalhe por vários pontos de João Pessoa.</p>
-<p>O festival acompanha a aula inteira. Guarde três perguntas para responder ao longo deste tópico:</p>
+${LADO(`<p>Para treinar, a turma planeja junta um projeto fora da engenharia: um festival de música de três dias, com vários estilos, que valorize a produção cultural local e se espalhe por vários pontos de João Pessoa.</p>
+<p>O festival acompanha a aula inteira. Guarde três perguntas para responder ao longo deste tópico:</p>`, FOTO("5193532","Maor Attias","Palco iluminado e público num show à noite"))}
 <ol class="ar-rank">
   <li><span>01</span>De que demanda nasce o festival: mercado, oportunidade, cliente, tecnologia ou lei?</li>
   <li><span>02</span>Quem são as partes interessadas, a favor e contra?</li>
@@ -265,7 +268,7 @@ Object.assign(CONTEUDO, {
     </div>
   </div>
 </div>
-<p>A equipe pode ser organizada de vários jeitos, numa escala que vai da estrutura funcional pura à estrutura por projetos. Clique em cada ponto.</p>
+${LADO(`<p>A equipe pode ser organizada de vários jeitos, numa escala que vai da estrutura funcional pura à estrutura por projetos. Clique em cada ponto.</p>`, FOTO("7095043","cottonbro studio","Orquestra de cordas tocando"), `Numa orquestra, cada naipe tem sua função e todos seguem o mesmo plano.`)}
 <div data-abas>
   <div class="ar-abas ar-espectro">
     <button type="button" data-i="Funcional: cada pessoa responde ao chefe do seu departamento. O projeto é tarefa a mais e o gerente de projeto tem pouca autoridade."><b>01</b>Funcional</button>
@@ -325,7 +328,7 @@ Object.assign(CONTEUDO, {
 </div>
 <!--/caso-->
 <p>Duas situações a evitar: muitos pacotes de trabalho debaixo do mesmo item, e muitas entregas dentro de um mesmo produto. Os dois sinais indicam que falta um nível intermediário.</p>
-<p>Com as atividades definidas, monta-se o <b>cronograma</b>. Os prazos dependem dos recursos e da sequência entre atividades: no caso mais comum, uma só começa quando a anterior termina (término-início); em outros, basta que a anterior tenha começado (início-início). O método do caminho crítico (CPM) calcula o prazo total e mostra quais atividades não podem atrasar. Passe por cada atividade e depois mostre o caminho crítico.</p>
+${LADO(`<p>Com as atividades definidas, monta-se o <b>cronograma</b>. Os prazos dependem dos recursos e da sequência entre atividades: no caso mais comum, uma só começa quando a anterior termina (término-início); em outros, basta que a anterior tenha começado (início-início). O método do caminho crítico (CPM) calcula o prazo total e mostra quais atividades não podem atrasar. Passe por cada atividade e depois mostre o caminho crítico.</p>`, FOTO("7366","Startup Stock Photos","Pessoa desenhando um fluxo num quadro branco","startup-photos.jpg"), `A sequência das atividades costuma nascer num quadro, antes de ir para o software.`)}
 <div data-altbox>
   <div class="ar-svg" data-svg>
     <svg viewBox="0 -8 640 236" role="img" aria-label="Rede de atividades do exemplo de cronograma">

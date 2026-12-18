@@ -46,12 +46,12 @@ Object.assign(CONTEUDO, {
 <p>Daí saem quatro princípios de projeto. Clique em cada um.</p>
 <div data-abas>
   <div class="ar-abas">
-    <button type="button" data-i="Projeto para o tipo médio: usa a média quando não dá para ajustar e o erro não traz risco, como a altura de um balcão de atendimento. Ninguém fica perfeito, mas quase todos ficam razoáveis."><b>01</b>Tipo médio</button>
-    <button type="button" class="on" data-i="Projeto para os extremos: escolhe o menor ou o maior conforme o que importa. Alcance pelo P5, folga e resistência pelo P95."><b>02</b>Extremos</button>
-    <button type="button" data-i="Projeto para faixas com ajustes: o produto se regula dentro de uma faixa, normalmente do P5 ao P95. É o caso das bengalas e muletas com altura regulável."><b>03</b>Faixas com ajustes</button>
-    <button type="button" data-i="Projeto para o indivíduo: medidas da própria pessoa, como numa órtese sob medida ou num assento moldado. Caro, mas às vezes a única saída em produtos assistivos."><b>04</b>Indivíduo</button>
+    <button type="button" data-f="32731345|Miff Ibra|Auditório vazio com fileiras de poltronas" data-i="Projeto para o tipo médio: usa a média quando não dá para ajustar e o erro não traz risco, como a altura de um balcão de atendimento. Ninguém fica perfeito, mas quase todos ficam razoáveis."><b>01</b>Tipo médio</button>
+    <button type="button" data-f="30445560|Alfred Franz|Portas num corredor" class="on" data-i="Projeto para os extremos: escolhe o menor ou o maior conforme o que importa. Alcance pelo P5, folga e resistência pelo P95."><b>02</b>Extremos</button>
+    <button type="button" data-f="14667496|Luke Miller|Bancos de couro de um carro" data-i="Projeto para faixas com ajustes: o produto se regula dentro de uma faixa, normalmente do P5 ao P95. É o caso das bengalas e muletas com altura regulável."><b>03</b>Faixas com ajustes</button>
+    <button type="button" data-f="5069230|Anna Shvets|Atleta com prótese de corrida na posição de largada" data-i="Projeto para o indivíduo: medidas da própria pessoa, como numa órtese sob medida ou num assento moldado. Caro, mas às vezes a única saída em produtos assistivos."><b>04</b>Indivíduo</button>
   </div>
-  <p class="ar-out" aria-live="polite"></p>
+  ${ABAF}
 </div>
 <p>Em produtos assistivos, as tabelas da população geral nem sempre servem: amputações, deformidades e cadeiras de rodas mudam as medidas. Muitas vezes é preciso medir os próprios usuários.</p>`,
 
@@ -62,15 +62,15 @@ Object.assign(CONTEUDO, {
 <p>Um mostrador transmite informação. Ele pode ser quantitativo, qualitativo ou de simples verificação. Clique em cada tipo.</p>
 <div data-abas>
   <div class="ar-abas">
-    <button type="button" class="on" data-i="Quantitativo: dá um valor exato, como o número de quilômetros ou a carga da bateria em porcentagem. Os erros mais comuns são de leitura da escala e de interpolação entre marcas."><b>01</b>Quantitativo</button>
-    <button type="button" data-i="Qualitativo: indica uma faixa ou uma tendência, como frio, normal e quente, ou bateria cheia, média e baixa. É lido mais rápido que o quantitativo."><b>02</b>Qualitativo</button>
-    <button type="button" data-i="Verificação: diz só se está tudo certo ou não, como uma luz que acende quando a cadeira está freada. É o mais simples e o mais rápido de ler."><b>03</b>Verificação</button>
+    <button type="button" data-f="462394|Amir Ghoorchiani|Manômetro com escala numérica" class="on" data-i="Quantitativo: dá um valor exato, como o número de quilômetros ou a carga da bateria em porcentagem. Os erros mais comuns são de leitura da escala e de interpolação entre marcas."><b>01</b>Quantitativo</button>
+    <button type="button" data-f="12509457|Abdulvahap Demir|Mostradores de combustível e de temperatura de um carro" data-i="Qualitativo: indica uma faixa ou uma tendência, como frio, normal e quente, ou bateria cheia, média e baixa. É lido mais rápido que o quantitativo."><b>02</b>Qualitativo</button>
+    <button type="button" data-f="32529354|Fernando Narvaez|Painel de controle com botões e luzes" data-i="Verificação: diz só se está tudo certo ou não, como uma luz que acende quando a cadeira está freada. É o mais simples e o mais rápido de ler."><b>03</b>Verificação</button>
   </div>
-  <p class="ar-out" aria-live="polite"></p>
+  ${ABAF}
 </div>
 <p>Escala, ponteiro, letras e localização decidem se a leitura será correta. Marcas grossas demais escondem o valor, letras pequenas demais pedem esforço, e um mostrador fora do campo de visão simplesmente não é lido.</p>
 <h5>Controles</h5>
-<p>Um controle recebe a ação da pessoa. O mais importante é a <b>compatibilidade</b>: o movimento do controle deve combinar com o que a pessoa espera que aconteça.</p>
+${LADO(`<p>Um controle recebe a ação da pessoa. O mais importante é a <b>compatibilidade</b>: o movimento do controle deve combinar com o que a pessoa espera que aconteça.</p>`, FOTO("12040632","Mathias Reding","Duas torneiras, quente e fria, numa pia"), `Duas torneiras iguais: qual é a quente? O estereótipo e a marcação respondem antes do erro.`)}
 <table class="ar-tabela">
   <thead><tr><th>Compatibilidade</th><th class="c-b">O que diz</th><th class="c-s">Exemplo</th></tr></thead>
   <tbody>
@@ -144,17 +144,17 @@ Object.assign(CONTEUDO, {
 <ul class="ar-chips"><li>Fisiológico: o corpo</li><li>Sociológico: as relações</li><li>Psicológico: as emoções</li><li>Ideológico: os valores</li></ul>
 <div data-abas>
   <div class="ar-abas">
-    <button type="button" class="on" data-i="Visceral: a primeira impressão, imediata, antes de qualquer uso. Forma, cor, textura, cheiro."><b>01</b>Visceral</button>
-    <button type="button" data-i="Comportamental: o prazer e a eficácia do uso. O produto faz o que promete sem atrapalhar?"><b>02</b>Comportamental</button>
-    <button type="button" data-i="Reflexivo: o significado, a autoimagem, a memória. O que o produto diz sobre quem o usa. Em produtos assistivos, é aqui que mora o risco do estigma."><b>03</b>Reflexivo</button>
+    <button type="button" data-f="749061|Min An|Montanha-russa contra o céu azul" class="on" data-i="Visceral: a primeira impressão, imediata, antes de qualquer uso. Forma, cor, textura, cheiro."><b>01</b>Visceral</button>
+    <button type="button" data-f="8862215|Ron Lach|Mão fatiando um tomate com uma faca" data-i="Comportamental: o prazer e a eficácia do uso. O produto faz o que promete sem atrapalhar?"><b>02</b>Comportamental</button>
+    <button type="button" data-f="16960921|Alina Rossoshanska|Visitante observa pinturas num museu" data-i="Reflexivo: o significado, a autoimagem, a memória. O que o produto diz sobre quem o usa. Em produtos assistivos, é aqui que mora o risco do estigma."><b>03</b>Reflexivo</button>
   </div>
-  <p class="ar-out" aria-live="polite"></p>
+  ${ABAF}
 </div>`
 ],
 
 "11": [
 /* 12.1 Interseção entre diferentes funções */
-`<p>Até aqui as funções foram modeladas em separado: técnicas de um lado, de interação do outro. Agora a equipe junta tudo para criar alternativas de produto, e as funções se cruzam. Algumas interseções aparecem em quase todo projeto. Clique em cada uma.</p>
+`${LADO(`<p>Até aqui as funções foram modeladas em separado: técnicas de um lado, de interação do outro. Agora a equipe junta tudo para criar alternativas de produto, e as funções se cruzam. Algumas interseções aparecem em quase todo projeto. Clique em cada uma.</p>`, FOTO("159275","Pixabay","Engrenagens de um mecanismo","macro-focus-cogwheel-gear-159275.jpeg"), `Cada função só trabalha bem quando se encaixa nas outras.`)}
 <div data-abas>
   <div class="ar-abas">
     <button type="button" class="on" data-i="Estrutura e estética: a estrutura que sustenta é também a forma que se vê. Um tubo pode ser escolhido pela resistência e acabar definindo a aparência do produto inteiro."><b>01</b>Estrutura e estética</button>
@@ -230,7 +230,7 @@ Object.assign(CONTEUDO, {
 </div>`,
 
 /* 12.4 Módulos, interfaces e posicionamento relativo */
-`<p>A <b>arquitetura</b> do produto é o modo como as funções são distribuídas em partes físicas. Numa arquitetura modular, cada módulo cumpre poucas funções e não as divide com os outros, e as interações entre módulos são bem definidas. O objetivo é oferecer a maior variedade de funções e otimizar o ciclo de vida.</p>
+`${LADO(`<p>A <b>arquitetura</b> do produto é o modo como as funções são distribuídas em partes físicas. Numa arquitetura modular, cada módulo cumpre poucas funções e não as divide com os outros, e as interações entre módulos são bem definidas. O objetivo é oferecer a maior variedade de funções e otimizar o ciclo de vida.</p>`, FOTO("13047778","Erik Mclean","Carrinho de controle remoto com o chassi e a carroceria lado a lado"), `Chassi de um lado, carroceria do outro: dois módulos ligados por uma interface.`)}
 <div class="ar-espectro so"><span>Integral</span><span>Modular</span></div>
 <p>Há cinco tipos de modularidade. Clique em cada um.</p>
 <div class="ar-svg" data-svg>
@@ -256,7 +256,7 @@ Object.assign(CONTEUDO, {
 
 "12": [
 /* 13.1 Detalhamento dos sistemas do produto */
-`<p>O desenvolvimento transforma a arquitetura escolhida num produto pronto para fabricar. Ele responde a quatro perguntas.</p>
+`${LADO(`<p>O desenvolvimento transforma a arquitetura escolhida num produto pronto para fabricar. Ele responde a quatro perguntas.</p>`, FOTO("7180748","Thirdman","Mãos medindo uma peça com paquímetro"), `No detalhamento, cada dimensão passa a ter valor e tolerância.`)}
 <div class="ar-cadeia">
   <div><h6>1</h6><span>Quais os parâmetros-chave e os detalhes de cada componente?</span></div>
   <div><h6>2</h6><span>O que comprar e o que fabricar?</span></div>
@@ -281,7 +281,7 @@ Object.assign(CONTEUDO, {
 <p>Só os componentes feitos em casa precisam ser projetados do zero. Os comprados e os reusados entram com os desenhos e as especificações que já existem.</p>`,
 
 /* 13.2 Envolvimento dos fornecedores */
-`<p>Quanto mais cedo os fornecedores entram no projeto, melhor. Eles conhecem materiais, processos e custos que a equipe não conhece, e podem oferecer alternativas em três níveis.</p>
+`${LADO(`<p>Quanto mais cedo os fornecedores entram no projeto, melhor. Eles conhecem materiais, processos e custos que a equipe não conhece, e podem oferecer alternativas em três níveis.</p>`, FOTO("6147023","Diva Plavalaguna","Equipe em reunião, vista de cima"), `Reuniões técnicas com os fornecedores evitam retrabalho mais adiante.`)}
 <ul class="ar-chips"><li>Peças</li><li>Submontagens</li><li>Módulos inteiros</li></ul>
 <p>O grau de envolvimento varia. Clique em cada um.</p>
 <div data-modo>
@@ -308,7 +308,7 @@ Object.assign(CONTEUDO, {
 <p>Peças que o fornecedor já fabrica podem ser reusadas, desde que passem por testes de amostras. As reuniões técnicas com fornecedores entram no cronograma do projeto, não ficam para depois.</p>`,
 
 /* 13.3 Otimização do produto: prototipagem */
-`<p>Com os componentes definidos, a equipe integra as partes e otimiza o conjunto em ciclos. Clique em cada etapa.</p>
+`${LADO(`<p>Com os componentes definidos, a equipe integra as partes e otimiza o conjunto em ciclos. Clique em cada etapa.</p>`, FOTO("5023565","Jeswin Thomas","Mãos montando um circuito de teste"), `Um protótipo simples já responde perguntas que o desenho não responde.`)}
 <div class="ar-svg" data-svg>
   <svg viewBox="0 0 640 230" role="img" aria-label="Ciclo de otimização com protótipos">
     <g data-i="Integrar: juntar as peças, submontagens e módulos e verificar as interfaces entre eles."><rect class="z" x="250" y="10" width="140" height="44" rx="2"/><text x="320" y="37" text-anchor="middle">Integrar</text></g>
@@ -328,7 +328,7 @@ Object.assign(CONTEUDO, {
 </table>`,
 
 /* 13.4 Documentação do produto */
-`<p>O desenvolvimento termina com um dossiê: tudo o que as atividades de distribuição vão precisar. Filtre por destino.</p>
+`${LADO(`<p>O desenvolvimento termina com um dossiê: tudo o que as atividades de distribuição vão precisar. Filtre por destino.</p>`, FOTO("1370294","Element5 Digital","Arquivo de gavetas"), `O dossiê é a memória do produto: quem chega depois precisa encontrar tudo.`)}
 <div data-filtro>
   <div class="ar-modos">
     <button type="button" class="on" data-f="">Tudo</button>
@@ -357,7 +357,7 @@ Object.assign(CONTEUDO, {
 
 "13": [
 /* 14.1 Fabricação e montagem */
-`<p>A distribuição é a última etapa do modelo e começa antes de o produto ficar pronto. Ela responde a quatro perguntas.</p>
+`${LADO(`<p>A distribuição é a última etapa do modelo e começa antes de o produto ficar pronto. Ela responde a quatro perguntas.</p>`, FOTO("39351225","Galib Rahman Nadim","Operário numa linha de produção"), `A linha de produção já existe quando o produto chega: o projeto precisa caber nela.`)}
 <div class="ar-cadeia">
   <div><h6>1</h6><span>Quais processos de fabricação e montagem?</span></div>
   <div><h6>2</h6><span>Onde o produto passa a ser diferente para cada pessoa?</span></div>
@@ -391,7 +391,7 @@ Object.assign(CONTEUDO, {
 </div>`,
 
 /* 14.2 Embalagem e logística */
-`<p>A embalagem protege, informa e transporta. Em produtos personalizados, ela também pode ser o lugar onde a personalização acontece. Clique em cada decisão.</p>
+`${LADO(`<p>A embalagem protege, informa e transporta. Em produtos personalizados, ela também pode ser o lugar onde a personalização acontece. Clique em cada decisão.</p>`, FOTO("4487383","Tiger Lily","Dois trabalhadores carregam uma caixa num armazém"), `Do armazém ao usuário, a embalagem é manuseada muitas vezes.`)}
 <div class="ar-svg" data-svg>
   <svg viewBox="0 0 640 140" role="img" aria-label="Decisões de embalagem e logística em sequência">
     <g data-i="Projeto da embalagem: proteger o produto, mostrar o que ele é, caber no transporte e ser fácil de abrir para quem tem pouca força ou pouca visão."><rect class="z" x="10" y="30" width="190" height="70" rx="2"/><text x="105" y="62" text-anchor="middle">Projeto da</text><text x="105" y="80" text-anchor="middle">embalagem</text></g>
@@ -404,7 +404,7 @@ Object.assign(CONTEUDO, {
 <p>Para produtos assistivos, a compra pública pesa muito: o SUS e as secretarias compram em lotes, por licitação, e entregam pelos centros de reabilitação. Isso muda a embalagem (volume, identificação por usuário) e o prazo.</p>`,
 
 /* 14.3 Abordagens de vendas */
-`<p>Vender um produto assistivo é diferente de vender um eletrodoméstico. A pessoa precisa experimentar, ajustar e muitas vezes decidir com a família e com um profissional de saúde.</p>
+`${LADO(`<p>Vender um produto assistivo é diferente de vender um eletrodoméstico. A pessoa precisa experimentar, ajustar e muitas vezes decidir com a família e com um profissional de saúde.</p>`, FOTO("5793651","Yan Krukau","Fisioterapeuta acompanha uma paciente numa clínica"), `Experimentar e ajustar com um profissional faz parte da venda.`)}
 <h5>Canais</h5>
 <table class="ar-tabela">
   <thead><tr><th></th><th class="c-b">Presencial</th><th class="c-s">Virtual</th></tr></thead>
@@ -437,7 +437,7 @@ Object.assign(CONTEUDO, {
 <p>Os vendedores precisam de formação própria: atendimento humanizado, capacidade de ler o perfil do usuário e de indicar a configuração certa. A publicidade também tem regras e cuidados, sem prometer cura nem reforçar estigmas.</p>`,
 
 /* 14.4 Acompanhamento das vendas */
-`<p>O projeto não acaba na venda. O que acontece depois alimenta os próximos produtos, fechando o ciclo do modelo. Clique em cada fonte de informação.</p>
+`${LADO(`<p>O projeto não acaba na venda. O que acontece depois alimenta os próximos produtos, fechando o ciclo do modelo. Clique em cada fonte de informação.</p>`, FOTO("8681899","Ron Lach","Atendente com fone de ouvido"), `O atendimento depois da venda é fonte de informação para o próximo projeto.`)}
 <div class="ar-svg" data-svg>
   <svg viewBox="0 0 640 250" role="img" aria-label="Ciclo de acompanhamento depois da venda">
     <g data-i="Canais de comunicação: atendimento, redes sociais e, sobretudo, os configuradores on-line, que registram as escolhas reais das pessoas."><rect class="z" x="20" y="20" width="180" height="56" rx="2"/><text x="110" y="53" text-anchor="middle">Comunicação</text></g>

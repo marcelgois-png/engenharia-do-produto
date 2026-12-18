@@ -4,8 +4,8 @@ Object.assign(CONTEUDO, {
 
 "07": [
 /* 08.1 Pesquisa de produtos concorrentes */
-`<p>Analisar os produtos que já existem serve para encontrar as interseções entre o que o mercado oferece e as plataformas propostas pela equipe. O que os concorrentes ensinam, tanto no que acertam quanto no que erram, entra direto no projeto.</p>
-<p>A pesquisa seleciona produtos e registra tudo o que for possível sobre eles: diagramas, patentes, manuais, fotos. Alguns produtos podem ser comprados e desmontados, a engenharia reversa.</p>
+`${LADO(`<p>Analisar os produtos que já existem serve para encontrar as interseções entre o que o mercado oferece e as plataformas propostas pela equipe. O que os concorrentes ensinam, tanto no que acertam quanto no que erram, entra direto no projeto.</p>
+<p>A pesquisa seleciona produtos e registra tudo o que for possível sobre eles: diagramas, patentes, manuais, fotos. Alguns produtos podem ser comprados e desmontados, a engenharia reversa.</p>`, FOTO("38029990","Dai Walk","Bengalas com punhos de várias cores e formas"), `O mesmo produto aparece no mercado com muitas variações de punho, material e ajuste.`)}
 <table class="ar-tabela">
   <thead><tr><th>Onde procurar</th><th class="c-b">Fonte</th><th class="c-s">O que oferece</th></tr></thead>
   <tbody>
@@ -39,7 +39,7 @@ Object.assign(CONTEUDO, {
 <!--/caso-->`,
 
 /* 08.3 Decomposição estrutural */
-`<p>A decomposição estrutural revela como os produtos são construídos: arquiteturas, inovações e soluções. Ela tem três passos. Clique em cada um.</p>
+`${LADO(`<p>A decomposição estrutural revela como os produtos são construídos: arquiteturas, inovações e soluções. Ela tem três passos. Clique em cada um.</p>`, FOTO("924675","Shane Aldendorff","Câmera desmontada, com as peças arrumadas lado a lado"), `Desmontar e arrumar as peças lado a lado é o jeito mais direto de ver a arquitetura de um produto.`)}
 <div data-abas>
   <div class="ar-abas">
     <button type="button" class="on" data-i="Decompor: dividir cada produto em sistemas, subsistemas, elementos e peças. Cada nível pode ser responsabilidade de uma equipe de projeto diferente."><b>01</b>Decompor</button>
@@ -106,7 +106,7 @@ Object.assign(CONTEUDO, {
 
 "08": [
 /* 09.1 Ambiente e modificações */
-`<p>O contexto de utilização completa o que se sabe sobre os usuários: são as variáveis à volta que podem mudar o desempenho do produto. Ele tem uma parte tangível e outra intangível, cada uma com duas dimensões. Clique em cada uma.</p>
+`${LADO(`<p>O contexto de utilização completa o que se sabe sobre os usuários: são as variáveis à volta que podem mudar o desempenho do produto. Ele tem uma parte tangível e outra intangível, cada uma com duas dimensões. Clique em cada uma.</p>`, FOTO("16561114","Tony Wu","Rua movimentada com uma pessoa em cadeira de rodas"), `Calçada, trânsito, clima e as pessoas em volta: tudo isso faz parte do uso.`)}
 <div class="ar-svg" data-svg>
   <svg viewBox="0 0 640 270" role="img" aria-label="Dimensões do contexto de utilização em volta da pessoa e do produto">
     <g data-i="Ambiente e modificações: o ambiente natural ou modificado pelo homem que influencia o uso do produto."><rect class="z" x="20" y="10" width="290" height="110" rx="2"/><text x="40" y="34">Ambiente e modificações</text><text class="lb tx1" x="40" y="52">tangível</text></g>
@@ -121,7 +121,7 @@ Object.assign(CONTEUDO, {
 <p><b>Ambiente e modificações</b> são os elementos naturais ou construídos que afetam o uso do produto:</p>
 <ul class="ar-chips"><li>Mudanças ao longo do tempo</li><li>Clima e poluição</li><li>Eventos naturais</li><li>Flora e fauna</li><li>Geografia física</li><li>Luz, som e vibração</li><li>População local</li></ul>
 <!--caso:O ambiente de um projeto em João Pessoa|Exemplo local-->
-<p>Como o ambiente entraria num projeto feito para João Pessoa? Cada elemento vira uma pergunta para o produto.</p>
+${LADO(`<p>Como o ambiente entraria num projeto feito para João Pessoa? Cada elemento vira uma pergunta para o produto.</p>`, FOTO("8351532","thiago japyassu","Orla e cidade de João Pessoa vistas do alto"), `João Pessoa: sol forte, maresia e chuva pesada fazem parte do ambiente de uso.`)}
 <table class="ar-tabela">
   <thead><tr><th>No ambiente</th><th class="c-b">O que perguntar ao produto</th></tr></thead>
   <tbody>
@@ -135,7 +135,7 @@ Object.assign(CONTEUDO, {
 <!--/caso-->`,
 
 /* 09.2 Produtos e tecnologia */
-`<p><b>Produtos e tecnologia</b> são os objetos, naturais ou fabricados, que a pessoa encontra no seu ambiente imediato e com os quais o produto assistivo vai conviver:</p>
+`${LADO(`<p><b>Produtos e tecnologia</b> são os objetos, naturais ou fabricados, que a pessoa encontra no seu ambiente imediato e com os quais o produto assistivo vai conviver:</p>`, FOTO("7188737","Eren Li","Bengala longa e pés sobre piso tátil"), `O piso tátil é um produto do ambiente que conversa com outro produto, a bengala longa.`)}
 <ul class="ar-chips"><li>Planejamento urbano</li><li>Edifícios públicos e privados</li><li>Comunicação</li><li>Consumo pessoal e patrimônio</li><li>Cultura, lazer e emprego</li><li>Material de ensino</li><li>Mobilidade e transporte</li></ul>
 <p>Perguntas para o projeto:</p>
 <ol class="ar-rank">
@@ -146,7 +146,7 @@ Object.assign(CONTEUDO, {
 </ol>`,
 
 /* 09.3 Relações e atitudes */
-`<p><b>Relações e atitudes</b> dizem respeito às pessoas presentes na vida de quem usa o produto, e ao apoio e afeto que oferecem: família, amigos, colegas, cuidadores, profissionais de saúde, desconhecidos na rua.</p>
+`${LADO(`<p><b>Relações e atitudes</b> dizem respeito às pessoas presentes na vida de quem usa o produto, e ao apoio e afeto que oferecem: família, amigos, colegas, cuidadores, profissionais de saúde, desconhecidos na rua.</p>`, FOTO("6284845","Gustavo Fring","Criança empurra uma mulher em cadeira de rodas num parque"), `Quem acompanha também usa o produto: empurra, dobra, guarda, ajusta.`)}
 <div data-abas>
   <div class="ar-abas">
     <button type="button" class="on" data-i="Família e cuidadores: muitas vezes ajudam a montar, ajustar e transportar o produto. O projeto deve servir a eles também."><b>01</b>Família e cuidadores</button>
@@ -161,7 +161,7 @@ Object.assign(CONTEUDO, {
 `<p><b>Serviços e políticas</b> mostram o lugar da pessoa com deficiência nas políticas públicas feitas por ela e para ela:</p>
 <ul class="ar-chips"><li>Arquitetura e habitação</li><li>Associações e ajuda mútua</li><li>Comunicação e mídia</li><li>Economia, educação e emprego</li><li>Espaços ao ar livre</li><li>Apoio à vida na cidade</li><li>Saúde</li></ul>
 <!--caso:Grenoble e os serviços de acessibilidade|Dispositivos de auxílio à marcha-->
-<p>No estudo de caso, o contexto analisado foi o de Grenoble, na França, cidade onde o trabalho foi feito: o ambiente de uso dos dispositivos de auxílio à marcha e os serviços de acessibilidade mantidos pela prefeitura.</p>
+${LADO(`<p>No estudo de caso, o contexto analisado foi o de Grenoble, na França, cidade onde o trabalho foi feito: o ambiente de uso dos dispositivos de auxílio à marcha e os serviços de acessibilidade mantidos pela prefeitura.</p>`, FOTO("5388514","Lauro Laureano","Grenoble: rio, ponte e montanhas ao fundo"), `Grenoble, nos Alpes franceses: cidade plana, cercada de montanhas e com inverno rigoroso.`)}
 <!--/caso-->
 <p>No Brasil, vale saber como o produto chega pelo SUS (concessão de órteses, próteses e meios auxiliares de locomoção), que associações atuam na cidade e que programas de crédito e de isenção existem para tecnologia assistiva.</p>
 <p>As saídas da atividade são os aspectos tangíveis e intangíveis do contexto, que entram como requisitos na etapa de definição.</p>`
@@ -170,7 +170,7 @@ Object.assign(CONTEUDO, {
 "09": [
 /* 10.1 Análise dos requisitos do produto */
 `<p>A etapa de definição determina os conceitos alternativos do produto a partir do que foi organizado na descoberta. Quatro perguntas guiam a etapa: qual é o conceito de base e seus atributos? Como será a arquitetura e suas variantes? Que componentes serão compartilhados? Como serão a forma e o desenho industrial?</p>
-<p>A etapa começa pelas funções técnicas. Função é o que um elemento do produto faz, por ação do usuário ou de forma passiva. A análise dos requisitos junta tudo o que a descoberta produziu e entrega um modelo técnico do produto.</p>
+${LADO(`<p>A etapa começa pelas funções técnicas. Função é o que um elemento do produto faz, por ação do usuário ou de forma passiva. A análise dos requisitos junta tudo o que a descoberta produziu e entrega um modelo técnico do produto.</p>`, FOTO("12341611","Dirk Schuneman","Mecanismo de um relógio antigo"), `Num relógio, cada peça existe por causa de uma função: guardar energia, regular, transmitir, mostrar.`)}
 <div class="ar-svg" data-svg>
   <svg viewBox="0 0 640 200" role="img" aria-label="Entradas e saída da modelagem funcional">
     <path class="c1 fl" d="M200,30 C260,30 260,100 330,100 M200,77 C260,77 260,100 330,100 M200,123 C260,123 260,100 330,100 M200,170 C260,170 260,100 330,100"/>
@@ -229,7 +229,7 @@ Object.assign(CONTEUDO, {
 <p>As funções adicionais ligam a parte técnica à pessoa. Do lado de dentro estão os mecanismos internos; do lado de fora, os dispositivos de informação e de controle, que precisam respeitar as capacidades sensoriais, cognitivas e motoras de quem usa. É a ponte para a próxima aula, sobre as funções de interação.</p>`,
 
 /* 10.4 Funções estruturais */
-`<p>As funções estruturais garantem a estabilidade e a solidez do produto. São o recipiente das funções de transformação e das adicionais, e também influenciam a interação, pela estética e pela ergonomia.</p>
+`${LADO(`<p>As funções estruturais garantem a estabilidade e a solidez do produto. São o recipiente das funções de transformação e das adicionais, e também influenciam a interação, pela estética e pela ergonomia.</p>`, FOTO("592672","Matthias Zomer","Bicicleta antiga encostada num muro"), `O quadro da bicicleta é função estrutural: sustenta e posiciona todo o resto.`)}
 <ul class="ar-chips"><li>Chassi</li><li>Caixa ou moldura</li><li>Qualquer arranjo que organize as outras funções</li></ul>
 <!--caso:Funções estruturais|Dispositivos de auxílio à marcha-->
 <p>Nos auxílios de marcha, as funções estruturais são a própria estrutura (haste ou quadro) e o ajuste de altura.</p>

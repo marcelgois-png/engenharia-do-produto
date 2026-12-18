@@ -4,15 +4,15 @@ Object.assign(CONTEUDO, {
 
 "04": [
 /* 05.1 Composição de modelos de referência */
-`<p>A concepção é difícil de enxergar na prática: acontece na cabeça das pessoas e circula como informação. Um modelo de referência dá a todos uma visão comum do processo, para que a equipe trabalhe sobre as mesmas bases e organize suas atividades.</p>
-<p>Os modelos de concepção podem ser classificados por três critérios. Clique em cada um.</p>
+`${LADO(`<p>A concepção é difícil de enxergar na prática: acontece na cabeça das pessoas e circula como informação. Um modelo de referência dá a todos uma visão comum do processo, para que a equipe trabalhe sobre as mesmas bases e organize suas atividades.</p>
+<p>Os modelos de concepção podem ser classificados por três critérios. Clique em cada um.</p>`, FOTO("14436272","Ylanite Koppens","Bússola sobre um mapa antigo"), `O modelo funciona como uma bússola: não faz o caminho, mas mantém todos na mesma direção.`)}
 <div data-abas>
   <div class="ar-abas">
-    <button type="button" class="on" data-i="Maneira de estruturar: o modelo pode dar um apoio abstrato, que descreve o raciocínio de quem projeta, ou procedimental, que diz o que fazer e em que ordem."><b>01</b>Maneira de estruturar</button>
-    <button type="button" data-i="Abordagem: o modelo pode ser orientado ao problema (entender bem antes de propor) ou orientado à solução (propor cedo e corrigir pelo caminho)."><b>02</b>Abordagem</button>
-    <button type="button" data-i="Divisão temporal: o modelo pode ser dividido em etapas, longas e que não se repetem, ou em atividades, curtas e que se repetem."><b>03</b>Divisão temporal</button>
+    <button type="button" data-f="1181311|Christina Morillo|Fluxograma desenhado num quadro branco" class="on" data-i="Maneira de estruturar: o modelo pode dar um apoio abstrato, que descreve o raciocínio de quem projeta, ou procedimental, que diz o que fazer e em que ordem."><b>01</b>Maneira de estruturar</button>
+    <button type="button" data-f="536|Gratisography|Placa de mão única|road-street-sign-way.jpg" data-i="Abordagem: o modelo pode ser orientado ao problema (entender bem antes de propor) ou orientado à solução (propor cedo e corrigir pelo caminho)."><b>02</b>Abordagem</button>
+    <button type="button" data-f="11069123|Towfiqu barbhuiya|Ampulheta" data-i="Divisão temporal: o modelo pode ser dividido em etapas, longas e que não se repetem, ou em atividades, curtas e que se repetem."><b>03</b>Divisão temporal</button>
   </div>
-  <p class="ar-out" aria-live="polite"></p>
+  ${ABAF}
 </div>
 <p>Um modelo procedimental combina três ritmos: etapas longas, que não se repetem; atividades curtas, que se repetem dentro de cada etapa; e decisões, que dependem da abordagem escolhida.</p>
 <div class="ar-svg">
@@ -132,7 +132,7 @@ Object.assign(CONTEUDO, {
 
 "05": [
 /* 06.1 Determinação de famílias de produtos */
-`<p>Definir funções é decidir que apoio o produto vai dar a quem usa. O ponto de partida é a ISO 9999: escolhe-se uma classe de produtos assistivos, estudam-se suas subclasses e agrupam-se em famílias, porque perfis de uso parecidos levam a produtos parecidos.</p>
+`${LADO(`<p>Definir funções é decidir que apoio o produto vai dar a quem usa. O ponto de partida é a ISO 9999: escolhe-se uma classe de produtos assistivos, estudam-se suas subclasses e agrupam-se em famílias, porque perfis de uso parecidos levam a produtos parecidos.</p>`, FOTO("6763741","Kampus Production","Time de basquete em cadeira de rodas treinando"), `O mesmo tipo de produto assume funções diferentes conforme a atividade.`)}
 <!--caso:A escolha da família de produtos|Dispositivos de auxílio à marcha-->
 <p>No estudo de caso, a classe é a de mobilidade pessoal. As subclasses foram comparadas por quatro critérios: como a pessoa se desloca com o produto, em que posição, com que tecnologia e o que ela faz. Filtre por família.</p>
 <div data-filtro>
@@ -178,11 +178,11 @@ Object.assign(CONTEUDO, {
 <p>Na CIF, a família responde às funções neuromusculoesqueléticas e ligadas ao movimento, e às atividades de mobilidade. Clique em cada grupo da família.</p>
 <div data-abas>
   <div class="ar-abas">
-    <button type="button" class="on" data-i="Bengalas: bengala simples, bengala com três ou mais pés e bengala com assento. Servem a quem precisa de um apoio leve e ainda tem bom equilíbrio."><b>01</b>Bengalas</button>
-    <button type="button" data-i="Muletas: com suporte de cotovelo, de antebraço ou axilar. Tiram mais peso das pernas e pedem mais força dos braços."><b>02</b>Muletas</button>
-    <button type="button" data-i="Quadros: quadros laterais, quadros de marcha, andadores, cadeiras de marcha e mesas de marcha. Dão a maior base de apoio, para quem tem pouco equilíbrio."><b>03</b>Quadros</button>
+    <button type="button" data-f="8128016|Ivan S|Mão apoiada numa bengala" class="on" data-i="Bengalas: bengala simples, bengala com três ou mais pés e bengala com assento. Servem a quem precisa de um apoio leve e ainda tem bom equilíbrio."><b>01</b>Bengalas</button>
+    <button type="button" data-f="24193871|Stéf -b.|Pessoa caminhando com muletas num corredor" data-i="Muletas: com suporte de cotovelo, de antebraço ou axilar. Tiram mais peso das pernas e pedem mais força dos braços."><b>02</b>Muletas</button>
+    <button type="button" data-f="11213187|Mathias Reding|Senhora atravessando a rua com um andador de rodas" data-i="Quadros: quadros laterais, quadros de marcha, andadores, cadeiras de marcha e mesas de marcha. Dão a maior base de apoio, para quem tem pouco equilíbrio."><b>03</b>Quadros</button>
   </div>
-  <p class="ar-out" aria-live="polite"></p>
+  ${ABAF}
 </div>
 <!--/caso-->`,
 
@@ -227,15 +227,15 @@ Object.assign(CONTEUDO, {
 
 "06": [
 /* 07.1 Identificação de características dos usuários */
-`<p>Caracterizar os usuários é aprofundar o conhecimento sobre as pessoas com deficiência: suas necessidades, desejos e expectativas. A atividade recebe as famílias e plataformas da aula anterior e entrega necessidades e desejos. Tem quatro frentes, que esta aula percorre na ordem.</p>
+`${LADO(`<p>Caracterizar os usuários é aprofundar o conhecimento sobre as pessoas com deficiência: suas necessidades, desejos e expectativas. A atividade recebe as famílias e plataformas da aula anterior e entrega necessidades e desejos. Tem quatro frentes, que esta aula percorre na ordem.</p>`, FOTO("29433334","C. AG TRAPHAUS","Atleta numa cadeira de rodas de corrida"), `Conhecer quem usa inclui o que a pessoa quer fazer, e não só o que ela não consegue.`)}
 <div data-abas>
   <div class="ar-abas">
-    <button type="button" class="on" data-i="Aspectos médicos: publicações técnicas e científicas e conversas com profissionais de saúde. O foco são as funções e estruturas do corpo e as capacidades sensoriais, cognitivas e motoras."><b>01</b>Aspectos médicos</button>
-    <button type="button" data-i="Observação: ver as pessoas usando o produto, no lugar onde ele é usado."><b>02</b>Observação</button>
-    <button type="button" data-i="Diálogos: conversar com quem usa e com as pessoas próximas."><b>03</b>Diálogos</button>
-    <button type="button" data-i="Fatores pessoais: dados para montar perfis, como idade, sexo e condição socioeconômica."><b>04</b>Fatores pessoais</button>
+    <button type="button" data-f="5793649|Yan Krukau|Fisioterapeuta avaliando a postura de uma paciente" class="on" data-i="Aspectos médicos: publicações técnicas e científicas e conversas com profissionais de saúde. O foco são as funções e estruturas do corpo e as capacidades sensoriais, cognitivas e motoras."><b>01</b>Aspectos médicos</button>
+    <button type="button" data-f="6763737|Kampus Production|Jogadores de basquete em cadeira de rodas, vistos de trás" data-i="Observação: ver as pessoas usando o produto, no lugar onde ele é usado."><b>02</b>Observação</button>
+    <button type="button" data-f="7698658|Meruyert Gonullu|Duas pessoas conversando, uma delas em cadeira de rodas" data-i="Diálogos: conversar com quem usa e com as pessoas próximas."><b>03</b>Diálogos</button>
+    <button type="button" data-f="7446647|Gustavo Fring|Homem em cadeira de rodas consertando um aparelho em casa" data-i="Fatores pessoais: dados para montar perfis, como idade, sexo e condição socioeconômica."><b>04</b>Fatores pessoais</button>
   </div>
-  <p class="ar-out" aria-live="polite"></p>
+  ${ABAF}
 </div>
 <!--caso:Padrões de marcha e mapa da família|Dispositivos de auxílio à marcha-->
 <p>No caso dos auxílios de marcha, os aspectos médicos mostram as forças que o corpo e o produto recebem e os padrões de marcha de cada produto. Clique em cada padrão: a grade mostra quem avança em cada tempo (no exemplo, a perna direita é a afetada).</p>

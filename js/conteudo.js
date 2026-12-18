@@ -2,7 +2,12 @@
    Chave = id da aula em AULAS; um bloco HTML por tópico, na ordem de "topicos".
    Textos a partir dos slides e do plano de curso 2027.1 (rascunho) do professor; figuras redesenhadas para o site.
    Fotos: Pexels (licença livre), com crédito. */
-const FOTO = (id, autor, alt) => `<figure class="ar-foto"><img src="https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="${alt}" loading="lazy"><figcaption><a href="https://www.pexels.com/photo/${id}/" target="_blank" rel="noopener">Foto: ${autor} / Pexels</a></figcaption></figure>`;
+const FOTO = (id, autor, alt, arq) => `<figure class="ar-foto"><img src="https://images.pexels.com/photos/${id}/${arq || "pexels-photo-" + id + ".jpeg"}?auto=compress&cs=tinysrgb&w=1100" alt="${alt}" loading="lazy"><figcaption><a href="https://www.pexels.com/photo/${id}/" target="_blank" rel="noopener">Foto: ${autor} / Pexels</a></figcaption></figure>`;
+/* texto com foto ao lado (legenda opcional) e fileira de fotos com título e frase */
+const LADO = (txt, foto, leg) => `<div class="ar-lado"><div class="ar-lado-t">${txt}${leg ? `<p class="ar-leg">${leg}</p>` : ""}</div>${foto}</div>`;
+const TRIO = (...its) => `<div class="ar-trio${its.length === 2 ? " duo" : ""}">${its.map(i => `<div>${i[0]}<h5>${i[1]}</h5>${i[2] ? `<p>${i[2]}</p>` : ""}</div>`).join("")}</div>`;
+/* moldura da foto que acompanha as abas (data-f="id|autor|descrição|arquivo" em cada botão) */
+const ABAF = `<div class="ar-abax"><p class="ar-out" aria-live="polite"></p><figure class="ar-foto ar-abaf"><img alt="" loading="lazy"><figcaption><a target="_blank" rel="noopener"></a></figcaption></figure></div>`;
 
 const CONTEUDO = {
 

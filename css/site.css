@@ -441,6 +441,25 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .ar-foto figcaption{position:absolute;left:8px;bottom:6px;font-size:9.5px;text-transform:uppercase;text-shadow:0 0 4px rgba(0,0,0,.9)}
 .ar-foto figcaption a{color:#d6d6d6}
 .ar-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
+.ar-trio.duo{grid-template-columns:repeat(2,1fr)}
+.ar-trio h5{margin:8px 0 2px!important}
+/* ilustrações: foto ao lado do texto e foto que acompanha as abas */
+.ar-lado{display:grid;grid-template-columns:minmax(0,1fr) min(31%,330px);gap:8px 26px;align-items:stretch;margin:0 0 18px}
+.ar-lado-t{display:flex;flex-direction:column;justify-content:flex-start}
+.ar-lado-t>p:last-child,.ar-lado-t>p:has(+.ar-leg){margin-bottom:0}
+.aread .ar-txt p.ar-leg,.ar-leg{margin:auto 0 0;padding-top:14px;font-size:11.5px;line-height:1.45;color:#9a9a9a;text-align:right;padding-left:18%}
+.ar-leg::after{content:" \2192"}
+.ar-lado .ar-foto{align-self:stretch;display:grid}
+.ar-lado .ar-foto img{aspect-ratio:16/10;height:100%}
+.ar-lado:hover .ar-foto img,.ar-abax:hover .ar-foto img{filter:none}
+.ar-abax{display:grid;grid-template-columns:minmax(0,1fr) min(30%,340px);gap:12px;align-items:stretch;margin:16px 0 40px}
+.aread .ar-txt .ar-abax p.ar-out{margin:0!important}
+.ar-abaf{min-height:158px;background:#151515}
+.ar-abaf img{position:absolute;inset:0;height:100%;aspect-ratio:auto;transition:filter .6s,opacity .45s}
+.ar-abaf.tr img{opacity:0}
+.ar-abaf[hidden]{display:none}
+#app.lendo.claro .ar-leg{color:#555}#app.lendo.claro .ar-abaf{background:#e4e4e0}
+@media (max-width:860px){.ar-lado,.ar-abax,.ar-trio.duo{grid-template-columns:1fr}.ar-leg{text-align:left;padding-left:0}.ar-leg::after{content:" \2193"}.ar-abaf{min-height:0}.ar-abaf img{position:static;height:auto;aspect-ratio:4/3}}
 .ar-trio>div{position:relative}
 .ar-trio p{margin:0;color:#a8a8a8;font-size:12.5px}
 .ar-big{position:absolute;z-index:2;left:8px;top:2px;font-size:54px;line-height:1;color:#fff;text-shadow:0 0 10px rgba(0,0,0,.6)}
