@@ -190,7 +190,7 @@ function arHide(){aread.hidden=true;app.classList.remove("lendo");aread.querySel
 function arTopPad(){aread.style.paddingTop=Math.round(panel.getBoundingClientRect().bottom-app.getBoundingClientRect().top+22)+"px"}
 function arGo(a,k,now){arStopAnim();const sec=aread.querySelector('.ar-aula[data-id="'+a.id+'"]');if(!sec)return;const el=k>=0?sec.querySelector('.ar-sec[data-k="'+k+'"]'):sec;const pt=parseFloat(aread.style.paddingTop)||0;
   aread.scrollTo({top:el.offsetTop-pt,behavior:(now||calm)?"auto":"smooth"})}
-function arSync(){if(aread.hidden)return;const pt=(parseFloat(aread.style.paddingTop)||0)+aread.getBoundingClientRect().top+40;let curA=null,curK=-1;
+function arSync(){if(aread.hidden)return;const rb=aread.getBoundingClientRect(),pt=Math.max((parseFloat(aread.style.paddingTop)||0)+rb.top+40,rb.top+rb.height*.4);let curA=null,curK=-1;
   aread.querySelectorAll(".ar-aula").forEach(sec=>{if(sec.getBoundingClientRect().top<=pt||!curA)curA=sec});
   curA.querySelectorAll(".ar-sec").forEach(b=>{if(b.getBoundingClientRect().top<=pt)curK=+b.dataset.k});
   if(aread.scrollTop+aread.clientHeight>=aread.scrollHeight-2){const all=aread.querySelectorAll(".ar-aula");curA=all[all.length-1];curK=CONTEUDO[curA.dataset.id].length-1}

@@ -399,3 +399,4 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 @media (max-width:860px){.aread{position:static;padding:24px 12px 80px}.ar-txt{padding-left:0}.ar-grade,.ar-faixa ol{grid-template-columns:1fr 1fr}}
 .ar-cover .av-cr{position:absolute;left:12px;bottom:10px;font-size:9.5px;line-height:11px;color:#d6d6d6;text-shadow:0 0 4px rgba(0,0,0,.9)}.ar-cover .av-cr:hover{color:#fff}
 .aread{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 34px,#000 72px);mask-image:linear-gradient(to bottom,transparent 0,transparent 34px,#000 72px)}
+.anav ol:hover li.sub.cur a{color:#fff}
