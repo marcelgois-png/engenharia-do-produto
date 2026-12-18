@@ -167,3 +167,13 @@ const VIDEOS_AULAS = {
   "13": {src:"https://videos.pexels.com/video-files/18876492/18876492-hd_1280_720_25fps.mp4", autor:"Jakub Zerdzicki", link:"https://www.pexels.com/video/18876492/"},
   "14": {src:"https://videos.pexels.com/video-files/4477603/4477603-hd_1280_720_30fps.mp4", autor:"Paul Cruz", link:"https://www.pexels.com/video/4477603/"}
 };
+
+/* Vídeo em loop no lugar da miniatura de cada videoaula (página Vídeos), na ordem da playlist.
+   Reaproveita os vídeos de Aulas pelo tema (número da aula) ou traz um próprio. */
+const VIDEOS_VA = ["01","03","13",
+  {src:"https://videos.pexels.com/video-files/8256127/8256127-hd_1366_720_24fps.mp4", autor:"ArtHouse Studio", link:"https://www.pexels.com/video/8256127/"},
+  "04","02","05",
+  {src:"https://videos.pexels.com/video-files/7392982/7392982-hd_1280_720_25fps.mp4", autor:"Ivan S", link:"https://www.pexels.com/video/7392982/"},
+  "12",
+  {src:"https://videos.pexels.com/video-files/10416701/10416701-hd_1280_720_50fps.mp4", autor:"Thanh Văn", link:"https://www.pexels.com/video/10416701/"},
+  "06","07","08","09","10","11"];
