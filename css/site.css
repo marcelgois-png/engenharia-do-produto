@@ -622,9 +622,9 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 #app.lendo.claro .actrl .sw.on,#app.lendo .actrl .sw.on{background:linear-gradient(90deg,var(--c1) 0 25%,var(--c2) 0 50%,var(--c3) 0 75%,var(--c4) 0)!important;border-color:transparent}
 
 /* 18/12: transição da aula só na largura, fechar em caixinha, marcador que desce, zoom deslizante */
-.panel{transition:width .9s cubic-bezier(.16,1,.3,1),min-height .8s cubic-bezier(.16,1,.3,1)}
-.aread{transition:left .9s cubic-bezier(.16,1,.3,1)}
-.anav,.actrl{transition:width .9s cubic-bezier(.16,1,.3,1)}
+.panel{transition:width 1.4s cubic-bezier(.65,0,.35,1),min-height .8s cubic-bezier(.16,1,.3,1)}
+.aread{transition:left 1.4s cubic-bezier(.65,0,.35,1)}
+.anav,.actrl{transition:width 1.4s cubic-bezier(.65,0,.35,1)}
 #app.lendo .p-nav{flex-direction:column;align-items:flex-start;gap:2px;padding-right:14px}
 #app.lendo #menuBtn{line-height:14px}
 #app.lendo #expand{position:relative;width:12px;height:12px;margin-left:12px;padding:0;font-size:0;line-height:0;border:1px solid currentColor;border-radius:2.1px;color:var(--pink);transition:color .45s,border-color .45s}

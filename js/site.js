@@ -228,7 +228,7 @@ function arStep(){const d=arTgt-arPos;if(Math.abs(d)<.4){arPos=arTgt;aread.scrol
 function arStopAnim(){if(arAnim){cancelAnimationFrame(arAnim);arAnim=0}}
 function alTop(){if(!aread.hidden&&!small.matches)arTopPad();if(!anav.hidden&&!small.matches)anav.style.top=Math.round(panel.getBoundingClientRect().bottom-app.getBoundingClientRect().top+22)+"px";if(!alist.hidden&&!small.matches)alist.style.top=Math.round(panel.getBoundingClientRect().bottom-app.getBoundingClientRect().top+22)+"px"}
 addEventListener("resize",alTop);
-function showAulas(on){app.classList.toggle("modo-lista",on);alist.hidden=!on;aview.hidden=!on;if(!on)aview.querySelectorAll("video").forEach(v=>v.pause());if(on){alBuild();alTop();setTimeout(alTop,900);alAct=-1;alSet(Math.max(0,homePos||0));requestAnimationFrame(()=>{alGo(Math.max(0,homePos||0));alGrow()})}}
+function showAulas(on){app.classList.toggle("modo-lista",on);alist.hidden=!on;aview.hidden=!on;if(!on)aview.querySelectorAll("video").forEach(v=>v.pause());if(on){alBuild();setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>{if(route==="aulas")arBuild()})},1500);alTop();setTimeout(alTop,900);alAct=-1;alSet(Math.max(0,homePos||0));requestAnimationFrame(()=>{alGo(Math.max(0,homePos||0));alGrow()})}}
 /* ---------- vídeos: fita de miniaturas e player grande ---------- */
 function vidItems(){return VIDEOAULAS.map((v,i)=>({loop:(()=>{const x=(typeof VIDEOS_VA!=="undefined")&&VIDEOS_VA[i];return typeof x==="string"?VIDEOS_AULAS[x]:x})(),src:"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg",alt:v.t,cap:pad(i+1)+" · "+v.t,meta:v.dur,l2:"",l3:v.dur,video:v.id,umaLinha:true}))}
 const vp=$("vplayer");
