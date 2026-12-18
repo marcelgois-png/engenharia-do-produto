@@ -42,7 +42,7 @@ const AULAS = [
 const PAGINAS = {
   disciplina: {titulo:"A disciplina", info:true,
    esq:[
-     [{t:"Engenharia do Produto", full:true, p:["Disciplina do Departamento de Engenharia de Produção do CT-UFPB.","4 créditos e 60 horas.","Engenharia de Produção: 30 h de teoria, 15 h de prática e 15 h de extensão. Engenharia de Produção Mecânica: 30 h de teoria e 30 h de extensão."]}],
+     [{t:"Engenharia do Produto", full:true, p:["Disciplina do Departamento de Engenharia de Produção do CT-\u2060UFPB.","4 créditos e 60 horas.","Engenharia de Produção: 30 h de teoria, 15 h de prática e 15 h de extensão. Engenharia de Produção Mecânica: 30 h de teoria e 30 h de extensão."]}],
      [{t:"Ementa", full:true, sep:true, p:"Produto e inovação tecnológica: definições, tipologias, objetivos e funções. Abordagens de concepção de produtos: sequencial, simultâneo, integrado. Design universal. Acessibilidade: aspectos legais e normativos, necessidades de pessoas com deficiência e uso de tecnologias assistivas. Modelagem do processo de concepção: etapas, atividades e ferramentas. Impacto do projeto na fabricação, montagem, embalagem, distribuição e pós-venda. Projeto de produto e impactos ambientais. Aplicação de conteúdos teóricos em atividades de extensão."}]
    ],
    lado:{rotulo:"Do projeto à fábrica", grade:true, fotos:[
