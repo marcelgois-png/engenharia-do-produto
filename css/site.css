@@ -302,7 +302,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .aview::-webkit-scrollbar{display:none}
 .aview .av{display:block;position:relative;margin:0 0 12px auto;width:100%}
 .aview img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1a1a1a;border-radius:2px}
-.aview .av-c{position:absolute;left:12px;bottom:12px;background:#000;color:#fff;padding:4px 6px;border-radius:2px;opacity:0;transition:opacity .45s}
+.aview .av-c{position:absolute;left:12px;bottom:30px;background:#000;color:#fff;padding:4px 6px;border-radius:2px;opacity:0;transition:opacity .45s}
 .aview .av:hover .av-c{opacity:1}
 @media (max-width:860px){.aview{display:none}.alist{position:static;width:auto;margin:16px 12px 0;overflow:visible}.alist li.on a{background:none;color:#fff;padding-left:0}.alist li::after{display:none}}
 /* Lista das aulas: só número e título completo */
@@ -311,5 +311,5 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 /* Aulas: vídeo em loop no lugar da capa (proporção da referência) */
 .aview .av>a:not(.av-cr){display:block;position:relative}
 .aview video{display:block;width:100%;aspect-ratio:7/6;object-fit:cover;background:#111;border-radius:2px}
-.aview .av-cr{display:block;margin:6px 0 0;padding:0;font-size:10.4px;line-height:12px;color:#9a9a9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .45s}
+.aview .av-cr{position:absolute;left:18px;bottom:12px;max-width:calc(100% - 36px);padding:0;font-size:9.5px;line-height:11px;color:#d6d6d6;text-shadow:0 0 4px rgba(0,0,0,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .45s}
 .aview .av-cr:hover{color:#fff}
