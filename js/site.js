@@ -104,7 +104,7 @@ function scramble(el,text){el.setAttribute("aria-label",text);clearInterval(el._
   el._s=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/D),n=Math.floor(k*text.length);let s=text.slice(0,n);for(let i=n;i<text.length;i++)s+=text[i]===" "?" ":A[Math.random()*A.length|0];el.textContent=s;if(k>=1)clearInterval(el._s)},45)}
 function nextPhrase(){if(!frSet.length)return;const t=frSet[frI++%frSet.length];scramble($("phrase"),t)}
 function phrases(r){frSet=FR[r]||FR.aulas||[];frI=0;clearInterval(frT);nextPhrase();if(frSet.length>1)frT=setInterval(nextPhrase,7000)}
-function rowsPrograma(ul){AULAS.forEach(a=>{const li=document.createElement("li");li.innerHTML="<span></span><a></a><span></span>";li.children[0].textContent=a.n;li.children[1].textContent=a.t;li.children[1].href="#aula-"+a.id;li.children[2].textContent=a.e;ul.appendChild(li)})}
+function rowsPrograma(ul){AULAS.forEach(a=>{const li=document.createElement("li");li.innerHTML="<span></span><a></a>";li.children[0].textContent=a.n;li.children[1].textContent=a.t;li.children[1].href="#aula-"+a.id;ul.appendChild(li)})}
 function rowsVideos(ul){AULAS.filter(a=>a.id!=="00").forEach(a=>{const li=document.createElement("li");li.innerHTML="<span></span><span></span><span></span>";li.children[0].textContent=a.n;li.children[1].textContent=a.t+": "+a.topicos.join("; ")+".";li.children[2].textContent="";ul.appendChild(li)})}
 function aulaHtml(a){const i=AULAS.indexOf(a),h=document.createElement("div");
   const add=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;h.appendChild(e);return e};
