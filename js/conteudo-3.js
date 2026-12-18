@@ -212,10 +212,10 @@ Object.assign(CONTEUDO, {
 </div>
 <div class="ar-svg">
   <svg viewBox="0 0 640 120" role="img" aria-label="Da ISO 9999 e da CIF ao perfil de uso">
-    <rect class="z" x="0" y="20" width="180" height="40" rx="2"/><text x="90" y="44" text-anchor="middle">ISO 9999 · produtos</text>
-    <rect class="z" x="0" y="70" width="180" height="40" rx="2"/><text x="90" y="94" text-anchor="middle">CIF · funções e atividades</text>
-    <path class="c1 fl" d="M180,40 C260,40 260,65 330,65 M180,90 C260,90 260,65 330,65"/>
-    <rect class="z" x="330" y="45" width="300" height="40" rx="2"/><text x="480" y="69" text-anchor="middle">Perfis de uso de cada produto</text>
+    <rect class="z" x="2" y="20" width="230" height="40" rx="2"/><text x="117" y="44" text-anchor="middle">ISO 9999 · produtos</text>
+    <rect class="z" x="2" y="70" width="230" height="40" rx="2"/><text x="117" y="94" text-anchor="middle">CIF · funções e atividades</text>
+    <path class="c1 fl" d="M232,40 C290,40 290,65 350,65 M232,90 C290,90 290,65 350,65"/>
+    <rect class="z" x="350" y="45" width="286" height="40" rx="2"/><text x="493" y="69" text-anchor="middle">Perfis de uso de cada produto</text>
   </svg>
 </div>`,
 
