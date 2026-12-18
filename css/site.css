@@ -204,7 +204,8 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .hero video.on{opacity:1}
 .hero-cr{position:absolute;right:12px;bottom:76px;color:#cfcfcf;transition:color .45s;z-index:2}
 .hero-cr:hover{color:#fff}
-#app.home .stage,#app.home .cap,#app.home #hint,#app.home .hold{display:none}
+#app.home .stage,#app.home .cap,#app.home .hold{display:none}
+#app.home #hint{visibility:hidden}
 @media (max-width:860px){.hero{position:fixed}.hero-cr{position:fixed;bottom:12px}}
 @media (prefers-reduced-motion:reduce){.hero video{transition:none}}
 
