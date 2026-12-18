@@ -29,10 +29,21 @@ function measure(){const W=app.clientWidth;if(small.matches){aw=Math.min(260,W-9
   app.style.setProperty("--ax",ax+"px");app.style.setProperty("--aw",aw+"px")}
 function paint(){const step=aw+8,W=app.clientWidth,k=kk<.02?0:kk,Rk=k?R/k:0,th=k?step/Rk*180/Math.PI:0;
   els.forEach((el,i)=>{const d=i-cur,x=ax+d*step,vis=k?Math.abs(d*th)<=80:(x<W+step&&x>-2*step);
-    el.style.transform=k?"translateX("+ax+"px) translateZ("+Rk+"px) rotateY("+(-d*th)+"deg) translateZ("+(-Rk)+"px)":"translateX("+x+"px)";
+    /* Deformação enquanto a fita anda (ideia de artemiilebedev.com): perto do centro a miniatura avança para o
+       observador e estica na vertical; nas pontas recua. Intensidade = curvatura atual (k). */
+    let wp="";if(k){const n=Math.max(-1,Math.min(1,d*step/(W*.5))),roll=Math.exp(-n*n*6),edge=n*n;wp=" translateZ("+((roll*.8-edge*.4)*k*aw*.32).toFixed(1)+"px) scaleY("+(1+roll*k*.15).toFixed(3)+")"}
+    el.style.transform=k?"translateX("+ax+"px) translateZ("+Rk+"px) rotateY("+(-d*th)+"deg) translateZ("+(-Rk)+"px)"+wp:"translateX("+x+"px)";
     el.style.opacity=vis?1:0;el.style.visibility=vis?"visible":"hidden"})}
 function mark(){els.forEach((el,i)=>{el.classList.toggle("on",i===pos);el.tabIndex=i===pos?0:-1;if(Math.abs(i-pos)<=6){const im=el.firstChild;if(!im.src&&im.dataset.src)im.src=im.dataset.src}});
-  const it=items[pos];if(it){$("capT").textContent=it.cap;$("capM").textContent=it.meta}}
+  const it=items[pos];if(it){rollCap($("capT"),it.cap,0);rollCap($("capM"),it.meta||"",.04)}}
+/* Legenda que rola: o texto antigo sobe e some pela máscara enquanto o novo sobe de baixo, um campo depois do outro */
+function rollCap(el,txt,delay){if(el.dataset.t===txt&&el.childElementCount)return;el.dataset.t=txt;el.classList.add("roll");
+  [...el.children].slice(0,-1).forEach(o=>o.remove());const old=el.firstElementChild,nw=document.createElement("span");nw.textContent=txt;
+  if(calm){el.textContent="";el.appendChild(nw);return}
+  nw.style.transitionDelay=delay+"s";nw.className="in";el.appendChild(nw);
+  if(old){old.className="out";old.style.transitionDelay=delay+"s"}
+  void nw.offsetWidth;requestAnimationFrame(()=>{nw.className="";if(old)old.classList.add("go")});
+  if(old)setTimeout(()=>{if(old.parentNode)old.remove()},800+delay*1000)}
 function frame(){raf=0;const now=performance.now();if(now<wake)measure();
   if(calm){cur=tgt;kk=0}else{const gap=tgt-cur;cur+=gap*.11;kk+=(Math.min(1,Math.abs(gap)*1.1)-kk)*.14;if(Math.abs(gap)<.0015)cur=tgt}
   const p=Math.max(0,Math.min(items.length-1,Math.round(cur)));if(p!==pos){pos=p;mark()}
