@@ -176,7 +176,8 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.pg-mid:focus-visible{
 .pg-side figcaption .credit:hover{color:var(--pink)}
 
 /* Painel no estilo "information" (Disciplina) */
-.panel.info{overflow:auto;min-height:0}
+.panel.info{overflow:auto;min-height:0;overflow-anchor:none;scroll-behavior:auto}
+.panel.info .p-top,.panel.info .p-nav nav{transition:none}
 .panel.info .p-top{position:sticky;top:0;z-index:2;background:var(--paper)}
 .panel.info.compact .p-bot{max-height:120px;padding-top:12px;padding-bottom:12px;opacity:1;border-top-color:var(--line)}
 .panel.info .extra{flex:none;overflow:visible;border-top:8px solid var(--bg);animation:none}
