@@ -55,17 +55,14 @@ const PAGINAS = {
    // esq = o que aparece no painel da esquerda quando ele estica; lado = coluna de fotos à direita
    esq:[
      [{t:"Formação", l:["Doutorado em Engenharia Industrial, Université Grenoble Alpes, França, 2016","Mestrado em Engenharia de Produção, UFPB, 2008","Graduação em Engenharia de Produção Mecânica, UFPB, 2006"]},
-      {t:"Atuação", l:["Diretor do Centro de Tecnologia da UFPB","Professor do Departamento de Engenharia de Produção desde 2009","Coordenador do LADEPI"]}],
+      {t:"Atuação", l:["Diretor do Centro de Tecnologia da UFPB","Professor do Departamento de Engenharia de Produção desde 2009"]}],
      [{t:"Currículo", l:[{t:"Lattes", href:"https://busca-cv-lattes.cnpq.br/curriculo/6113769693380237"},{t:"ORCID", href:"https://orcid.org/0000-0003-0017-541X"},{t:"Portal do docente (SIGAA)", href:"https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1630306"}]},
       {t:"Redes", l:[{t:"Instagram", href:SITE.instagram},{t:"LinkedIn", href:SITE.linkedin}]}]
    ],
    lado:{rotulo:"O professor", grade:true, fotos:[1,2,3,4,5].map(k=>({src:"img/professor-pop-"+k+".jpg", alt:k===1?"Retrato do professor Marcel de Gois Pinto":""}))},
    html:`
-    <h2>Marcel de Gois Pinto</h2>
-    <p>Engenheiro de Produção Mecânica pela UFPB (2006), mestre em Engenharia de Produção pela mesma instituição (2008) e doutor em Engenharia Industrial pela Universidade Grenoble Alpes, na França (2016).</p>
-    <p>Iniciou a carreira docente na Universidade Federal do Vale do São Francisco. Desde 2009 atua no Departamento de Engenharia de Produção do Centro de Tecnologia da UFPB, onde coordenou o curso de Engenharia de Produção Mecânica e criou o Laboratório de Desenvolvimento de Produtos e Inovação (LADEPI).</p>
-    <p>Pesquisa e extensão aplicadas ao desenvolvimento de produtos de Tecnologia Assistiva e de mobilidade urbana, com colaboração no PPGEPS na área de manufatura aditiva.</p>
-    <p>Foi Chefe do Departamento de Engenharia de Produção e é Diretor do Centro de Tecnologia da UFPB.</p>
+    <p>Prof. Marcel Gois foi docente na Universidade Federal do Vale do São Francisco. Desde 2009 atua no Departamento de Engenharia de Produção do Centro de Tecnologia da UFPB, onde coordenou o curso de Engenharia de Produção Mecânica e criou o Laboratório de Desenvolvimento de Produtos e Inovação (LADEPI). Foi Chefe do Departamento de Engenharia de Produção e é Diretor do Centro de Tecnologia da UFPB.</p>
+    <p>Pesquisa e faz extensão aplicadas ao desenvolvimento de produtos de Tecnologia Assistiva e de mobilidade urbana, com colaboração no PPGEPS na área de manufatura aditiva.</p>
     <h2>Interesses</h2>
     <ul class="rows"><li><span>01</span><span>Produtos assistivos para pessoas com deficiência</span><span></span></li><li><span>02</span><span>Produtos para a mobilidade urbana</span><span></span></li><li><span>03</span><span>Gestão baseada em indicadores</span><span></span></li></ul>`},
   livro: {titulo:"O livro",
@@ -106,7 +103,7 @@ const FRASES = {
   aulas: ["Onde as ideias ganham forma.","Todo produto começa por uma pessoa.","Da necessidade ao produto.","Projetar é decidir antes de fabricar."],
   aula: ["Um slide de cada vez.","Gire a fita, leia a aula.","Onde as ideias ganham forma."],
   disciplina: ["Do problema ao produto, etapa por etapa.","Aprender projetando.","Quatro etapas, um processo."],
-  professor: ["Engenharia a serviço das pessoas.","Ensinar a projetar para quem precisa.","Do laboratório para a rua."],
+  professor: ["Ensinar a projetar para quem precisa.","Engenharia a serviço das pessoas.","Do laboratório para a rua."],
   livro: ["Um modelo para conceber produtos assistivos.","Dez capítulos, quatro etapas."],
   videos: ["Cada aula em quatro partes.","A disciplina no seu tempo."],
   acervo: ["O que as turmas já construíram.","Projetos de estudantes desde 2009."]
