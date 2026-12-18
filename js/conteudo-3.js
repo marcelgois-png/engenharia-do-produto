@@ -37,7 +37,7 @@ Object.assign(CONTEUDO, {
 </div>`,
 
 /* 05.2 Modelo de concepção adotado */
-`<p>A disciplina usa um modelo feito para produtos assistivos: quatro etapas em funil, atravessadas por uma espiral de atividades e envolvidas por três princípios. Arraste para girar, veja de lado, em 3D ou em corte, e clique em qualquer parte: etapas, atividades, espiral, transições, princípios, entradas e saídas. Com as caixas de baixo você apaga ou traz de volta cada elemento, para montar o modelo aos poucos.</p>
+`<p>A disciplina usa um modelo feito para produtos assistivos: quatro etapas em funil, atravessadas por uma espiral de atividades e envolvidas por três princípios. Arraste para girar, use a roda do mouse para aproximar, veja de lado, em 3D ou em corte, e clique em qualquer parte: etapas, atividades, espiral, transições, princípios, entradas e saídas. Com as caixas de baixo você apaga ou traz de volta cada elemento, para montar o modelo aos poucos.</p>
 <div class="m3d" data-m3d></div>
 <p>O modelo tem quatro componentes. Clique em cada um.</p>
 <div data-abas>

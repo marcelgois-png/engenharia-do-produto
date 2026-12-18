@@ -66,7 +66,8 @@ const IO = [
   { n: "Saídas", t: "Saídas do processo", d: "Produtos que podem ser avaliados, selecionados, comprados e utilizados pelas pessoas." }
 ];
 const VIEWS = { lateral: { yaw: 0, pitch: 0, pk: 0 }, tres: { yaw: .5, pitch: .23, pk: 1 }, corte: { yaw: 1.22, pitch: .12, pk: .8 } };
-const BX = { x0: -7.5, x1: 103.5, y0: -19.5, y1: 24.5, z: 14.5 };
+/* casulo dos princípios: um cilindro no eixo do processo; TH = quanto os planos de transição passam do funil */
+const CZ = { x0: -7.5, x1: 103.5, r: 25.5 }, TH = 4.2, TDX = [-1.35, 0, 1.35];
 const IOX = [-18.5, -8.5, 104.5, 114.5];
 
 function hull(p) { /* cadeia monotônica */
@@ -78,8 +79,8 @@ function hull(p) { /* cadeia monotônica */
 }
 /* projeção: pk = 0 é vista plana (a figura do livro), pk = 1 é perspectiva */
 function mkP(c) {
-  const cw = Math.cos(c.yaw), sw = Math.sin(c.yaw), cp = Math.cos(c.pitch), sp = Math.sin(c.pitch);
-  const P = (x, y, z) => { const X = x - c.cx, Y = y - c.cy, x1 = X * cw + z * sw, z1 = -X * sw + z * cw, y2 = Y * cp - z1 * sp, z2 = Y * sp + z1 * cp, k = DP / (DP - c.pk * z2); return [W / 2 + c.ox + c.s * x1 * k, H / 2 + c.oy - c.s * y2 * k, z2]; };
+  const cw = Math.cos(c.yaw), sw = Math.sin(c.yaw), cp = Math.cos(c.pitch), sp = Math.sin(c.pitch), zm = c.zm || 1, px = c.px || 0, py = c.py || 0;
+  const P = (x, y, z) => { const X = x - c.cx, Y = y - c.cy, x1 = X * cw + z * sw, z1 = -X * sw + z * cw, y2 = Y * cp - z1 * sp, z2 = Y * sp + z1 * cp, k = DP / (DP - c.pk * z2); return [W / 2 + (c.ox + c.s * x1 * k) * zm + px, H / 2 + (c.oy - c.s * y2 * k) * zm + py, z2]; };
   P.cw = cw; P.sw = sw; P.cp = cp; P.sp = sp; return P;
 }
 /* enquadra o modelo inteiro (foco < 0) ou uma etapa na cena, para qualquer ângulo */
@@ -93,14 +94,16 @@ function box(pts, m, cap) {
 function fit(yaw, pitch, pk, foco) {
   const k = foco, cam = { yaw, pitch, pk, s: 1, ox: 0, oy: 0, cx: k < 0 ? 48 : k * LE + LE / 2, cy: 0 }, P = mkP(cam), ax = Math.abs(P.sw);
   const anel = (x, n, pts) => { const r = rad(x); for (let j = 0; j < n; j++) { const a = TAU * j / n; pts.push(P(x, r * Math.cos(a), r * Math.sin(a))); } };
+  const plano = (x, pts) => { const h = rad(x) + TH; for (const y of [-h, h]) for (const z of [-h, h]) pts.push(P(x, y, z)); };
   let r;
   if (k < 0) { /* de lado, o casulo inteiro; quase de frente, só os funis (o casulo passa a envolver a cena) */
     const t = sm((ax - .55) / .35), io = [P(IOX[0], 0, 0), P(IOX[3], 0, 0)], pa = io.slice(), pb = io.slice();
-    for (const x of [BX.x0, BX.x1]) for (const y of [BX.y0, BX.y1]) for (const z of [-BX.z, BX.z]) pa.push(P(x, y, z));
+    for (const x of [CZ.x0, CZ.x1]) for (let j = 0; j < 20; j++) { const a = TAU * j / 20; pa.push(P(x, CZ.r * Math.cos(a), CZ.r * Math.sin(a))); }
     for (let i = 0; i <= 4; i++) anel(i * LE, 12, pb);
+    for (let i = 1; i <= 3; i++) plano(i * LE, pb);
     const A = box(pa, [66, 52, 10, 10], 99), B = box(pb, [70, 60, 58, 30], 99);
     r = { s: A.s + (B.s - A.s) * t, ox: A.ox + (B.ox - A.ox) * t, oy: A.oy + (B.oy - A.oy) * t };
-  } else { const pts = []; for (const x of [k * LE, (k + 1) * LE]) { anel(x, 16, pts); pts.push(P(x, -(rad(x) + 4.6), 0)); }
+  } else { const pts = []; for (const x of [k * LE, (k + 1) * LE]) { anel(x, 16, pts); if (x > 0 && x < 4 * LE) plano(x, pts); else pts.push(P(x, -(rad(x) + TH), 0), P(x, rad(x) + TH, 0)); }
     r = box(pts, ax > .8 ? [215, 215, 66, 16] : [150, 196, 66, 18], 20); }
   cam.s = r.s; cam.ox = r.ox; cam.oy = r.oy; return cam;
 }
@@ -110,8 +113,8 @@ function init(root) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const st = { view: "lateral", foco: -1, sel: null, prog: calm ? 1 : 0, run: null, vis: { pr: true, e: [true, true, true, true], esp: true, tr: true, io: true } };
   const fa = [0, 0, 0, 0];
-  const c = fit(0, 0, 0, -1);
-  let tour = 0, intro = 0, tw = null, raf = 0, last = 0, pkGo = false, lastOrd = "";
+  const c = fit(0, 0, 0, -1); c.zm = 1; c.px = 0; c.py = 0;
+  let tour = 0, intro = 0, tw = null, raf = 0, last = 0, pkGo = false, lastOrd = "", zT = 1, zA = null;
 
   /* controles de cima */
   const bar = Hm("div", "m3d-bar", root);
@@ -129,20 +132,20 @@ function init(root) {
 
   /* cena */
   const wrap = Hm("div", "m3d-cena", root);
-  const svg = S("svg", { viewBox: "0 0 " + W + " " + H, role: "group", "aria-label": "Modelo de concepção de produtos assistivos, em três dimensões. Arraste para girar." }, wrap);
-  Hm("span", "m3d-dica", wrap, "Arraste para girar · clique em qualquer elemento");
+  const svg = S("svg", { viewBox: "0 0 " + W + " " + H, role: "group", "aria-label": "Modelo de concepção de produtos assistivos, em três dimensões. Arraste para girar e use a roda do mouse para aproximar." }, wrap);
+  Hm("span", "m3d-dica", wrap, "Arraste para girar · roda do mouse aproxima · clique em qualquer elemento");
   const hit = (g, lab, fn, semTab) => { if (!semTab) { g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", lab); } S("title", null, g).textContent = lab; const h = e => { tourOff(); fn(e); }; g.addEventListener("click", h); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h(e); } }); };
   /* casulo dos princípios */
-  const gCz = S("g", { class: "cz" }, svg), pCzH = S("path", { class: "cxh" }, gCz), pCz = S("path", { class: "cx" }, gCz);
-  hit(gCz, "Casulo dos princípios de concepção", () => { st.sel = { t: "c" }; info({ t: "Princípios de concepção", x: "Os três princípios envolvem o processo inteiro como um casulo: valem para todas as etapas e servem de critério nas avaliações entre elas. Clique em cada princípio no alto do modelo.", bs: PR.map((p, i) => ({ t: "Princípio " + (i + 1), f: () => selPr(i) })) }); marca(); });
-  /* sombra dos funis no chão do casulo */
+  const gCz = S("g", { class: "cz" }, svg), pCzF = S("path", { class: "czf" }, gCz), pCzH = S("path", { class: "cxh" }, gCz), pCz = S("path", { class: "cx" }, gCz);
+  hit(gCz, "Casulo dos princípios de concepção, em forma de cilindro", () => { st.sel = { t: "c" }; info({ t: "Princípios de concepção", x: "Os três princípios envolvem o processo inteiro como um casulo: valem para todas as etapas e servem de critério nas avaliações entre elas. Clique em cada princípio no alto do modelo.", bs: PR.map((p, i) => ({ t: "Princípio " + (i + 1), f: () => selPr(i) })) }); marca(); });
+  /* sombra dos funis no fundo do casulo */
   const gSh = S("g", { class: "shs" }, svg), pSh = ET.map(e => { const p = S("path", { class: "sh" }, gSh); p.style.setProperty("--sc", e.c); return p; });
   /* entradas e saídas */
   const gIO = IO.map((o, i) => { const g = S("g", { class: "io" }, svg); S("rect", { class: "hh" }, g); S("path", { class: "ln" }, g); S("path", { class: "pt" }, g); S("text", { class: "halo", "text-anchor": i ? "start" : "end" }, g).textContent = o.n; hit(g, o.t, () => { st.sel = { t: "io", k: i }; info({ t: o.t, x: o.d }); marca(); }); return g; });
   /* transições */
-  const gT = [0, 1, 2].map(i => { const g = S("g", { class: "gt" }, svg); const o = { g, h: S("path", { class: "hh" }, g), p: [S("path", { class: "pl" }, g), S("path", { class: "pl" }, g), S("path", { class: "pl" }, g)] }; hit(g, "Atividades de transição entre " + ET[i].n + " e " + ET[i + 1].n, () => { st.sel = { t: "t", k: i }; info({ t: "Transição · " + ET[i].n + " e " + ET[i + 1].n, x: "Marco de controle entre as duas etapas. As três primeiras atividades são da equipe que termina; as duas últimas, da equipe que começa. As equipes se encontram nas atividades 2, 3 e 4, e as espirais das duas etapas se sobrepõem aqui.", l: TRL, bs: [{ t: "‹ " + ET[i].n, f: () => selEtapa(i) }, { t: ET[i + 1].n + " ›", f: () => selEtapa(i + 1) }] }); marca(); }); return o; });
+  const gT = [0, 1, 2].map(i => { const g = S("g", { class: "gt" }, svg); const o = { g, p: [S("path", { class: "pl" }, g), S("path", { class: "pl" }, g), S("path", { class: "pl" }, g)], c: S("path", { class: "sc" }, g), h: S("path", { class: "gh" }, g) }; hit(g, "Atividades de transição entre " + ET[i].n + " e " + ET[i + 1].n, () => { st.sel = { t: "t", k: i }; info({ t: "Transição · " + ET[i].n + " e " + ET[i + 1].n, x: "Marco de controle entre as duas etapas: três planos que cortam o processo inteiro. As três primeiras atividades são da equipe que termina; as duas últimas, da equipe que começa. As equipes se encontram nas atividades 2, 3 e 4, e as espirais das duas etapas se sobrepõem aqui.", l: TRL, bs: [{ t: "‹ " + ET[i].n, f: () => selEtapa(i) }, { t: ET[i + 1].n + " ›", f: () => selEtapa(i + 1) }] }); marca(); }); return o; });
   /* etapas */
-  const gEs = S("g", null, svg);
+  const gEs = S("g", null, svg); gT.forEach(o => gEs.appendChild(o.g));
   const gE = ET.map((e, k) => {
     const g = S("g", { class: "st" }, gEs); g.style.setProperty("--sc", e.c);
     const o = { g, at: [], rc: [], sb: [], sf: [] };
@@ -217,10 +220,10 @@ function init(root) {
   function alvo() {
     const v = VIEWS[st.view] || c; let yaw = v.yaw, pitch = v.pitch, pk = v.pk;
     if (st.view === "corte" && st.foco >= 0) { yaw = Math.PI / 2; pitch = 0; pk = .55; }
-    return fit(yaw, pitch, pk, st.foco);
+    return Object.assign(fit(yaw, pitch, pk, st.foco), { zm: 1, px: 0, py: 0 });
   }
   function vai(dur, extra) {
-    const a = Object.assign({}, c), b = alvo();
+    const a = Object.assign({}, c), b = alvo(); zT = 1; zA = null;
     if (calm || !dur) { Object.assign(c, b); if (extra) extra(1); tw = null; req(); return; }
     tw = { t0: performance.now(), dur, a, b, extra }; req();
   }
@@ -233,11 +236,15 @@ function init(root) {
     vai(dur, extra);
   }
   function req() { if (!raf) raf = requestAnimationFrame(frame); }
+  function refit() { const t = fit(c.yaw, c.pitch, c.pk, st.foco); c.s = t.s; c.ox = t.ox; c.oy = t.oy; c.cx = t.cx; c.cy = t.cy; }
   function frame(now) {
     raf = 0; let more = false; const dt = last ? Math.min(60, now - last) : 16; last = now;
     if (tw) { const u = clamp((now - tw.t0) / tw.dur, 0, 1), e = ease(u); for (const k in tw.b) c[k] = tw.a[k] + (tw.b[k] - tw.a[k]) * e; if (tw.extra) tw.extra(e); if (u < 1) more = true; else tw = null; }
     if (pkGo) { if (c.pk < 1) { c.pk = Math.min(1, c.pk + dt / 380); more = true; } else if (!dn) pkGo = false; }
-    if ((dn && moved) || pkGo) { const t = fit(c.yaw, c.pitch, c.pk, st.foco); c.s = t.s; c.ox = t.ox; c.oy = t.oy; c.cx = t.cx; c.cy = t.cy; }
+    if ((dn && moved) || pkGo) refit();
+    /* aproximação pedida pela roda do mouse: desliza até o alvo, com o ponto sob o cursor parado */
+    if (!(tw && "zm" in tw.b) && Math.abs(zT - c.zm) > 1e-4) { const z0 = c.zm, z1 = Math.abs(zT - z0) < .004 ? zT : z0 + (zT - z0) * (1 - Math.exp(-dt / 80)), a = zA || [W / 2, H / 2], mx = W / 2 * (z1 - 1), my = H / 2 * (z1 - 1);
+      c.px = clamp(a[0] - W / 2 - (a[0] - W / 2 - c.px) * z1 / z0, -mx, mx); c.py = clamp(a[1] - H / 2 - (a[1] - H / 2 - c.py) * z1 / z0, -my, my); c.zm = z1; more = true; }
     if (intro) { const u = clamp((now - intro) / 2600, 0, 1); st.prog = ease(u); if (u < 1) more = true; else intro = 0; }
     if (tour) {
       if (!root.isConnected || !svg.getClientRects().length) tourOff();
@@ -253,10 +260,10 @@ function init(root) {
     const P = mkP(c), cw = P.cw, sw = P.sw, cp = P.cp, sp = P.sp;
     const zax = x => (-c.cy) * sp + (-(x - c.cx) * sw) * cp;
     const axial = Math.abs(sw) > .8, F = Math.max(fa[0], fa[1], fa[2], fa[3]); svg.classList.toggle("axial", axial); svg.classList.toggle("afoco", axial && st.foco >= 0);
-    /* casulo */
-    { const B = BX, v = []; for (const x of [B.x0, B.x1]) for (const y of [B.y0, B.y1]) for (const z of [-B.z, B.z]) v.push(P(x, y, z));
-      const ed = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]]; let d = "";
-      for (const [a, b] of ed) d += "M" + f(v[a][0]) + "," + f(v[a][1]) + "L" + f(v[b][0]) + "," + f(v[b][1]); pCz.setAttribute("d", d); pCzH.setAttribute("d", d); }
+    /* casulo: cilindro no eixo do processo (de lado, vira o retângulo da figura do livro) */
+    { const N = 56, r0 = [], r1 = []; for (let j = 0; j <= N; j++) { const an = TAU * j / N, y = CZ.r * Math.cos(an), z = CZ.r * Math.sin(an); r0.push(P(CZ.x0, y, z)); r1.push(P(CZ.x1, y, z)); }
+      const ln = r => "M" + r.map(p => f(p[0]) + "," + f(p[1])).join("L"), dH = ln(hull(r0.concat(r1))) + "Z", d = dH + ln(r0) + ln(r1);
+      pCz.setAttribute("d", d); pCzH.setAttribute("d", d); pCzF.setAttribute("d", dH); gSh.style.opacity = clamp(c.pk * 1.5 - .25, 0, 1).toFixed(2); }
     /* entradas e saídas */
     gIO.forEach((g, i) => { const a = P(IOX[i * 2], 0, 0), b = P(IOX[i * 2 + 1], 0, 0), t = P(i ? IOX[3] + 1.6 : IOX[0] - 1.6, 0, 0), dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
       g.children[1].setAttribute("d", "M" + f(a[0]) + "," + f(a[1]) + "L" + f(b[0]) + "," + f(b[1]));
@@ -264,8 +271,8 @@ function init(root) {
       const tx = g.children[3]; tx.setAttribute("x", f(t[0])); tx.style.opacity = (i ? t[0] > W - 34 : t[0] < 46) ? 0 : 1; tx.setAttribute("y", f(t[1] + 4));
       const x0 = Math.min(a[0], t[0]) - (i ? 4 : 62), x1 = Math.max(b[0], t[0]) + (i ? 50 : 4), yy = Math.min(a[1], b[1], t[1]) - 14, y1 = Math.max(a[1], b[1], t[1]) + 14; const r = g.children[0]; r.setAttribute("x", f(x0)); r.setAttribute("y", f(yy)); r.setAttribute("width", f(x1 - x0)); r.setAttribute("height", f(y1 - yy)); });
     /* etapas, da mais distante para a mais próxima */
-    const ord = [0, 1, 2, 3].sort((a, b) => zax(a * LE + LE / 2) - zax(b * LE + LE / 2)), key = ord.join("");
-    if (key !== lastOrd) { lastOrd = key; ord.forEach(k => gEs.appendChild(gE[k].g)); }
+    const ord = gE.map((o, k) => [zax(k * LE + LE / 2), o.g, "e" + k]).concat(gT.map((o, i) => [zax((i + 1) * LE) + 1e-3, o.g, "t" + i])).sort((a, b) => a[0] - b[0]), key = ord.map(o => o[2]).join("");
+    if (key !== lastOrd) { lastOrd = key; ord.forEach(o => gEs.appendChild(o[1])); }
     gE.forEach((o, k) => {
       const xa = k * LE + GAP, xb = (k + 1) * LE - GAP, ra = rad(xa), rb = rad(xb), NR = 5, NG = 44, fk = fa[k], sel = st.sel;
       /* anéis e contorno */
@@ -305,15 +312,21 @@ function init(root) {
       { let hx0 = 1e9, hx1 = -1e9, hy0 = 1e9; for (const p of hu) { hx0 = Math.min(hx0, p[0]); hx1 = Math.max(hx1, p[0]); hy0 = Math.min(hy0, p[1]); }
         const nx = (hx0 + hx1) / 2, ny = Math.max(56, hy0 - 9);
         o.nm.setAttribute("x", f(cen[0] + (nx - cen[0]) * fk)); o.nm.setAttribute("y", f(cen[1] + 4.5 + (ny - cen[1] - 4.5) * fk)); }
-      /* sombra no chão */
-      { const q = [P(xa, BX.y0, -ra), P(xb, BX.y0, -rb), P(xb, BX.y0, rb), P(xa, BX.y0, ra)]; pSh[k].setAttribute("d", "M" + q.map(p => f(p[0]) + "," + f(p[1])).join("L") + "Z"); }
+      /* sombra no fundo curvo do casulo */
+      { const q = [], M = 6, yb = z => -Math.sqrt(Math.max(0, CZ.r * CZ.r - z * z));
+        for (let i = 0; i <= M; i++) { const x = xa + (xb - xa) * i / M, r = rad(x); q.push(P(x, yb(r), r)); }
+        for (let i = 1; i < M; i++) { const z = rb * (1 - 2 * i / M); q.push(P(xb, yb(z), z)); }
+        for (let i = M; i >= 0; i--) { const x = xa + (xb - xa) * i / M, r = rad(x); q.push(P(x, yb(r), -r)); }
+        for (let i = 1; i < M; i++) { const z = -ra * (1 - 2 * i / M); q.push(P(xa, yb(z), z)); }
+        pSh[k].setAttribute("d", "M" + q.map(p => f(p[0]) + "," + f(p[1])).join("L") + "Z"); }
     });
-    /* transições: três lâminas em cada passagem */
-    gT.forEach((o, i) => { const xb = (i + 1) * LE, r = rad(xb), y1 = -r * .45, y0 = -(r + 4.2), w = r * .55; let mnx = 1e9, mny = 1e9, mxx = -1e9, mxy = -1e9;
-      [-1.35, 0, 1.35].forEach((dx, n) => { const q = [P(xb + dx, y0, -w), P(xb + dx, y0, w), P(xb + dx, y1, w), P(xb + dx, y1, -w)]; o.p[n].setAttribute("d", "M" + q.map(p => f(p[0]) + "," + f(p[1])).join("L") + "Z"); q.forEach(p => { mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); mny = Math.min(mny, p[1]); mxy = Math.max(mxy, p[1]); }); });
-      o.h.setAttribute("d", "M" + f(mnx - 7) + "," + f(mny - 5) + "H" + f(mxx + 7) + "V" + f(mxy + 7) + "H" + f(mnx - 7) + "Z"); });
+    /* transições: três planos iguais em cada passagem, que cortam o funil inteiro */
+    gT.forEach((o, i) => { const xb = (i + 1) * LE, h = rad(xb) + TH, NC = 40; let dO = "", dC = "";
+      TDX.forEach((dx, n) => { const x = xb + dx, q = [P(x, -h, -h), P(x, -h, h), P(x, h, h), P(x, h, -h)], d = "M" + q.map(p => f(p[0]) + "," + f(p[1])).join("L") + "Z"; o.p[n].setAttribute("d", d); dO += d;
+        const r = rad(x); for (let j = 0; j <= NC; j++) { const an = TAU * j / NC, p = P(x, r * Math.cos(an), r * Math.sin(an)); dC += (j ? "L" : "M") + f(p[0]) + "," + f(p[1]); } });
+      o.h.setAttribute("d", dO); o.c.setAttribute("d", dC); });
     /* princípios: afastados entre si quando a vista os aproxima; presos no alto com foco ou em corte */
-    { const q = PR.map(p => P(p.x, BX.y1 - 5.2, 0)), xs = q.map(p => p[0]), mid = (xs[0] + xs[1] + xs[2]) / 3, MG = 204, pin = Math.max(F, sm((Math.abs(sw) - .55) / .35)); const g = Math.min(Math.abs(xs[1] - xs[0]), Math.abs(xs[2] - xs[1]));
+    { const q = PR.map(p => P(p.x, CZ.r - 3.4, 0)), xs = q.map(p => p[0]), mid = (xs[0] + xs[1] + xs[2]) / 3, MG = 204, pin = Math.max(F, sm((Math.abs(sw) - .55) / .35), sm((c.zm - 1.04) / .4)); const g = Math.min(Math.abs(xs[1] - xs[0]), Math.abs(xs[2] - xs[1]));
       if (g < MG) { if (g < 1) { xs[0] = mid - MG; xs[1] = mid; xs[2] = mid + MG; } else { const k = MG / g; for (let i = 0; i < 3; i++) xs[i] = mid + (xs[i] - mid) * k; } }
       const lo = Math.min(xs[0], xs[1], xs[2]), hi = Math.max(xs[0], xs[1], xs[2]), sh = lo < 102 ? 102 - lo : hi > W - 102 ? W - 102 - hi : 0;
       gP.forEach((gp, i) => { const x = xs[i] + sh, y = Math.max(20, q[i][1]), px = W * (.17 + .33 * i); gp.setAttribute("transform", "translate(" + f(x + (px - x) * pin) + "," + f(y + (20 - y) * pin) + ")"); }); }
@@ -329,6 +342,23 @@ function init(root) {
   addEventListener("pointerup", solta); addEventListener("pointercancel", solta);
   svg.addEventListener("click", e => { if (moved) { e.stopPropagation(); e.preventDefault(); } }, true);
   svg.addEventListener("dblclick", () => { st.view = "tres"; vai(900); marca(); });
+
+  /* roda do mouse: aproxima e afasta em torno do cursor; com Shift (ou rolagem lateral), gira.
+     Se a página já vinha rolando, ou se o modelo já está inteiro e o pedido é afastar, a rolagem fica com a página. */
+  let wOut = 0, wIn = 0;
+  addEventListener("wheel", e => { if (!svg.contains(e.target)) wOut = performance.now(); }, { capture: true, passive: true });
+  svg.addEventListener("wheel", e => {
+    const now = performance.now(), un = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1, lat = Math.abs(e.deltaX) > Math.abs(e.deltaY), d = (lat ? e.deltaX : e.deltaY) * un, gira = lat || e.shiftKey;
+    if (!d) return;
+    if (!e.ctrlKey && now - wOut < 380) { wOut = now; return; }
+    const fim = !gira && d > 0 && zT <= 1.001;
+    if (fim && !e.ctrlKey && now - wIn > 320) { wOut = now; return; }
+    e.preventDefault(); e.stopPropagation(); wIn = now; if (fim) return;
+    tourOff(); if (tw && "zm" in tw.b) { delete tw.b.zm; delete tw.b.px; delete tw.b.py; zT = c.zm; }
+    if (gira) { tw = null; if (st.view) { st.view = ""; marca(); } if (!tour) st.run = null; pkGo = true; c.yaw = clamp(c.yaw + clamp(d, -160, 160) * .0022, -Math.PI / 2, Math.PI / 2); refit(); req(); return; }
+    const m = svg.getScreenCTM(); if (m) { const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); zA = [clamp(q.x, 0, W), clamp(q.y, 0, H)]; }
+    zT = clamp(zT * Math.exp(-clamp(d, -240, 240) * (e.ctrlKey ? .012 : .0017)), 1, 6); req();
+  }, { passive: false });
 
   /* entrada: da figura clássica para o 3D, com a espiral se desenhando */
   geral(); marca(); draw();
