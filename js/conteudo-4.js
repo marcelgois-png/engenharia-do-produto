@@ -5,7 +5,7 @@ Object.assign(CONTEUDO, {
 "07": [
 /* 08.1 Pesquisa de produtos concorrentes */
 `<p>Analisar os produtos que já existem serve para encontrar as interseções entre o que o mercado oferece e as plataformas propostas pela equipe. O que os concorrentes ensinam, tanto no que acertam quanto no que erram, entra direto no projeto.</p>
-<p>A pesquisa seleciona produtos e registra tudo o que for possível sobre eles: diagramas, patentes, manuais, fotos. Alguns produtos podem ser comprados e desmontados, a engenharia reversa. No estudo de caso, um produto só entrava na lista se trouxesse alguma novidade em relação aos já escolhidos.</p>
+<p>A pesquisa seleciona produtos e registra tudo o que for possível sobre eles: diagramas, patentes, manuais, fotos. Alguns produtos podem ser comprados e desmontados, a engenharia reversa.</p>
 <table class="ar-tabela">
   <thead><tr><th>Onde procurar</th><th class="c-b">Fonte</th><th class="c-s">O que oferece</th></tr></thead>
   <tbody>
@@ -14,10 +14,16 @@ Object.assign(CONTEUDO, {
     <tr><th>Mercado</th><td>Lojas, fabricantes, manuais de uso</td><td>Preços, variações e o que o usuário realmente encontra</td></tr>
   </tbody>
 </table>
-<p>Uma patente é um título temporário de propriedade sobre uma invenção ou um modelo de utilidade, dado pelo Estado. Ela mostra soluções técnicas detalhadas e avisa o que não pode ser copiado. Veja a aula <a href="#aula-01b">02 Inovação</a> para prazos e requisitos.</p>`,
+<p>Uma patente é um título temporário de propriedade sobre uma invenção ou um modelo de utilidade, dado pelo Estado. Ela mostra soluções técnicas detalhadas e avisa o que não pode ser copiado. Veja a aula <a href="#aula-01b">02 Inovação</a> para prazos e requisitos.</p>
+<!--caso:Como os produtos entraram na lista|Dispositivos de auxílio à marcha-->
+<p>No estudo de caso, a pesquisa usou as bases de dados de produtos assistivos, que organizam os produtos pela ISO 9999.</p>
+<p>Um produto só entrava na lista se trouxesse alguma novidade em relação aos já escolhidos. Assim a lista cresce em variedade de soluções, e não em número de produtos parecidos.</p>
+<!--/caso-->`,
 
 /* 08.2 Organização dos produtos selecionados */
-`<p>Os produtos selecionados são organizados por critérios definidos pelo projeto. No estudo de caso, o critério foi a própria ISO 9999. Foram reunidos 200 dispositivos de auxílio à marcha e acessórios.</p>
+`<p>Os produtos selecionados são organizados por critérios definidos pelo projeto, de modo que as semelhanças e as lacunas fiquem à vista.</p>
+<!--caso:200 produtos organizados pela ISO 9999|Dispositivos de auxílio à marcha-->
+<p>No estudo de caso, o critério foi a própria ISO 9999. Foram reunidos 200 dispositivos de auxílio à marcha e acessórios.</p>
 <div class="ar-hbar">
   <div class="r"><span>Acessórios</span><i style="width:100%"></i><b>127</b></div>
   <div class="r"><span>Manipulados por 1 braço</span><i style="width:37%"></i><b>47</b></div>
@@ -29,7 +35,8 @@ Object.assign(CONTEUDO, {
   <div class="r sub"><span>Andadores</span><i style="width:4.7%"></i><b>6</b></div>
   <div class="r sub"><span>Mesas de marcha</span><i style="width:2.4%"></i><b>3</b></div>
 </div>
-<p>O número de acessórios chama a atenção: os usuários completam o produto com o que ele não oferece. Cada tipo de acessório é uma pista de função que falta.</p>`,
+<p>O número de acessórios chama a atenção: os usuários completam o produto com o que ele não oferece. Cada tipo de acessório é uma pista de função que falta.</p>
+<!--/caso-->`,
 
 /* 08.3 Decomposição estrutural */
 `<p>A decomposição estrutural revela como os produtos são construídos: arquiteturas, inovações e soluções. Ela tem três passos. Clique em cada um.</p>
@@ -41,7 +48,8 @@ Object.assign(CONTEUDO, {
   </div>
   <p class="ar-out" aria-live="polite"></p>
 </div>
-<p>Exemplo: uma bengala com assento, decomposta e com as interações entre os elementos.</p>
+<!--caso:Da bengala com assento à estrutura genérica|Dispositivos de auxílio à marcha-->
+<p>Uma bengala com assento, decomposta e com as interações entre os elementos.</p>
 <table class="ar-tabela ar-dsm">
   <thead><tr><th></th><th class="c-b">Punho</th><th class="c-b">Assento</th><th class="c-m">Estrutura</th><th class="c-m">Ajuste de altura</th><th class="c-s">Ponteira</th></tr></thead>
   <tbody>
@@ -67,7 +75,8 @@ Object.assign(CONTEUDO, {
     <li class="l1"><span>4 · Elementos adicionais</span><ul><li class="l3"><span>Iluminação e segurança</span></li><li class="l3"><span>Carregar objetos</span></li><li class="l3"><span>Guardar o produto</span></li></ul></li>
   </ul></li></ul>
   <p class="ar-out" aria-live="polite"></p>
-</div>`,
+</div>
+<!--/caso-->`,
 
 /* 08.4 Análise dos produtos selecionados */
 `<p>Com tudo organizado, a equipe analisa o conjunto dos produtos, não cada um isolado. Quatro critérios guiam a análise. Clique em cada um.</p>
@@ -80,7 +89,18 @@ Object.assign(CONTEUDO, {
   </div>
   <p class="ar-out" aria-live="polite"></p>
 </div>
-<p>No estudo de caso, uma das análises cruzou os produtos com os tipos de personalização disponíveis. Quase toda a oferta personalizava o conforto, quase sempre pelo ajuste de altura. Estilo e função eram raros, e é aí que surgem as oportunidades.</p>
+<!--caso:A personalização que o mercado oferece|Dispositivos de auxílio à marcha-->
+<p>No estudo de caso, uma das análises cruzou os produtos com os tipos de personalização disponíveis.</p>
+<table class="ar-tabela">
+  <thead><tr><th>Tipo de personalização</th><th class="c-b">O que a oferta mostrava</th></tr></thead>
+  <tbody>
+    <tr><th>Conforto</th><td>Quase toda a oferta, quase sempre pelo ajuste de altura</td></tr>
+    <tr><th>Estilo</th><td>Raro</td></tr>
+    <tr><th>Função</th><td>Raro</td></tr>
+  </tbody>
+</table>
+<p>É onde a oferta é rara que surgem as oportunidades.</p>
+<!--/caso-->
 <p>As saídas da atividade são duas: melhorias possíveis para os produtos atuais e uma análise da arquitetura e da personalização que alimenta a etapa de definição.</p>`
 ],
 
@@ -100,7 +120,19 @@ Object.assign(CONTEUDO, {
 </div>
 <p><b>Ambiente e modificações</b> são os elementos naturais ou construídos que afetam o uso do produto:</p>
 <ul class="ar-chips"><li>Mudanças ao longo do tempo</li><li>Clima e poluição</li><li>Eventos naturais</li><li>Flora e fauna</li><li>Geografia física</li><li>Luz, som e vibração</li><li>População local</li></ul>
-<p>Para um projeto em João Pessoa, por exemplo: calor e umidade, chuva concentrada entre abril e julho, maresia perto da orla, calçadas irregulares e ladeiras entre a cidade alta e a cidade baixa.</p>`,
+<!--caso:O ambiente de um projeto em João Pessoa|Exemplo local-->
+<p>Como o ambiente entraria num projeto feito para João Pessoa? Cada elemento vira uma pergunta para o produto.</p>
+<table class="ar-tabela">
+  <thead><tr><th>No ambiente</th><th class="c-b">O que perguntar ao produto</th></tr></thead>
+  <tbody>
+    <tr><th>Calor e umidade</th><td>As partes que tocam o corpo esquentam, escorregam com o suor?</td></tr>
+    <tr><th>Chuva concentrada entre abril e julho</th><td>O produto mantém a aderência em piso molhado? Pode molhar?</td></tr>
+    <tr><th>Maresia perto da orla</th><td>Os materiais e os acabamentos resistem à corrosão?</td></tr>
+    <tr><th>Calçadas irregulares</th><td>O contato com o solo passa por buracos, desníveis e pisos soltos?</td></tr>
+    <tr><th>Ladeiras entre a cidade alta e a cidade baixa</th><td>Quanto esforço a subida pede, e como o produto se comporta na descida?</td></tr>
+  </tbody>
+</table>
+<!--/caso-->`,
 
 /* 09.2 Produtos e tecnologia */
 `<p><b>Produtos e tecnologia</b> são os objetos, naturais ou fabricados, que a pessoa encontra no seu ambiente imediato e com os quais o produto assistivo vai conviver:</p>
@@ -128,7 +160,10 @@ Object.assign(CONTEUDO, {
 /* 09.4 Serviços e políticas */
 `<p><b>Serviços e políticas</b> mostram o lugar da pessoa com deficiência nas políticas públicas feitas por ela e para ela:</p>
 <ul class="ar-chips"><li>Arquitetura e habitação</li><li>Associações e ajuda mútua</li><li>Comunicação e mídia</li><li>Economia, educação e emprego</li><li>Espaços ao ar livre</li><li>Apoio à vida na cidade</li><li>Saúde</li></ul>
-<p>No estudo de caso, a equipe olhou para Grenoble, na França, e para os serviços de acessibilidade da prefeitura. No Brasil, vale saber como o produto chega pelo SUS (concessão de órteses, próteses e meios auxiliares de locomoção), que associações atuam na cidade e que programas de crédito e de isenção existem para tecnologia assistiva.</p>
+<!--caso:Grenoble e os serviços de acessibilidade|Dispositivos de auxílio à marcha-->
+<p>No estudo de caso, o contexto analisado foi o de Grenoble, na França, cidade onde o trabalho foi feito: o ambiente de uso dos dispositivos de auxílio à marcha e os serviços de acessibilidade mantidos pela prefeitura.</p>
+<!--/caso-->
+<p>No Brasil, vale saber como o produto chega pelo SUS (concessão de órteses, próteses e meios auxiliares de locomoção), que associações atuam na cidade e que programas de crédito e de isenção existem para tecnologia assistiva.</p>
 <p>As saídas da atividade são os aspectos tangíveis e intangíveis do contexto, que entram como requisitos na etapa de definição.</p>`
 ],
 
@@ -164,6 +199,7 @@ Object.assign(CONTEUDO, {
   <div><span>A</span><h5>Da condição do usuário</h5><p>O produto muda a situação da pessoa: ela passa a andar, alcançar, enxergar, comunicar.</p></div>
   <div><span>B</span><h5>De energia ou informação</h5><p>O produto converte energia ou informação: um motor que empurra, um sensor que avisa.</p></div>
 </div>
+<!--caso:Funções de transformação|Dispositivos de auxílio à marcha-->
 <p>No caso dos auxílios de marcha, a transformação é da condição do usuário:</p>
 <table class="ar-tabela">
   <thead><tr><th>Função</th><th class="c-b">Como o produto entrega</th></tr></thead>
@@ -172,7 +208,8 @@ Object.assign(CONTEUDO, {
     <tr><th>Andar com equilíbrio em lugares diferentes</th><td>Base de apoio maior que a dos pés</td></tr>
     <tr><th>Reduzir a carga nas pernas</th><td>Descarga de peso pelos braços</td></tr>
   </tbody>
-</table>`,
+</table>
+<!--/caso-->`,
 
 /* 10.3 Funções adicionais */
 `<p>As funções adicionais dão suporte à transformação. Elas aparecem na interação com o usuário e nas entradas de energia ou de informação. Clique em cada tipo.</p>
@@ -185,13 +222,19 @@ Object.assign(CONTEUDO, {
   </div>
   <p class="ar-out" aria-live="polite"></p>
 </div>
-<p>Nos auxílios de marcha, as funções adicionais são a empunhadura adequada, a aderência ao solo, o controle do dispositivo com retorno de informação ao usuário e a possibilidade de estender os braços com conforto.</p>
+<!--caso:Funções adicionais|Dispositivos de auxílio à marcha-->
+<p>Nos auxílios de marcha, as funções adicionais são quatro:</p>
+<ul class="ar-chips"><li>Empunhadura adequada</li><li>Aderência ao solo</li><li>Controle do dispositivo, com retorno de informação ao usuário</li><li>Possibilidade de estender os braços com conforto</li></ul>
+<!--/caso-->
 <p>As funções adicionais ligam a parte técnica à pessoa. Do lado de dentro estão os mecanismos internos; do lado de fora, os dispositivos de informação e de controle, que precisam respeitar as capacidades sensoriais, cognitivas e motoras de quem usa. É a ponte para a próxima aula, sobre as funções de interação.</p>`,
 
 /* 10.4 Funções estruturais */
 `<p>As funções estruturais garantem a estabilidade e a solidez do produto. São o recipiente das funções de transformação e das adicionais, e também influenciam a interação, pela estética e pela ergonomia.</p>
 <ul class="ar-chips"><li>Chassi</li><li>Caixa ou moldura</li><li>Qualquer arranjo que organize as outras funções</li></ul>
-<p>Nos auxílios de marcha, as funções estruturais são a própria estrutura (haste ou quadro) e o ajuste de altura. Como vimos na matriz de plataformas, é na estrutura que se decide o que pode ser compartilhado entre bengalas, muletas e andadores.</p>
+<!--caso:Funções estruturais|Dispositivos de auxílio à marcha-->
+<p>Nos auxílios de marcha, as funções estruturais são a própria estrutura (haste ou quadro) e o ajuste de altura.</p>
+<p>Como mostrou a matriz de plataformas da aula 06, é na estrutura que se decide o que pode ser compartilhado entre bengalas, muletas e andadores.</p>
+<!--/caso-->
 <p>Ao final da modelagem funcional, a equipe tem o modelo técnico completo: as três camadas de funções, com o que cada uma precisa entregar. É a base para as funções de interação e para gerar alternativas.</p>`
 ]
 });

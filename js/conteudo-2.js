@@ -233,7 +233,15 @@ Object.assign(CONTEUDO, {
 "03": [
 /* 04.1 Um projeto e sua equipe de execução */
 `<p>Projeto é um esforço temporário para criar um produto, serviço ou resultado único. Tem começo e fim definidos e termina quando os objetivos são atingidos, ou quando se percebe que não serão, ou que já não fazem sentido (PMI, PMBOK).</p>
-<p>Para treinar, a turma planeja junta um exemplo fora da engenharia: um festival de música de três dias, com vários estilos, que valorize a produção cultural local e se espalhe por vários pontos de João Pessoa.</p>
+<!--caso:Um festival de música em João Pessoa|Projeto em equipe-->
+<p>Para treinar, a turma planeja junta um projeto fora da engenharia: um festival de música de três dias, com vários estilos, que valorize a produção cultural local e se espalhe por vários pontos de João Pessoa.</p>
+<p>O festival acompanha a aula inteira. Guarde três perguntas para responder ao longo deste tópico:</p>
+<ol class="ar-rank">
+  <li><span>01</span>De que demanda nasce o festival: mercado, oportunidade, cliente, tecnologia ou lei?</li>
+  <li><span>02</span>Quem são as partes interessadas, a favor e contra?</li>
+  <li><span>03</span>Que estrutura de equipe faz sentido para organizar o evento?</li>
+</ol>
+<!--/caso-->
 <p>Projetos nascem de demandas. Clique em cada origem.</p>
 <div data-abas>
   <div class="ar-abas">
@@ -291,7 +299,9 @@ Object.assign(CONTEUDO, {
 
 /* 04.3 Iniciação e planejamento */
 `<p>Na <b>iniciação</b>, a equipe escreve o termo de abertura do projeto. A aprovação vem de fora da equipe, junto com o financiamento e a indicação do gerente.</p>
-<p>O <b>planejamento</b> começa pela Estrutura Analítica do Projeto (EAP, ou WBS em inglês): a divisão das entregas e do trabalho em partes menores, mais fáceis de gerenciar. Veja a EAP do festival e destaque cada nível.</p>
+<p>O <b>planejamento</b> começa pela Estrutura Analítica do Projeto (EAP, ou WBS em inglês): a divisão das entregas e do trabalho em partes menores, mais fáceis de gerenciar. Ela desce em três níveis: entregas, que são resultados que podem ser avaliados; pacotes de trabalho, que são conjuntos de atividades; e atividades, escritas com verbo e substantivo.</p>
+<!--caso:A EAP do festival|Projeto em equipe-->
+<p>A EAP do festival de música, do projeto até as atividades. Destaque cada nível.</p>
 <div class="ar-eap" data-modo>
   <div class="ar-modos">
     <button type="button" class="on" data-m="tudo" data-i="A EAP completa, do projeto até as atividades.">Tudo</button>
@@ -313,6 +323,7 @@ Object.assign(CONTEUDO, {
     </ul></li></ul>
   <p class="ar-out" aria-live="polite"></p>
 </div>
+<!--/caso-->
 <p>Duas situações a evitar: muitos pacotes de trabalho debaixo do mesmo item, e muitas entregas dentro de um mesmo produto. Os dois sinais indicam que falta um nível intermediário.</p>
 <p>Com as atividades definidas, monta-se o <b>cronograma</b>. Os prazos dependem dos recursos e da sequência entre atividades: no caso mais comum, uma só começa quando a anterior termina (término-início); em outros, basta que a anterior tenha começado (início-início). O método do caminho crítico (CPM) calcula o prazo total e mostra quais atividades não podem atrasar. Passe por cada atividade e depois mostre o caminho crítico.</p>
 <div data-altbox>

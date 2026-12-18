@@ -203,7 +203,9 @@ Object.assign(CONTEUDO, {
 </div>`,
 
 /* 12.3 Criação de soluções alternativas */
-`<p>Para cada função, a equipe busca <b>princípios de solução</b>: o efeito físico ou a ideia que resolve aquela função. Depois combina os princípios numa <b>matriz morfológica</b>. Monte uma alternativa escolhendo uma célula em cada linha (exemplo com um auxílio à marcha).</p>
+`<p>Para cada função, a equipe busca <b>princípios de solução</b>: o efeito físico ou a ideia que resolve aquela função. Depois combina os princípios numa <b>matriz morfológica</b>: uma linha por função, uma coluna por princípio. Cada alternativa é um caminho que escolhe uma célula em cada linha.</p>
+<!--caso:Matriz morfológica de um auxílio à marcha|Dispositivos de auxílio à marcha-->
+<p>Monte uma alternativa de auxílio à marcha escolhendo uma célula em cada linha.</p>
 <div>
 <table class="ar-tabela ar-morf" data-morf>
   <thead><tr><th>Função</th><th class="c-b">Princípio 1</th><th class="c-m">Princípio 2</th><th class="c-s">Princípio 3</th></tr></thead>
@@ -216,6 +218,7 @@ Object.assign(CONTEUDO, {
 </table>
 <p class="ar-out" aria-live="polite"></p>
 </div>
+<!--/caso-->
 <p>Uma matriz de 4 linhas e 3 colunas já gera 81 combinações. Nem todas fazem sentido, e é aí que entra o segundo princípio do modelo: em vez de escolher uma só cedo demais, a equipe leva um <b>conjunto</b> de alternativas e vai estreitando (veja a aula <a href="#aula-02">03 Concepção</a>).</p>
 <p>Para chegar a um compromisso entre as soluções, a equipe segue cinco cuidados.</p>
 <div class="ar-cadeia">
@@ -260,7 +263,11 @@ Object.assign(CONTEUDO, {
   <div><h6>3</h6><span>Qual a configuração final, otimizada e com protótipos testados?</span></div>
   <div><h6>4</h6><span>Qual a prioridade da montagem?</span></div>
 </div>
-<p>O detalhamento começa pela análise dos conceitos alternativos de cada sistema. No caso dos auxílios à marcha, foram estudadas soluções para a estrutura, o suporte do corpo e o contato com o solo, a partir das bengalas e muletas existentes.</p>
+<p>O detalhamento começa pela análise dos conceitos alternativos de cada sistema.</p>
+<!--caso:Conceitos alternativos por sistema|Dispositivos de auxílio à marcha-->
+<p>No caso dos auxílios à marcha, a equipe estudou soluções para três sistemas, a partir das bengalas e muletas existentes:</p>
+<ul class="ar-chips"><li>Estrutura</li><li>Suporte do corpo</li><li>Contato com o solo</li></ul>
+<!--/caso-->
 <p>Depois vem a decisão de <b>comprar ou fabricar</b>. Ela depende de duas coisas: o quanto a empresa domina a tecnologia do componente e o quanto aquele componente é importante para o produto. Quanto mais importante, mais a tendência é fazê-lo em casa. Clique em cada quadrante.</p>
 <div data-abas>
   <div class="ar-abas ar-quad">

@@ -133,6 +133,7 @@ Object.assign(CONTEUDO, {
 "05": [
 /* 06.1 Determinação de famílias de produtos */
 `<p>Definir funções é decidir que apoio o produto vai dar a quem usa. O ponto de partida é a ISO 9999: escolhe-se uma classe de produtos assistivos, estudam-se suas subclasses e agrupam-se em famílias, porque perfis de uso parecidos levam a produtos parecidos.</p>
+<!--caso:A escolha da família de produtos|Dispositivos de auxílio à marcha-->
 <p>No estudo de caso, a classe é a de mobilidade pessoal. As subclasses foram comparadas por quatro critérios: como a pessoa se desloca com o produto, em que posição, com que tecnologia e o que ela faz. Filtre por família.</p>
 <div data-filtro>
   <div class="ar-modos">
@@ -160,10 +161,21 @@ Object.assign(CONTEUDO, {
     </tbody>
   </table>
 </div>
-<p>A família escolhida para o estudo foi a dos <b>dispositivos de auxílio à marcha</b>: bengalas, muletas e andadores manipulados por um ou dois braços, com seus acessórios.</p>`,
+<p>A família escolhida para o estudo foi a dos <b>dispositivos de auxílio à marcha</b>: bengalas, muletas e andadores manipulados por um ou dois braços, com seus acessórios.</p>
+<!--/caso-->`,
 
 /* 06.2 Caracterização da utilização */
-`<p>Para cada produto da família, a equipe relaciona o produto com o perfil de quem usa, cruzando a ISO 9999 com a CIF: que funções do corpo estão afetadas (no caso, as funções neuromusculoesqueléticas e ligadas ao movimento) e que atividades a pessoa quer fazer (no caso, a mobilidade). Clique em cada grupo da família.</p>
+`<p>Para cada produto da família, a equipe relaciona o produto com o perfil de quem usa, cruzando a ISO 9999 com a CIF: que funções do corpo estão afetadas e que atividades a pessoa quer fazer.</p>
+<div class="ar-svg">
+  <svg viewBox="0 0 640 120" role="img" aria-label="Da ISO 9999 e da CIF ao perfil de uso">
+    <rect class="z" x="2" y="20" width="230" height="40" rx="2"/><text x="117" y="44" text-anchor="middle">ISO 9999 · produtos</text>
+    <rect class="z" x="2" y="70" width="230" height="40" rx="2"/><text x="117" y="94" text-anchor="middle">CIF · funções e atividades</text>
+    <path class="c1 fl" d="M232,40 C290,40 290,65 350,65 M232,90 C290,90 290,65 350,65"/>
+    <rect class="z" x="350" y="45" width="286" height="40" rx="2"/><text x="493" y="69" text-anchor="middle">Perfis de uso de cada produto</text>
+  </svg>
+</div>
+<!--caso:Quem usa cada produto da família|Dispositivos de auxílio à marcha-->
+<p>Na CIF, a família responde às funções neuromusculoesqueléticas e ligadas ao movimento, e às atividades de mobilidade. Clique em cada grupo da família.</p>
 <div data-abas>
   <div class="ar-abas">
     <button type="button" class="on" data-i="Bengalas: bengala simples, bengala com três ou mais pés e bengala com assento. Servem a quem precisa de um apoio leve e ainda tem bom equilíbrio."><b>01</b>Bengalas</button>
@@ -172,17 +184,12 @@ Object.assign(CONTEUDO, {
   </div>
   <p class="ar-out" aria-live="polite"></p>
 </div>
-<div class="ar-svg">
-  <svg viewBox="0 0 640 120" role="img" aria-label="Da ISO 9999 e da CIF ao perfil de uso">
-    <rect class="z" x="2" y="20" width="230" height="40" rx="2"/><text x="117" y="44" text-anchor="middle">ISO 9999 · produtos</text>
-    <rect class="z" x="2" y="70" width="230" height="40" rx="2"/><text x="117" y="94" text-anchor="middle">CIF · funções e atividades</text>
-    <path class="c1 fl" d="M232,40 C290,40 290,65 350,65 M232,90 C290,90 290,65 350,65"/>
-    <rect class="z" x="350" y="45" width="286" height="40" rx="2"/><text x="493" y="69" text-anchor="middle">Perfis de uso de cada produto</text>
-  </svg>
-</div>`,
+<!--/caso-->`,
 
 /* 06.3 Aspectos legais e normativos */
-`<p>A equipe identifica as leis, normas e outros requisitos que o projeto deve seguir, e procura os pontos em que esses documentos convergem para a família de produtos. No estudo de caso, feito na França, os documentos eram europeus. No Brasil, o ponto de partida inclui:</p>
+`<p>A equipe identifica as leis, normas e outros requisitos que o projeto deve seguir, e procura os pontos em que esses documentos convergem para a família de produtos.</p>
+<!--caso:Leis e normas para a família|Dispositivos de auxílio à marcha-->
+<p>No estudo de caso, feito na França, os documentos eram europeus. No Brasil, o ponto de partida inclui:</p>
 <table class="ar-tabela">
   <thead><tr><th>Documento</th><th class="c-b">Do que trata</th><th class="c-s">Para que serve no projeto</th></tr></thead>
   <tbody>
@@ -193,10 +200,13 @@ Object.assign(CONTEUDO, {
     <tr><th>Regulação da Anvisa</th><td>Regras para produtos para saúde, quando o produto se enquadra</td><td>Indica se é preciso registro ou notificação antes de vender</td></tr>
   </tbody>
 </table>
+<!--/caso-->
 <p>Leis e normas mudam. A equipe deve conferir a versão em vigor de cada documento quando fizer o levantamento.</p>`,
 
 /* 06.4 Plataformas para os produtos */
-`<p>Famílias com funções parecidas podem compartilhar elementos de construção e formar <b>plataformas</b>. Para encontrá-las, a equipe compara a arquitetura dos produtos: estrutura, modo de uso e tecnologias. Clique no nome de um elemento para ver que produtos o compartilham.</p>
+`<p>Famílias com funções parecidas podem compartilhar elementos de construção e formar <b>plataformas</b>. Para encontrá-las, a equipe compara a arquitetura dos produtos: estrutura, modo de uso e tecnologias.</p>
+<!--caso:As plataformas da família|Dispositivos de auxílio à marcha-->
+<p>A matriz cruza os produtos da família com os elementos de construção. Clique no nome de um elemento para ver que produtos o compartilham.</p>
 <table class="ar-tabela ar-cruz" data-cruz>
   <thead><tr><th>Produto</th><th data-col="1">Punho</th><th data-col="2">Suporte de cotovelo</th><th data-col="3">Suporte de antebraço</th><th data-col="4">Suporte axilar</th><th data-col="5">Assento</th><th data-col="6">Mesa</th><th data-col="7">Haste</th><th data-col="8">Quadro</th><th data-col="9">Ponteira</th><th data-col="10">Roda</th></tr></thead>
   <tbody>
@@ -211,7 +221,8 @@ Object.assign(CONTEUDO, {
     <tr><th>Mesa de marcha</th><td></td><td></td><td class="x" data-col="3"></td><td></td><td></td><td class="x" data-col="6"></td><td></td><td class="x" data-col="8"></td><td></td><td class="x" data-col="10"></td></tr>
   </tbody>
 </table>
-<p>Daí saem opções de plataforma. Uma plataforma de <b>haste</b> serviria a bengalas e muletas, trocando apenas o tipo de suporte. Uma plataforma de <b>quadro</b> serviria a quadros e andadores, com ou sem rodas e assento. Uma terceira opção junta as duas a partir de punhos e ponteiras comuns. A família também cruza com produtos de outros grupos, como patinetes e carrinhos do grande público, o que abre caminho para economias de escala.</p>`
+<p>Daí saem opções de plataforma. Uma plataforma de <b>haste</b> serviria a bengalas e muletas, trocando apenas o tipo de suporte. Uma plataforma de <b>quadro</b> serviria a quadros e andadores, com ou sem rodas e assento. Uma terceira opção junta as duas a partir de punhos e ponteiras comuns. A família também cruza com produtos de outros grupos, como patinetes e carrinhos do grande público, o que abre caminho para economias de escala.</p>
+<!--/caso-->`
 ],
 
 "06": [
@@ -226,6 +237,7 @@ Object.assign(CONTEUDO, {
   </div>
   <p class="ar-out" aria-live="polite"></p>
 </div>
+<!--caso:Padrões de marcha e mapa da família|Dispositivos de auxílio à marcha-->
 <p>No caso dos auxílios de marcha, os aspectos médicos mostram as forças que o corpo e o produto recebem e os padrões de marcha de cada produto. Clique em cada padrão: a grade mostra quem avança em cada tempo (no exemplo, a perna direita é a afetada).</p>
 <div data-abas data-mat>
   <div class="ar-passos" aria-hidden="true"><b></b><b class="h">Tempo 1</b><b class="h">Tempo 2</b><b class="h">Tempo 3</b><b class="h">Tempo 4</b><b>Muleta esquerda</b><span data-c="0"></span><span data-c="1"></span><span data-c="2"></span><span data-c="3"></span><b>Muleta direita</b><span data-c="4"></span><span data-c="5"></span><span data-c="6"></span><span data-c="7"></span><b>Pé esquerdo</b><span data-c="8"></span><span data-c="9"></span><span data-c="10"></span><span data-c="11"></span><b>Pé direito</b><span data-c="12"></span><span data-c="13"></span><span data-c="14"></span><span data-c="15"></span></div>
@@ -251,11 +263,18 @@ Object.assign(CONTEUDO, {
     <g data-i="Quadro de marcha e andador: a maior base de apoio e descarga de peso alta, para quem tem pouco equilíbrio."><rect class="z" x="470" y="45" width="150" height="30" rx="2"/><text x="545" y="64" text-anchor="middle">Quadro de marcha</text></g>
   </svg>
   <p class="ar-out" aria-live="polite">Clique num produto.</p>
-</div>`,
+</div>
+<!--/caso-->`,
 
 /* 07.2 Observação dos usuários com produtos similares */
 `<p>Observar traz sutilezas que a literatura e os profissionais de saúde não mostram. Quando possível, vale observar também a pessoa sem o produto, para separar o que é necessidade dela do que é limitação do produto.</p>
-<p>No estudo de caso com a família de veículos não motorizados (cadeiras de rodas, bicicletas e triciclos adaptados), a equipe assistiu a um torneio de hóquei adaptado e passou um tempo usando cadeiras de rodas, para sentir na pele o que observava.</p>
+<!--caso:Um torneio de hóquei e um dia na cadeira de rodas|Veículos não motorizados-->
+<p>Este estudo de caso foi feito com outra família de produtos. A equipe observou os usuários de duas formas.</p>
+<div class="ar-par">
+  <div><span>A</span><h5>Observação no local</h5><p>A equipe assistiu a um torneio de hóquei adaptado, para ver as cadeiras em uso intenso, com seus usuários.</p></div>
+  <div><span>B</span><h5>Vivência</h5><p>A equipe passou um tempo usando cadeiras de rodas, para sentir na pele o que observava.</p></div>
+</div>
+<!--/caso-->
 <p>O que anotar durante a observação:</p>
 <div data-abas>
   <div class="ar-abas">
@@ -270,7 +289,10 @@ Object.assign(CONTEUDO, {
 
 /* 07.3 Diálogos com usuários */
 `<p>Conversar com quem usa, e com as pessoas próximas, revela atividades e formas de participação que a pessoa deseja e que o produto atual não permite. Os diálogos também mostram preferências estéticas e criam um vínculo entre quem projeta e quem vai usar.</p>
-<p>No estudo de caso, as entrevistas com usuários de cadeira de rodas mostraram o quanto eles conheciam da própria situação, muitas vezes mais do que a equipe esperava.</p>
+<!--caso:Entrevistas com usuários de cadeira de rodas|Veículos não motorizados-->
+<p>Neste estudo de caso, a equipe entrevistou usuários de cadeira de rodas, avaliando a amplitude do conhecimento deles sobre a própria situação.</p>
+<p>As entrevistas mostraram o quanto eles conheciam, muitas vezes mais do que a equipe esperava.</p>
+<!--/caso-->
 <p>Um roteiro simples para começar:</p>
 <ol class="ar-rank">
   <li><span>01</span>Conte como foi o seu dia de ontem, do acordar ao deitar.</li>
