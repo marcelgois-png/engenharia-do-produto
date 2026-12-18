@@ -143,13 +143,18 @@ show();
   let ctx=null,last=0;
   const unlock=()=>{if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)ctx=new AC()}if(ctx&&ctx.state==="suspended")ctx.resume()};
   ["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,unlock,{passive:true}));
-  /* Nota curta e suave, como um toque de vidro: seno com um harmônico leve, ataque macio e decaimento rápido.
-     Cada item do menu soa uma nota de uma escala pentatônica, da primeira à última. */
-  const NOTAS=[1046.5,1174.7,1318.5,1568,1760,2093];
+  /* Piano em staccato numa escala blues (Dó, Mi bemol, Fá, Fá sustenido, Sol, Si bemol): uma nota por item do menu.
+     Timbre sintetizado: harmônicos que somem mais rápido quanto mais agudos, leve batida do martelo e soltura curta. */
+  const NOTAS=[523.25,622.25,698.46,739.99,783.99,932.33];
+  let noise=null;
   function tick(f){if(!ctx||ctx.state!=="running")return;const now=ctx.currentTime;if(now-last<.05)return;last=now;
-    const out=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5200;out.gain.setValueAtTime(0,now);
-    out.gain.linearRampToValueAtTime(.045,now+.006);out.gain.exponentialRampToValueAtTime(.0001,now+.22);out.connect(lp).connect(ctx.destination);
-    [[1,1],[2,.18],[3.01,.05]].forEach(([m,v])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f*m;g.gain.value=v;o.connect(g).connect(out);o.start(now);o.stop(now+.24)})}
+    const out=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(Math.min(9000,f*9),now);lp.frequency.exponentialRampToValueAtTime(f*2.5,now+.12);
+    out.gain.setValueAtTime(0,now);out.gain.linearRampToValueAtTime(.09,now+.003);out.gain.setValueAtTime(.09,now+.09);out.gain.exponentialRampToValueAtTime(.0001,now+.16);
+    out.connect(lp).connect(ctx.destination);
+    for(let n=1;n<=7;n++){const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f*n*Math.sqrt(1+.0004*n*n);
+      const amp=.55/Math.pow(n,1.3);g.gain.setValueAtTime(amp,now);g.gain.exponentialRampToValueAtTime(amp*.02,now+.5/n);o.connect(g).connect(out);o.start(now);o.stop(now+.18)}
+    if(!noise){noise=ctx.createBuffer(1,ctx.sampleRate*.02,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
+    const s=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),ng=ctx.createGain();s.buffer=noise;bp.type="bandpass";bp.frequency.value=f*4;bp.Q.value=1.2;ng.gain.value=.12;s.connect(bp).connect(ng).connect(out);s.start(now)}
   document.addEventListener("mouseover",e=>{const a=e.target.closest(".menu a,#menuBtn,#expand,.p-name");if(!a||a.contains(e.relatedTarget))return;
-    const li=a.closest(".menu li");const i=li?[...li.parentNode.children].indexOf(li):-1;tick(i>=0?NOTAS[i]:880)});
+    const li=a.closest(".menu li");const i=li?[...li.parentNode.children].indexOf(li):-1;tick(i>=0?NOTAS[i]:392)});
 })();
