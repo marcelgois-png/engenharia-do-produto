@@ -324,3 +324,8 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .it video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#1a1a1a;pointer-events:none}
 .it .it-cr{position:absolute;left:8px;bottom:6px;font-size:9.5px;line-height:11px;color:#d6d6d6;text-shadow:0 0 4px rgba(0,0,0,.9);opacity:0;transition:opacity .45s;pointer-events:none;white-space:nowrap}
 .it.on .it-cr{opacity:1}
+/* Aula aberta: lista da aula sob o menu recolhido */
+.anav li.sub a,.anav li.liv a{cursor:default}
+.anav li.liv{margin-top:12px}
+.anav li.liv a{cursor:pointer}
+.anav li.liv a span:first-child{color:#9a9a9a}

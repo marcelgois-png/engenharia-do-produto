@@ -8,7 +8,7 @@ const SITE = {
 // s = número de slides em img/<id>/01.jpg ... NN.jpg
 const AULAS = [
   {id:"00", n:"00", t:"Apresentação da disciplina", e:"Abertura", s:20, livro:"",
-   topicos:["Sobre o professor","Ementa e objetivos","Programação de aulas","Ensino e aprendizagem","Avaliações"]},
+   topicos:["Programação de aulas","Ensino e aprendizagem","Avaliações"]},
   {id:"01", n:"01", t:"O produto", e:"Fundamentos", s:19, livro:"Capítulo 2, Os produtos assistivos",
    topicos:["Produto e serviço","Sistema produto-serviço","Classes de produtos assistivos","Aceitação e abandono de produtos assistivos"]},
   {id:"01b", n:"02", t:"Inovação", e:"Fundamentos", s:42, livro:"",
