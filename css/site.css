@@ -668,3 +668,100 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 #app.lendo.claro .ar-tabela,#app.lendo.claro .ar-tabela th,#app.lendo.claro .ar-tabela td{border-color:#cfcfcf}
 #app.lendo.claro .ar-tabela tr>*:last-child{border-right:0}
 #app.lendo.claro .ar-tabela tbody tr:last-child>*{border-bottom:0}
+
+/* componentes interativos genéricos das aulas (abas, modos, matriz, svg, rede, gantt, árvore) */
+.ar-abas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0 0}
+.ar-abas button,.ar-modos button,.ar-btn{font:inherit;text-align:left;text-transform:uppercase;font-size:11.2px;line-height:1.3;color:#cfcfcf;border:1px solid #3a3a3a;border-radius:2.1px;padding:12px;display:flex;flex-direction:column;gap:8px;transition:background .35s,color .35s,border-color .35s}
+.ar-abas button b,.ar-modos button b{font-weight:400;color:var(--t1);font-size:11px}
+.ar-abas button:hover,.ar-modos button:hover,.ar-btn:hover{border-color:#888;color:#fff}
+.ar-abas button.on,.ar-modos button.on,.ar-btn.on{background:var(--a1);border-color:var(--a1);color:#000}
+.ar-abas button.on b,.ar-modos button.on b{color:#000}
+.ar-modos{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}.ar-modos button{padding:8px 12px}
+.ar-btn{display:inline-flex;padding:8px 12px;margin:6px 0 14px}
+.ar-quad{grid-template-columns:1fr 1fr}.ar-quad button{min-height:90px}
+.ar-espectro{position:relative;padding-top:14px}
+.ar-espectro::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:2.1px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+/* barras que mudam de posição conforme o modo */
+.ar-barras{margin:6px 0 0}
+.ar-barras .r{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:12px;margin-bottom:6px;font-size:11.2px;text-transform:uppercase;color:#9a9a9a}
+.ar-barras .t{position:relative;height:26px;border-left:1px solid #333;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#1c1c1c calc(10% - 1px) 10%)}
+.ar-barras .t i{position:absolute;top:0;bottom:0;border-radius:2.1px;background:var(--a1);transition:left .9s cubic-bezier(.16,1,.3,1),width .9s cubic-bezier(.16,1,.3,1)}
+.ar-barras .r:nth-child(2) .t i{background:var(--a2)}.ar-barras .r:nth-child(3) .t i{background:var(--a4)}.ar-barras .r:nth-child(4) .t i{background:var(--a3)}
+.ar-barras .fim{display:block;text-align:right;color:#9a9a9a;font-size:11px;margin-top:4px}
+/* matriz macro/micro */
+.ar-mat{display:grid;grid-template-columns:120px 1fr 1fr;gap:6px;margin:16px 0 0;max-width:560px;font-size:11.2px;text-transform:uppercase}
+.ar-mat>b{font-weight:400;color:#9a9a9a;align-self:center}
+.ar-mat>b.h{text-align:center}
+.ar-mat [data-c]{height:46px;border:1px solid #3a3a3a;border-radius:2.1px;display:flex;align-items:center;justify-content:center;color:#555;transition:background .45s,color .45s,border-color .45s}
+.ar-mat [data-c]::after{content:"contínua"}
+.ar-mat [data-c].on{background:var(--a3);border-color:var(--a3);color:#000}.ar-mat [data-c].on::after{content:"descontínua"}
+/* diagramas em svg */
+.ar-svg{margin:14px 0 0}
+.ar-svg svg{display:block;width:100%;max-width:860px;height:auto;overflow:visible}
+.ar-svg text{fill:#cfcfcf;font:400 11px var(--mono);text-transform:uppercase;letter-spacing:-.02em}
+.ar-svg text.lb{fill:#8a8a8a;font-size:10px}
+.ar-svg text.big{font-size:16px;fill:#fff}
+.ar-svg .z{fill:rgba(255,255,255,.04);stroke:#666;stroke-width:1.2;transition:fill .4s,stroke .4s}
+.ar-svg g[data-i]{cursor:pointer}.ar-svg g[data-i] text{pointer-events:none}
+.ar-svg g[data-i]:hover .z{stroke:#ddd}
+.ar-svg g.on .z{fill:color-mix(in srgb,var(--a1) 40%,transparent);stroke:var(--a1)}.ar-svg g.on text{fill:#fff}
+.ar-svg g:focus{outline:none}.ar-svg g:focus-visible .z{stroke:#fff;stroke-width:2}
+.ar-svg .zona{fill:transparent;stroke:none}.ar-svg g.on .zona{fill:color-mix(in srgb,var(--a1) 14%,transparent);stroke:none}
+.ar-svg .ln{fill:none;stroke:#555;stroke-width:1.2}
+.ar-svg .c1{fill:none;stroke:var(--a1);stroke-width:2}.ar-svg .c2{fill:none;stroke:var(--a3);stroke-width:2}.ar-svg .c3{fill:none;stroke:var(--a2);stroke-width:2}
+.ar-svg .tx1{fill:var(--t1)}.ar-svg .tx2{fill:var(--t3)}.ar-svg .tx3{fill:var(--t2)}
+.ar-svg .ax{stroke:#555;stroke-width:1;fill:none}
+.ar-svg .seta{fill:#777}
+/* rede CPM e gantt: caminho crítico aparece com o botão */
+.alt .ar-svg .k .z{stroke:var(--a3);fill:color-mix(in srgb,var(--a3) 30%,transparent)}
+.alt .ar-svg .ka{stroke:var(--a3);stroke-width:2}
+.ar-gantt{margin:16px 0 0;font-size:11.2px}
+.ar-gantt .r{display:grid;grid-template-columns:40px 1fr;align-items:center;margin-bottom:4px;color:#9a9a9a}
+.ar-gantt .t{position:relative;height:18px;background:repeating-linear-gradient(90deg,#1c1c1c 0 1px,transparent 1px 10%)}
+.ar-gantt .t i{position:absolute;top:2px;bottom:2px;border-radius:2.1px;background:#8a8a8a;transition:background .45s}
+.ar-gantt .t u{position:absolute;top:8px;height:0;border-top:1px dashed #666;opacity:0;transition:opacity .45s}
+.alt .ar-gantt .t i.k{background:var(--a3)}.alt .ar-gantt .t u{opacity:1}
+.ar-gantt .esc{display:grid;grid-template-columns:40px 1fr}.ar-gantt .esc div{display:flex;justify-content:space-between;color:#777;font-size:10px}
+/* árvore (EAP) */
+.ar-eap{margin:16px 0 0;font-size:12px}
+.ar-eap ul{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid #333}
+.ar-eap>ul{padding-left:0;border:0}
+.ar-eap li{margin:6px 0;transition:opacity .45s}
+.ar-eap span{display:inline-block;padding:5px 9px;border-radius:2.1px;color:#000;background:#efefef;text-transform:uppercase;font-size:11px}
+.ar-eap .l1>span{background:var(--g1)}.ar-eap .l2>span{background:var(--g2)}.ar-eap .l3>span{background:var(--g3);text-transform:none;font-size:12px}
+.ar-eap[data-m="ent"] .l2>span,.ar-eap[data-m="ent"] .l3>span,.ar-eap[data-m="pac"] .l1>span,.ar-eap[data-m="pac"] .l3>span,.ar-eap[data-m="ati"] .l1>span,.ar-eap[data-m="ati"] .l2>span{opacity:.25}
+.ar-eap span{transition:opacity .45s}
+/* caixas aninhadas (partes interessadas) */
+.ar-ninho{margin:16px 0 0}
+.ar-ninho div{border:1px solid #3a3a3a;border-radius:2.1px;padding:28px 12px 12px;position:relative;transition:border-color .35s,background .35s}
+.ar-ninho div::before{content:attr(data-n);position:absolute;left:10px;top:8px;font-size:11px;text-transform:uppercase;color:#9a9a9a}
+.ar-ninho div:hover{border-color:var(--a1)}
+.ar-ninho .lado{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ar-ninho .lado span{font-size:11px;text-transform:uppercase;border:1px solid #333;border-radius:2.1px;padding:4px 8px;color:#bdbdbd}
+.ar-ninho .nucleo{background:var(--a1);color:#000;border-color:var(--a1)}.ar-ninho .nucleo::before{color:#000}
+/* números grandes */
+.ar-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin:18px 0 8px}
+.ar-nums div{border-top:1px solid #333;padding-top:10px}
+.ar-nums strong{display:block;font-weight:400;font-size:44px;line-height:1;color:var(--t1);letter-spacing:-.03em}
+.ar-nums span{display:block;margin-top:8px;color:#bdbdbd;font-size:12.5px}
+/* pares (lista de dicotomias) */
+.ar-pares{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.ar-pares li{display:flex;justify-content:space-between;gap:8px;border:1px solid #2e2e2e;border-radius:2.1px;padding:8px 10px;font-size:11.2px;text-transform:uppercase;color:#bdbdbd}
+.ar-pares li i{font-style:normal;color:var(--t1)}
+/* claro */
+#app.lendo.claro .ar-abas button,#app.lendo.claro .ar-modos button,#app.lendo.claro .ar-btn{color:#333;border-color:#c9c9c9}
+#app.lendo.claro .ar-abas button.on,#app.lendo.claro .ar-modos button.on,#app.lendo.claro .ar-btn.on{color:#000}
+#app.lendo.claro .ar-barras .t{border-color:#ccc;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#e6e6e2 calc(10% - 1px) 10%)}
+#app.lendo.claro .ar-mat [data-c]{border-color:#c9c9c9;color:#aaa}#app.lendo.claro .ar-mat [data-c].on{color:#000}
+#app.lendo.claro .ar-svg text{fill:#333}#app.lendo.claro .ar-svg text.big{fill:#000}#app.lendo.claro .ar-svg g.on text{fill:#000}
+#app.lendo.claro .ar-svg .z{fill:rgba(0,0,0,.03);stroke:#999}#app.lendo.claro .ar-svg .ln,#app.lendo.claro .ar-svg .ax{stroke:#aaa}
+#app.lendo.claro .ar-gantt .t i{background:#aaa}
+#app.lendo.claro .ar-eap ul{border-color:#ccc}
+#app.lendo.claro .ar-ninho div{border-color:#c9c9c9}#app.lendo.claro .ar-ninho .lado span{border-color:#c9c9c9;color:#333}
+#app.lendo.claro .ar-nums div,#app.lendo.claro .ar-pares li{border-color:#d0d0d0}#app.lendo.claro .ar-nums span,#app.lendo.claro .ar-pares li{color:#333}
+@media (max-width:860px){.ar-barras .r{grid-template-columns:110px 1fr}.ar-quad{grid-template-columns:1fr}}
+.aread .ar-txt .ar-abas button b,.aread .ar-txt .ar-modos button b,#app.lendo.claro .aread .ar-txt .ar-abas button b,#app.lendo.claro .aread .ar-txt .ar-modos button b{color:var(--t1)}
+.aread .ar-txt .ar-abas button.on b,.aread .ar-txt .ar-modos button.on b,#app.lendo.claro .aread .ar-txt .ar-abas button.on b{color:#000}
+.aread .ar-txt .ar-mat>b,#app.lendo.claro .aread .ar-txt .ar-mat>b{color:#9a9a9a}
+.ar-eixo-x{margin:8px 0 0!important;font-size:10px;color:#8a8a8a;text-transform:uppercase;text-align:right}
+.ar-txt h5{margin:22px 0 4px}
