@@ -230,18 +230,23 @@ document.addEventListener("armodal",e=>{const n=e.detail.node;if(!e.detail.open&
 modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest(".ar-modal-x"))modalClose()});
 addEventListener("keydown",e=>{if(modalBack&&e.key==="Escape"){e.stopImmediatePropagation();e.preventDefault();modalClose()}},true);
 addEventListener("hashchange",modalClose);
-function arShow(a){arBuild();aread.hidden=false;aread.classList.remove("arIn");void aread.offsetWidth;aread.classList.add("arIn");clearTimeout(arShow.t);arShow.t=setTimeout(()=>aread.classList.remove("arIn"),2200);aread.querySelectorAll(".ar-aula").forEach(s=>{s.hidden=s.dataset.id!==a.id});aread.querySelectorAll(".ar-cover video").forEach(v=>{if(!v.paused)v.pause()});arStopAnim();aread.scrollTop=0;actrl.hidden=false;app.classList.add("lendo");acApply(false);arCur=-1;arTopPad();requestAnimationFrame(()=>{arGo(a,-1,true);arSync()})}
+function arShow(a){arBuild();aread.hidden=false;aread.classList.remove("arIn");void aread.offsetWidth;aread.classList.add("arIn");clearTimeout(arShow.t);arShow.t=setTimeout(()=>aread.classList.remove("arIn"),2200);aread.querySelectorAll(".ar-aula").forEach(s=>{s.hidden=s.dataset.id!==a.id});aread.querySelectorAll(".ar-cover video").forEach(v=>{if(!v.paused)v.pause()});arStopAnim();aread.scrollTop=0;actrl.hidden=false;app.classList.add("lendo");acApply(false);arCur=-1;arTopPad();arThs();requestAnimationFrame(()=>{arGo(a,-1,true);arSync()})}
 function arHide(){aread.hidden=true;actrl.hidden=true;app.classList.remove("lendo","claro");app.removeAttribute("data-pal");aread.querySelectorAll("video").forEach(v=>v.pause())}
 /* em tela larga a leitura começa logo abaixo da linha do topo (frase, cidade, relógio), e não mais na altura do fim do painel: mais área para a aula */
 function arTopPad(){const ap=app.getBoundingClientRect().top,ln=document.querySelector(".status"),alto=!small.matches&&ln&&ln.offsetHeight>0;const v=Math.round(alto?ln.getBoundingClientRect().bottom-ap+18:panel.getBoundingClientRect().bottom-ap+22)+"px";aread.style.paddingTop=v;aread.style.setProperty("--pt",v)}
 function arGo(a,k,now){arStopAnim();const sec=aread.querySelector('.ar-aula[data-id="'+a.id+'"]');if(!sec)return;const el=k>=0?sec.querySelector('.ar-sec[data-k="'+k+'"]'):sec;const pt=parseFloat(aread.style.paddingTop)||0;
   const y=aread.scrollTop+el.getBoundingClientRect().top-aread.getBoundingClientRect().top-pt;aread.scrollTo({top:y,behavior:(now||calm)?"auto":"smooth"})}
+/* altura do título preso de cada tópico (--th), para a linha de título das tabelas parar logo abaixo dele;
+   medida com uma régua de 100 px posta dentro da aula, para valer com qualquer zoom e em qualquer navegador */
+function arThs(){if(aread.hidden)return;const au=aread.querySelector(".ar-aula:not([hidden])");if(!au)return;const rg=document.createElement("div");rg.style.cssText="position:absolute;visibility:hidden;width:1px;height:100px";au.appendChild(rg);const e=rg.getBoundingClientRect().height/100||1;rg.remove();
+  const hs=[...au.querySelectorAll(".ar-sec>h3")],vs=hs.map(h=>Math.round(h.getBoundingClientRect().height/e*10)/10);hs.forEach((h,i)=>{if(vs[i]>0)h.parentNode.style.setProperty("--th",vs[i]+"px")})}
 /* ajustes de leitura: paleta (escuro/claro e cores) e zoom, guardados no navegador */
 const actrl=$("actrl"),ZMIN=1,ZMAX=1.5;let pref={m:"escuro",p:"menta",zf:1};try{Object.assign(pref,JSON.parse(localStorage.getItem("ep-leitura")||"{}"))}catch(e){}delete pref.z;
 function acApply(keep){let anchor=null,off=0;if(keep&&!aread.hidden){const pt=aread.getBoundingClientRect().top+(parseFloat(aread.style.paddingTop)||0);for(const b of aread.querySelectorAll(".ar-sec")){const r=b.getBoundingClientRect();if(r.bottom>pt){anchor=b;off=r.top-pt;break}}}
   app.classList.toggle("claro",pref.m==="claro");app.dataset.pal=pref.p;pref.zf=Math.round(Math.max(ZMIN,Math.min(ZMAX,+pref.zf||1))*100)/100;app.style.setProperty("--z",pref.zf);{const pc=Math.round(pref.zf*100),x=((pref.zf-ZMIN)/(ZMAX-ZMIN)*100)+"%";$("zVal").textContent=pc+"%";$("zVal").style.left=x;$("zMk").style.left=x;$("zSl").setAttribute("aria-valuenow",pc);$("zSl").setAttribute("aria-valuetext",pc+"%")}
   actrl.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===pref.m));actrl.querySelectorAll("[data-p]").forEach(b=>{b.classList.toggle("on",b.dataset.p===pref.p);b.setAttribute("aria-pressed",b.dataset.p===pref.p)});
   try{localStorage.setItem("ep-leitura",JSON.stringify(pref))}catch(e){}
+  arThs();
   if(anchor){const pt=aread.getBoundingClientRect().top+(parseFloat(aread.style.paddingTop)||0);aread.scrollTop+=anchor.getBoundingClientRect().top-pt-off}}
 actrl.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{pref.m=b.dataset.m;acApply(true)}));
 actrl.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{pref.p=b.dataset.p;acApply(true)}));
@@ -296,6 +301,7 @@ addEventListener("keydown",e=>{if(box.hidden){if(e.key==="Escape"){if(!vp.hidden
 /* porta para o controle pelo celular (js/controle.js) */
 window.EP={get rota(){return route},get aula(){return aula},get pref(){return pref},get modalBack(){return modalBack},aread,actrl,anRows,modal,calm,small,byId,temTexto,arAulas,arGo,arStopAnim,acApply,modalClose};
 
+if(window.ResizeObserver)new ResizeObserver(()=>arThs()).observe(aread);else addEventListener("resize",arThs);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(arThs);
 show();
 })();
 

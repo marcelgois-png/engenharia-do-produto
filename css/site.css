@@ -897,6 +897,22 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .aread .ar-sec:not(:last-child){margin-bottom:72px}
 .aread .ar-sec:not(:last-child)::after{display:none}
 .aread .ar-sec + .ar-sec h3::before{content:"";position:absolute;left:0;bottom:calc(100% + 41px);width:30px;height:3px;background:var(--a1);pointer-events:none}
+/* linha de título das tabelas presa enquanto a tabela rola: para 14 px abaixo do título do tópico (--th vem de arThs, em site.js);
+   nos casos práticos ela encosta no alto da janela.
+   - a tabela troca overflow:hidden (que impede prender) por clip-path, que continua arredondando os cantos e corta o que sai dela;
+   - th::before é uma faixa na cor do fundo, acima da linha presa, que esconde as linhas que passam por trás; fora da tabela o clip-path
+     a corta, então ela só aparece quando a linha de título está presa; a borda de baixo da faixa é o traço de cima da tabela
+     (por isso a tabela fica sem border-top); as sobras de 1 a 3 px evitam frestas com zoom;
+   - z-index 1: abaixo da capa (2) e do título do tópico (3), para a linha de título sair por baixo deles quando a tabela termina */
+.aread{--ln:#3a3a3a}#app.lendo.claro .aread{--ln:#cfcfcf}
+.aread .ar-tabela{overflow:visible;-webkit-clip-path:inset(0 round 2.1px);clip-path:inset(0 round 2.1px);border-top:0}
+.aread .ar-tabela thead th{position:sticky;top:calc(var(--th,40px) + 14px);z-index:1}
+.aread .ar-tabela thead th::before{content:"";position:absolute;left:-2px;right:-2px;bottom:calc(100% - 1px);height:18px;box-sizing:border-box;border-bottom:1px solid var(--ln);background:var(--bgc);pointer-events:none}
+.aread .ar-tabela thead th:empty{background:var(--bgc)}
+/* cabeçalho em pé da matriz (girado 180 graus): para ele, "acima" é embaixo, e o traço de cima é a própria borda */
+.aread .ar-cruz thead th[data-col]::before{bottom:auto;top:100%;border-bottom:0;border-top:1px solid var(--ln)}
+.ar-modal .aread{--mp:20px}.ar-modal.caso .aread{--mp:22px}
+.ar-modal .aread .ar-tabela thead th{top:calc(-1*var(--mp)/var(--z,1))}
 /* nada aparece acima da linha do título preso: o título do tópico anterior some ali, em vez de conviver com o novo */
 #app .aread:not(.ar-modal-sc){-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent calc(var(--pt,40px) - 1px),#000 var(--pt,40px),#000 calc(100% - 70px),transparent calc(100% - 34px));mask-image:linear-gradient(to bottom,transparent 0,transparent calc(var(--pt,40px) - 1px),#000 var(--pt,40px),#000 calc(100% - 70px),transparent calc(100% - 34px))}
 }
