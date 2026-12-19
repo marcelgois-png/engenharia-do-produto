@@ -292,6 +292,9 @@ box.addEventListener("click",e=>{if(e.target===box)closeBox()});
 addEventListener("keydown",e=>{if(box.hidden){if(e.key==="Escape"){if(!vp.hidden)closeVid();else if(!list.hidden)setList(false);else if(!page.hidden)closePage()}return}
   if(e.key==="Escape")closeBox();else if(e.key==="ArrowLeft"){stepBox(-1);e.preventDefault()}else if(e.key==="ArrowRight"){stepBox(1);e.preventDefault()}});
 
+/* porta para o controle pelo celular (js/controle.js) */
+window.EP={get rota(){return route},get aula(){return aula},get pref(){return pref},get modalBack(){return modalBack},aread,actrl,anRows,modal,calm,small,byId,temTexto,arAulas,arGo,arStopAnim,acApply,modalClose};
+
 show();
 })();
 
