@@ -1427,7 +1427,11 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .actrl .rc-b.cel i{background:var(--a1);border-color:var(--a1);animation:none}
 .actrl .rc-b[aria-expanded="true"]{color:#fff;border-color:#888}
 @keyframes rcPisca{from{opacity:1}to{opacity:.25}}
-.rc-p{position:absolute;left:0;right:0;bottom:calc(100% + 12px);background:var(--bg);color:#e8e8e8;border:1px solid #3a3a3a;border-radius:2.1px;padding:12px;z-index:6;line-height:1.4;max-height:calc(100vh - 210px);overflow:auto;scrollbar-width:none}
+.rc-p{position:absolute;left:0;right:0;bottom:calc(100% + 12px);background:var(--bg);color:#e8e8e8;border:1px solid #3a3a3a;border-radius:2.1px;padding:12px;z-index:6;line-height:1.4;max-height:calc(100vh - 210px);display:flex;flex-direction:column;overflow:hidden}
+/* em janela baixa só o miolo (QR code e passos) rola; cabeçalho, pedido de entrada, estado e botões ficam sempre à vista */
+.rc-h,.rc-pd,.rc-s,.rc-f{flex:none}
+.rc-c{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#666 transparent}
+#app.lendo.claro .rc-c{scrollbar-color:#999 transparent}
 .rc-p[hidden]{display:none}
 .rc-p.in{animation:rcIn .5s cubic-bezier(.16,1,.3,1) both}
 @keyframes rcIn{from{opacity:0;transform:translateY(8px)}}
@@ -1446,7 +1450,7 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .rc-s.ok{color:#fff}.rc-s.ok i{background:var(--a1);border-color:var(--a1)}
 .rc-s.er{color:var(--a3)}
 .rc-f{display:flex;gap:6px;margin-top:10px}
-.rc-pd{display:flex;align-items:center;gap:6px;margin:12px 0 0;padding:9px 10px;border:1px solid var(--a2);border-radius:2.1px;color:#fff}
+.rc-pd{display:flex;align-items:center;gap:6px;margin:0 0 12px;padding:9px 10px;border:1px solid var(--a2);border-radius:2.1px;color:#fff}
 .rc-pd[hidden]{display:none}
 .rc-pd span{flex:1}
 .actrl .rc-pd #rcSim{background:var(--a2);border-color:var(--a2);color:#000}
@@ -1468,5 +1472,8 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 #app.lendo.claro .rc-pd{border-color:var(--t2,#666);color:#000}
 #app.lendo.claro .actrl .rc-pd #rcSim{background:#111;border-color:#111;color:#fff}
 #app.lendo.claro .actrl .rc-b.ped i{background:var(--t2,#666);border-color:var(--t2,#666)}
+/* janela baixa (notebook com zoom do navegador ou do sistema): o painel desce e cobre os ajustes de leitura, para ganhar altura
+   (abaixo de 480 px de altura o #app tem altura mínima e a base dele fica fora da janela: o painel sobe o que falta) */
+@media (max-height:680px){.rc-p{bottom:max(0px,calc(448px - 100vh));max-height:min(calc(100vh - 34px),calc(max(100vh,480px) - 66px))}}
 @media (max-width:860px){.actrl .rc-b,.rc-p{display:none!important}}
 @media (prefers-reduced-motion:reduce){.actrl .rc-b.lig i,.rc-p.in{animation:none}}

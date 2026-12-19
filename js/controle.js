@@ -11,7 +11,7 @@ const LS="ep-controle",VALE=12*3600e3,MAXP=3;
 let st={k:"",on:0,pars:[]};try{Object.assign(st,JSON.parse(localStorage.getItem(LS)||"{}"))}catch(e){}
 if(!Array.isArray(st.pars))st.pars=[];if(st.par){if(st.par.ks&&!st.pars.length)st.pars.push(st.par);delete st.par}
 const salva=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
-let elo=null,ligando=false,erro="",redeN=0,abertoEm=0,recusado=0,tPulso=0,ultimo="",hEnviado="",nAntes=0,tFecha=0;
+let elo=null,ligando=false,erro="",redeN=0,abertoEm=0,recusado=0,tPulso=0,ultimo="",hEnviado="",nAntes=0,tFecha=0,novoPar=0;
 const olaEm={},vistos={},pends=new Map(),negados=new Set();
 const nLigados=()=>{if(!elo)return 0;const t=Date.now();return st.pars.filter(p=>t-(vistos[p.id]||0)<9000).length};
 const pendente=()=>{const t=Date.now();let m=null;for(const [id,p] of pends){if(t-p.t>6000){pends.delete(id);continue}if(!m||p.t0<m.t0)m=p}return m};
@@ -23,11 +23,15 @@ const btn=document.createElement("button");btn.type="button";btn.id="rcBtn";btn.
 document.getElementById("acMode").appendChild(btn);
 const pn=document.createElement("div");pn.className="rc-p";pn.id="rcP";pn.hidden=true;pn.setAttribute("role","dialog");pn.setAttribute("aria-label","Controle pelo celular");
 pn.innerHTML='<div class="rc-h"><b>Controle pelo celular</b><button type="button" id="rcX">Fechar</button></div>'
-  +'<div class="rc-m"><div class="rc-qr" id="rcQr"></div><div class="rc-t"><ol><li>Aponte a câmera do celular ou do tablet para o código.</li><li>Abra o endereço que aparecer.</li><li>Passe a aula por ele.</li></ol><p class="rc-n" id="rcN"></p></div></div>'
+  /* o pedido de entrada fica logo abaixo do cabeçalho e o rodapé (estado e botões) fica sempre à vista; só o miolo (.rc-c) rola,
+     senão, em janela baixa, o pedido e os botões ficavam cortados embaixo, fora de alcance */
   +'<div class="rc-pd" id="rcPd" hidden><span id="rcPdT"></span><button type="button" id="rcSim">Aceitar</button><button type="button" id="rcNao">Recusar</button></div>'
+  +'<div class="rc-c" id="rcC"><div class="rc-m"><div class="rc-qr" id="rcQr"></div><div class="rc-t"><ol><li>Aponte a câmera do celular ou do tablet para o código.</li><li>Abra o endereço que aparecer.</li><li>Passe a aula por ele.</li></ol><p class="rc-n" id="rcN"></p></div></div></div>'
   +'<p class="rc-s" id="rcS" role="status"><i aria-hidden="true"></i><span></span></p>'
   +'<div class="rc-f"><button type="button" id="rcOff">Desligar</button><button type="button" id="rcNovo">Novo código</button></div>';
 actrl.appendChild(pn);
+/* a roda do mouse rola o miolo do painel (sem isto, a rolagem da página, em site.js, a consumia) */
+pn.addEventListener("wheel",e=>e.stopPropagation(),{passive:true});
 const q=id=>pn.querySelector("#"+id);
 const carregados={};
 function carrega(src){return carregados[src]||(carregados[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src+VQ;s.onload=ok;s.onerror=()=>{delete carregados[src];no(new Error(src))};document.head.appendChild(s)}))}
@@ -50,7 +54,9 @@ function pinta(){const on=!!elo||ligando,n=nLigados(),cel=n>0,pd=on?pendente():n
   q("rcN").textContent=!np?"O primeiro aparelho que abrir o endereço fica pareado. Os seguintes pedem autorização aqui.":(np===1?"1 aparelho pareado.":np+" aparelhos pareados.")+(np<MAXP?" Para incluir outro, aponte a câmera dele e autorize aqui.":" É o máximo.")+" Novo código desfaz os pareamentos.";
   q("rcPd").hidden=!pd;if(pd)q("rcPdT").textContent="O aparelho "+pd.cod+" quer entrar.";
   q("rcOff").textContent=on?"Desligar":"Ligar";
-  if(n>nAntes&&!pn.hidden&&!pd){clearTimeout(tFecha);tFecha=setTimeout(()=>{if(!pendente())abrePainel(false)},1800)}
+  /* o painel fecha sozinho logo depois de um pareamento novo; quando um aparelho já pareado apenas volta (celular que acordou), fica aberto,
+     para não sumir com o QR code ou com os botões enquanto o professor os usa */
+  if(n>nAntes&&!pn.hidden&&!pd&&Date.now()-novoPar<8000){novoPar=0;clearTimeout(tFecha);tFecha=setTimeout(()=>{if(!pendente())abrePainel(false)},1800)}
   nAntes=n}
 function abrePainel(v){clearTimeout(tFecha);pn.hidden=!v;if(v){pn.classList.remove("in");void pn.offsetWidth;pn.classList.add("in");qr()}pinta()}
 
@@ -73,7 +79,7 @@ const zera=()=>{for(const k in vistos)delete vistos[k];pends.clear();redeN=0;nAn
 function desliga(){if(elo){elo.fecha();elo=null}clearInterval(tPulso);st.on=0;salva();zera();soltaTrava();erro="";pinta()}
 async function novoCodigo(){if(ligando)return;if(elo){elo.fecha();elo=null}clearInterval(tPulso);st.k="";st.pars=[];st.on=0;salva();zera();negados.clear();recusado=0;ultimo="";hEnviado="";q("rcQr").dataset.k="";await liga();qr()}
 async function aceita(m){const E=elo;if(!E||st.pars.length>=MAXP)return;let kp,ks;try{kp=await ELO.parNovo();ks=await ELO.parChave(kp.priv,m.pub,st.k,m.r)}catch(e){return}
-  st.pars.push({id:m.id,pub:m.pub,r:m.r,hpub:kp.pub,ks});salva();await E.sessao(ks,m.id);olaEm[m.id]=Date.now();await E.envia(1,{t:"ola",id:m.id,r:m.r,pub:kp.pub});pinta()}
+  st.pars.push({id:m.id,pub:m.pub,r:m.r,hpub:kp.pub,ks});salva();novoPar=Date.now();await E.sessao(ks,m.id);olaEm[m.id]=Date.now();await E.envia(1,{t:"ola",id:m.id,r:m.r,pub:kp.pub});pinta()}
 btn.addEventListener("click",()=>{const v=pn.hidden;abrePainel(v);if(v&&!elo)liga()});
 q("rcX").addEventListener("click",()=>abrePainel(false));
 q("rcOff").addEventListener("click",()=>{if(elo||ligando){desliga();abrePainel(false)}else liga()});
