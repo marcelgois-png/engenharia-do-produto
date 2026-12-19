@@ -232,7 +232,8 @@ addEventListener("keydown",e=>{if(modalBack&&e.key==="Escape"){e.stopImmediatePr
 addEventListener("hashchange",modalClose);
 function arShow(a){arBuild();aread.hidden=false;aread.classList.remove("arIn");void aread.offsetWidth;aread.classList.add("arIn");clearTimeout(arShow.t);arShow.t=setTimeout(()=>aread.classList.remove("arIn"),2200);aread.querySelectorAll(".ar-aula").forEach(s=>{s.hidden=s.dataset.id!==a.id});aread.querySelectorAll(".ar-cover video").forEach(v=>{if(!v.paused)v.pause()});arStopAnim();aread.scrollTop=0;actrl.hidden=false;app.classList.add("lendo");acApply(false);arCur=-1;arTopPad();requestAnimationFrame(()=>{arGo(a,-1,true);arSync()})}
 function arHide(){aread.hidden=true;actrl.hidden=true;app.classList.remove("lendo","claro");app.removeAttribute("data-pal");aread.querySelectorAll("video").forEach(v=>v.pause())}
-function arTopPad(){const v=Math.round(panel.getBoundingClientRect().bottom-app.getBoundingClientRect().top+22)+"px";aread.style.paddingTop=v;aread.style.setProperty("--pt",v)}
+/* em tela larga a leitura começa logo abaixo da linha do topo (frase, cidade, relógio), e não mais na altura do fim do painel: mais área para a aula */
+function arTopPad(){const ap=app.getBoundingClientRect().top,ln=document.querySelector(".status"),alto=!small.matches&&ln&&ln.offsetHeight>0;const v=Math.round(alto?ln.getBoundingClientRect().bottom-ap+18:panel.getBoundingClientRect().bottom-ap+22)+"px";aread.style.paddingTop=v;aread.style.setProperty("--pt",v)}
 function arGo(a,k,now){arStopAnim();const sec=aread.querySelector('.ar-aula[data-id="'+a.id+'"]');if(!sec)return;const el=k>=0?sec.querySelector('.ar-sec[data-k="'+k+'"]'):sec;const pt=parseFloat(aread.style.paddingTop)||0;
   const y=aread.scrollTop+el.getBoundingClientRect().top-aread.getBoundingClientRect().top-pt;aread.scrollTo({top:y,behavior:(now||calm)?"auto":"smooth"})}
 /* ajustes de leitura: paleta (escuro/claro e cores) e zoom, guardados no navegador */

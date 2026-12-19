@@ -7,18 +7,24 @@
 const EP=window.EP;if(!EP||!document.getElementById("acMode"))return;
 const {aread,actrl,anRows,modal}=EP;
 const VQ=((document.currentScript&&document.currentScript.src||"").match(/\?v=\d+/)||[""])[0];
-const LS="ep-controle",VALE=12*3600e3;
-let st={k:"",on:0,par:null};try{Object.assign(st,JSON.parse(localStorage.getItem(LS)||"{}"))}catch(e){}
+const LS="ep-controle",VALE=12*3600e3,MAXP=3;
+let st={k:"",on:0,pars:[]};try{Object.assign(st,JSON.parse(localStorage.getItem(LS)||"{}"))}catch(e){}
+if(!Array.isArray(st.pars))st.pars=[];if(st.par){if(st.par.ks&&!st.pars.length)st.pars.push(st.par);delete st.par}
 const salva=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
-let elo=null,ligando=false,erro="",visto=0,redeN=0,abertoEm=0,recusado=0,tPulso=0,ultimo="",hEnviado="",tinhaCel=false,tFecha=0;
-const olaEm={};
+let elo=null,ligando=false,erro="",redeN=0,abertoEm=0,recusado=0,tPulso=0,ultimo="",hEnviado="",nAntes=0,tFecha=0;
+const olaEm={},vistos={},pends=new Map(),negados=new Set();
+const nLigados=()=>{if(!elo)return 0;const t=Date.now();return st.pars.filter(p=>t-(vistos[p.id]||0)<9000).length};
+const pendente=()=>{const t=Date.now();let m=null;for(const [id,p] of pends){if(t-p.t>6000){pends.delete(id);continue}if(!m||p.t0<m.t0)m=p}return m};
+/* número de dois algarismos que o aparelho novo mostra na tela, para o professor saber quem está autorizando */
+const numero=pub=>{let h=5381;for(let i=0;i<pub.length;i++)h=((h<<5)+h+pub.charCodeAt(i))|0;return 10+(h>>>0)%90};
 
 /* ---------- botão e painel ---------- */
 const btn=document.createElement("button");btn.type="button";btn.id="rcBtn";btn.className="rc-b";btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-expanded","false");btn.title="Passar a aula pelo celular";btn.innerHTML='<i aria-hidden="true"></i>Controle';
 document.getElementById("acMode").appendChild(btn);
 const pn=document.createElement("div");pn.className="rc-p";pn.id="rcP";pn.hidden=true;pn.setAttribute("role","dialog");pn.setAttribute("aria-label","Controle pelo celular");
 pn.innerHTML='<div class="rc-h"><b>Controle pelo celular</b><button type="button" id="rcX">Fechar</button></div>'
-  +'<div class="rc-m"><div class="rc-qr" id="rcQr"></div><div class="rc-t"><ol><li>Aponte a câmera do celular para o código.</li><li>Abra o endereço que aparecer.</li><li>Passe a aula pelo celular.</li></ol><p class="rc-n" id="rcN"></p></div></div>'
+  +'<div class="rc-m"><div class="rc-qr" id="rcQr"></div><div class="rc-t"><ol><li>Aponte a câmera do celular ou do tablet para o código.</li><li>Abra o endereço que aparecer.</li><li>Passe a aula por ele.</li></ol><p class="rc-n" id="rcN"></p></div></div>'
+  +'<div class="rc-pd" id="rcPd" hidden><span id="rcPdT"></span><button type="button" id="rcSim">Aceitar</button><button type="button" id="rcNao">Recusar</button></div>'
   +'<p class="rc-s" id="rcS" role="status"><i aria-hidden="true"></i><span></span></p>'
   +'<div class="rc-f"><button type="button" id="rcOff">Desligar</button><button type="button" id="rcNovo">Novo código</button></div>';
 actrl.appendChild(pn);
@@ -30,50 +36,65 @@ async function qr(){const el=q("rcQr");if(!st.k){el.textContent="";return}if(el.
   try{await carrega("js/vendor/qrcode.js");const g=window.qrcode(0,"M");g.addData(endereco());g.make();const n=g.getModuleCount(),m=3;let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(g.isDark(r,c))d+="M"+(c+m)+" "+(r+m)+"h1v1h-1z";
     el.innerHTML='<svg viewBox="0 0 '+(n+2*m)+" "+(n+2*m)+'" shape-rendering="crispEdges" role="img" aria-label="QR code do controle pelo celular"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';el.dataset.k=st.k}
   catch(e){el.textContent="";el.dataset.k=""}}
-function pinta(){const on=!!elo||ligando,cel=!!elo&&Date.now()-visto<9000;
-  btn.classList.toggle("lig",on);btn.classList.toggle("cel",cel);btn.setAttribute("aria-expanded",String(!pn.hidden));
+function pinta(){const on=!!elo||ligando,n=nLigados(),cel=n>0,pd=on?pendente():null,np=st.pars.length;
+  btn.classList.toggle("lig",on);btn.classList.toggle("cel",cel);btn.classList.toggle("ped",!!pd);btn.setAttribute("aria-expanded",String(!pn.hidden));
   let s,c="";
   if(erro){s=erro;c="er"}
   else if(!on){s="Desligado"}
-  else if(cel){s="Celular ligado";c="ok"}
+  else if(cel){s=n===1?"1 aparelho ligado":n+" aparelhos ligados";c="ok"}
   else if(!redeN){if(Date.now()-abertoEm>9000){s="Sem ligação. Confira a internet deste computador.";c="er"}else s="Ligando"}
-  else if(st.par)s="Aguardando o celular pareado";
-  else s="Aguardando o celular";
-  if(on&&!cel&&Date.now()-recusado<20000){s="Outro celular tentou entrar e foi recusado.";c="er"}
+  else if(np)s=np===1?"Aguardando o aparelho pareado":"Aguardando os aparelhos pareados";
+  else s="Aguardando o celular ou tablet";
+  if(on&&!pd&&Date.now()-recusado<12000){s="Um aparelho tentou entrar e foi recusado.";c="er"}
   const ps=q("rcS");ps.className="rc-s"+(c?" "+c:"");ps.lastChild.textContent=s;
-  q("rcN").textContent=st.par?"Este código já está pareado com um celular. Para trocar de aparelho, use Novo código.":"O primeiro celular que abrir o endereço fica pareado. Os outros são recusados.";
+  q("rcN").textContent=!np?"O primeiro aparelho que abrir o endereço fica pareado. Os seguintes pedem autorização aqui.":(np===1?"1 aparelho pareado.":np+" aparelhos pareados.")+(np<MAXP?" Para incluir outro, aponte a câmera dele e autorize aqui.":" É o máximo.")+" Novo código desfaz os pareamentos.";
+  q("rcPd").hidden=!pd;if(pd)q("rcPdT").textContent="O aparelho "+pd.cod+" quer entrar.";
   q("rcOff").textContent=on?"Desligar":"Ligar";
-  if(cel&&!tinhaCel&&!pn.hidden){clearTimeout(tFecha);tFecha=setTimeout(()=>abrePainel(false),1800)}
-  tinhaCel=cel}
+  if(n>nAntes&&!pn.hidden&&!pd){clearTimeout(tFecha);tFecha=setTimeout(()=>{if(!pendente())abrePainel(false)},1800)}
+  nAntes=n}
 function abrePainel(v){clearTimeout(tFecha);pn.hidden=!v;if(v){pn.classList.remove("in");void pn.offsetWidth;pn.classList.add("in");qr()}pinta()}
 
 /* ---------- ligação ---------- */
+/* só uma aba deste navegador comanda de cada vez: duas abas ligadas responderiam juntas ao mesmo celular */
+let trava=null;
+function pegaTrava(){if(trava||!navigator.locks)return Promise.resolve(true);return new Promise(res=>{navigator.locks.request("ep-controle",{ifAvailable:true},l=>{if(!l){res(false);return}res(true);return new Promise(sol=>{trava=sol})}).catch(()=>res(true))})}
+function soltaTrava(){if(trava){trava();trava=null}}
 async function liga(){if(elo||ligando)return;ligando=true;erro="";abertoEm=Date.now();pinta();
+  if(!(await pegaTrava())){ligando=false;erro="O controle já está ligado em outra aba deste navegador.";pinta();return}
   try{await carrega("js/remoto.js");if(!window.ELO||!ELO.ok)throw new Error("navegador");
-    if(!st.k){st.k=ELO.novaChave();st.par=null}st.on=Date.now();salva();
+    try{const g=JSON.parse(localStorage.getItem(LS)||"{}");if(g&&g.k&&Array.isArray(g.pars)){st.k=g.k;st.pars=g.pars}}catch(e){}
+    if(!st.k){st.k=ELO.novaChave();st.pars=[]}st.on=Date.now();salva();
     const e=await ELO.abre({k:st.k,lado:"h",aoReceber:recebe,aoRede:n=>{redeN=n;pinta()}});elo=e;
-    if(st.par&&st.par.ks)await e.sessao(st.par.ks);
+    for(const p of st.pars)await e.sessao(p.ks,p.id);
     clearInterval(tPulso);tPulso=setInterval(pulso,250)}
-  catch(e){erro=/navegador/.test(String(e&&e.message))?"Este navegador não permite o controle.":"Não foi possível ligar o controle. Tente de novo.";st.on=0;salva()}
+  catch(e){erro=/navegador/.test(String(e&&e.message))?"Este navegador não permite o controle.":"Não foi possível ligar o controle. Tente de novo.";st.on=0;salva();soltaTrava()}
   ligando=false;if(!pn.hidden)qr();pinta()}
-function desliga(){if(elo){elo.fecha();elo=null}clearInterval(tPulso);st.on=0;salva();visto=0;redeN=0;erro="";pinta()}
-async function novoCodigo(){if(ligando)return;if(elo){elo.fecha();elo=null}clearInterval(tPulso);st.k="";st.par=null;st.on=0;salva();visto=0;redeN=0;recusado=0;ultimo="";hEnviado="";q("rcQr").dataset.k="";await liga();qr()}
+const zera=()=>{for(const k in vistos)delete vistos[k];pends.clear();redeN=0;nAntes=0};
+function desliga(){if(elo){elo.fecha();elo=null}clearInterval(tPulso);st.on=0;salva();zera();soltaTrava();erro="";pinta()}
+async function novoCodigo(){if(ligando)return;if(elo){elo.fecha();elo=null}clearInterval(tPulso);st.k="";st.pars=[];st.on=0;salva();zera();negados.clear();recusado=0;ultimo="";hEnviado="";q("rcQr").dataset.k="";await liga();qr()}
+async function aceita(m){const E=elo;if(!E||st.pars.length>=MAXP)return;let kp,ks;try{kp=await ELO.parNovo();ks=await ELO.parChave(kp.priv,m.pub,st.k,m.r)}catch(e){return}
+  st.pars.push({id:m.id,pub:m.pub,r:m.r,hpub:kp.pub,ks});salva();await E.sessao(ks,m.id);olaEm[m.id]=Date.now();await E.envia(1,{t:"ola",id:m.id,r:m.r,pub:kp.pub});pinta()}
 btn.addEventListener("click",()=>{const v=pn.hidden;abrePainel(v);if(v&&!elo)liga()});
 q("rcX").addEventListener("click",()=>abrePainel(false));
 q("rcOff").addEventListener("click",()=>{if(elo||ligando){desliga();abrePainel(false)}else liga()});
-q("rcNovo").addEventListener("click",novoCodigo);
+q("rcNovo").addEventListener("click",async()=>{if(!elo&&!(await pegaTrava())){erro="O controle já está ligado em outra aba deste navegador.";pinta();return}novoCodigo()});
+q("rcSim").addEventListener("click",async()=>{const p=pendente();if(!p)return;pends.delete(p.id);await aceita(p);pinta()});
+q("rcNao").addEventListener("click",()=>{const p=pendente();if(!p)return;pends.delete(p.id);negados.add(p.id);if(elo)elo.envia(1,{t:"cheio",id:p.id,r:p.r});pinta()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!pn.hidden&&!EP.modalBack)abrePainel(false)});
 
-async function recebe(m,tipo,fresca){const E=elo;if(!E)return;
-  if(tipo===1){if(m.t!=="oi"||typeof m.id!=="string"||typeof m.pub!=="string"||typeof m.r!=="string"||m.id.length>40||m.pub.length>130||m.r.length>40)return;const t=Date.now();
-    if(!st.par){let kp,ks;try{kp=await ELO.parNovo();ks=await ELO.parChave(kp.priv,m.pub,st.k,m.r)}catch(e){return}
-      st.par={id:m.id,pub:m.pub,r:m.r,hpub:kp.pub,ks};salva();await E.sessao(ks);olaEm[m.id]=t;await E.envia(1,{t:"ola",id:m.id,r:m.r,pub:kp.pub});pinta()}
-    else if(st.par.id===m.id&&st.par.pub===m.pub&&st.par.r===m.r){if(t-(olaEm[m.id]||0)>900){olaEm[m.id]=t;await E.envia(1,{t:"ola",id:m.id,r:m.r,pub:st.par.hpub})}}
-    else{recusado=t;if(t-(olaEm[m.id]||0)>1500){if(Object.keys(olaEm).length>300)for(const k in olaEm)delete olaEm[k];olaEm[m.id]=t;await E.envia(1,{t:"cheio",id:m.id,r:m.r})}pinta()}
-    return}
-  visto=Date.now();
-  if(m.t==="p"){await manda(m.e,typeof m.f==="string"?m.f:"");pinta();return}
-  if(m.t==="c"){if(!fresca){await manda(m.e,"");return}try{executa(m.c,m.v)}catch(e){}setTimeout(pulso,90);setTimeout(pulso,700)}}
+async function recebe(m,tipo,fresca,sid){const E=elo;if(!E)return;
+  if(tipo===1){if(m.t!=="oi"||typeof m.id!=="string"||typeof m.pub!=="string"||typeof m.r!=="string"||!m.id||m.id.length>40||m.pub.length>130||m.r.length>40)return;const t=Date.now();
+    const quieto=ms=>{if(t-(olaEm[m.id]||0)<=ms)return true;if(Object.keys(olaEm).length>300)for(const k in olaEm)delete olaEm[k];olaEm[m.id]=t;return false};
+    const ex=st.pars.find(p=>p.id===m.id);
+    if(ex&&ex.pub===m.pub&&ex.r===m.r){if(!quieto(900))await E.envia(1,{t:"ola",id:m.id,r:m.r,pub:ex.hpub});return}
+    if(!st.pars.length&&!ex){await aceita(m);return}                       /* o primeiro aparelho pareia direto */
+    if(ex||negados.has(m.id)||st.pars.length>=MAXP){recusado=t;if(!quieto(1500))await E.envia(1,{t:"cheio",id:m.id,r:m.r});pinta();return}
+    /* os seguintes esperam o professor aceitar aqui no computador */
+    const p=pends.get(m.id);if(p&&p.pub===m.pub&&p.r===m.r)p.t=t;else{if(pends.size>20)pends.clear();pends.set(m.id,{id:m.id,pub:m.pub,r:m.r,t,t0:t,cod:numero(m.pub)})}
+    if(!quieto(1500))await E.envia(1,{t:"espera",id:m.id,r:m.r});pinta();return}
+  if(!sid)return;vistos[sid]=Date.now();
+  if(m.t==="p"){await manda(m.e,typeof m.f==="string"?m.f:"",sid);pinta();return}
+  if(m.t==="c"){if(!fresca){await manda(m.e,"",sid);return}try{executa(m.c,m.v)}catch(e){}setTimeout(pulso,90);setTimeout(pulso,700)}}
 
 /* ---------- estado enviado ao celular ---------- */
 const BLOCOS="[data-svg],[data-abas],[data-modo],[data-filtro],[data-fluxo],[data-venn],[data-sps],[data-modelo],[data-liv],[data-tl]";
@@ -98,10 +119,10 @@ function completo(){const a=EP.rota==="aula"?EP.aula:null,id=a?a.id:"";if(cF.id=
   const d={au:EP.arAulas().map(x=>({id:x.id,n:x.n,t:x.t})),n:a?a.n:"",tit:a?a.t:"",tp:a?(a.topicos||[]).slice():[],cs:[]};
   const L=casos();L.forEach(el=>{const s=el.closest(".ar-sec"),b=el.querySelector(".ar-caso-b");d.cs.push({k:s?+s.dataset.k:-1,t:b?b.querySelector(".ar-caso-t").textContent:"",s:b?b.querySelector(".ar-caso-s").textContent:""})});
   const j=JSON.stringify(d);let h=5381;for(let i=0;i<j.length;i++)h=((h<<5)+h+j.charCodeAt(i))|0;cF={id,nc:L.length,h:id+"."+(h>>>0).toString(36),d};return cF}
-async function manda(pe,hCel){const E=elo;if(!E||!E.temSessao())return;const L=leve(),F=completo();const j=JSON.stringify(L);L.h=F.h;
-  if(pe){if(hCel!==F.h)L.F=F.d}else{if(hEnviado!==F.h)L.F=F.d;ultimo=j;hEnviado=F.h}
-  await E.envia(2,L,pe)}
-function pulso(){if(!elo||!elo.temSessao()||Date.now()-visto>12000||!elo.par())return;const j=JSON.stringify(leve());if(j!==ultimo||completo().h!==hEnviado)manda(null,"")}
+async function manda(pe,hCel,sid){const E=elo;if(!E||!E.temSessao())return;const L=leve(),F=completo();const j=JSON.stringify(L);L.h=F.h;
+  if(sid){if(hCel!==F.h)L.F=F.d;await E.envia(2,L,pe,sid)}       /* resposta a um aparelho */
+  else{if(hEnviado!==F.h)L.F=F.d;ultimo=j;hEnviado=F.h;await E.envia(2,L)}}   /* aviso de mudança a todos */
+function pulso(){if(!elo||!nLigados()||!elo.par())return;const j=JSON.stringify(leve());if(j!==ultimo||completo().h!==hEnviado)manda(null,"")}
 setInterval(()=>{if(elo||ligando||!pn.hidden)pinta()},1000);
 
 /* ---------- comandos ---------- */
@@ -144,5 +165,5 @@ function executa(c,v){const lendo=!aread.hidden&&EP.rota==="aula"&&EP.aula,p=EP.
 
 /* volta a ligar sozinho se o controle ficou ligado nesta máquina nas últimas horas */
 if(st.on&&Date.now()-st.on<VALE&&!EP.small.matches)setTimeout(liga,900);else if(st.on){st.on=0;salva()}
-window.EP_CONTROLE={get estado(){return{on:!!elo,rede:redeN,cel:!!elo&&Date.now()-visto<9000,par:!!st.par}},endereco:()=>st.k?endereco():"",_x:executa,_e:leve,_p:paradas};
+window.EP_CONTROLE={get estado(){const p=pendente();return{on:!!elo,rede:redeN,n:nLigados(),cel:nLigados()>0,par:st.pars.length>0,pars:st.pars.length,pend:p?p.cod:0}},endereco:()=>st.k?endereco():"",_x:executa,_e:leve,_p:paradas};
 })();

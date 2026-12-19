@@ -9,7 +9,9 @@ let sv={ult:"",ps:{}};try{const x=JSON.parse(localStorage.getItem(LS)||"{}");if(
 const salva=()=>{try{const ks=Object.keys(sv.ps);while(ks.length>6)delete sv.ps[ks.shift()];localStorage.setItem(LS,JSON.stringify(sv))}catch(e){}};
 const mk=/[#&]k=([A-Za-z0-9_-]{20,32})/.exec(location.hash||"");
 const K=mk?mk[1]:(sv.ult||"");
-let elo=null,kp=null,id="",r="",tOi=0,tPing=0,rede=0,visto=0,cheio=false,inicio=Date.now(),hostE="";
+let elo=null,kp=null,id="",r="",tOi=0,tPing=0,rede=0,visto=0,cheio=false,espera=false,inicio=Date.now(),hostE="";
+/* número de dois algarismos deste aparelho; o computador mostra o mesmo quando pede a autorização */
+const numero=pub=>{let h=5381;for(let i=0;i<pub.length;i++)h=((h<<5)+h+pub.charCodeAt(i))|0;return 10+(h>>>0)%90};
 let E=null,F=null,aba="top",ultA=null,assin="",ultK=null;
 
 function msg(t,p){$("msgT").textContent=t;$("msgP").textContent=p;$("msg").hidden=false}
@@ -30,8 +32,9 @@ function bate(ja){if(!elo||document.hidden)return;const t=Date.now();
   pinta()}
 async function recebe(m,tipo,fresca){
   if(tipo===1){if(elo.temSessao()||m.id!==id||m.r!==r)return;
-    if(m.t==="ola"&&typeof m.pub==="string"){let ks;try{ks=await ELO.parChave(kp.priv,m.pub,K,r)}catch(e){return}await elo.sessao(ks);sv.ps[K]=ks;salva();bate(true)}
-    else if(m.t==="cheio"){cheio=true;msg("Código já usado","Este código já está pareado com outro celular, ou com outro navegador deste celular.\n\nNo computador, clique em Controle, depois em Novo código, e aponte a câmera de novo.");pinta()}
+    if(m.t==="ola"&&typeof m.pub==="string"){let ks;try{ks=await ELO.parChave(kp.priv,m.pub,K,r)}catch(e){return}await elo.sessao(ks);sv.ps[K]=ks;salva();espera=false;cheio=false;$("msg").hidden=true;bate(true)}
+    else if(m.t==="espera"){if(!espera){espera=true;msg("Autorize no computador","Este aparelho é o número "+numero(kp.pub)+".\n\nJá existe outro aparelho pareado com este código. No computador, clique em Controle e depois em Aceitar.")}pinta()}
+    else if(m.t==="cheio"){cheio=true;espera=false;msg("Entrada recusada","O computador recusou este aparelho, ou o código já tem o máximo de aparelhos.\n\nNo computador, clique em Controle, depois em Novo código, e aponte a câmera de novo. Os outros aparelhos também precisarão apontar de novo.");pinta()}
     return}
   if(m.t!=="e"||!fresca)return;
   visto=Date.now();if(m.F&&typeof m.F==="object"){F=m.F;F.h=m.h;delete m.F}E=m;
@@ -39,9 +42,9 @@ async function recebe(m,tipo,fresca){
   desenha();pinta()}
 
 function pinta(){const on=ligado(),t=Date.now();let s;
-  if(cheio)s="Código já usado";else if(!elo)s="Parado";
+  if(cheio)s="Entrada recusada";else if(!elo)s="Parado";
   else if(!rede)s=t-inicio>7000?"Sem ligação com a internet":"Ligando";
-  else if(!elo.temSessao())s="Pareando com o computador";
+  else if(!elo.temSessao())s=espera?"Aguardando autorização":"Pareando com o computador";
   else if(!on)s="Procurando o computador";
   else s="Ligado ao computador";
   $("stT").textContent=s;cc.classList.toggle("on",on);cc.classList.toggle("busca",!on&&!!elo&&!cheio);cc.classList.toggle("off",!elo||cheio);cc.classList.toggle("fora",on&&!E.a);
@@ -95,6 +98,6 @@ addEventListener("pointerdown",tela,{passive:true});
 const volta=()=>{if(document.hidden)return;tela();if(elo){elo.acorda();bate(true)}};
 document.addEventListener("visibilitychange",volta);addEventListener("pageshow",volta);addEventListener("online",volta);
 document.addEventListener("contextmenu",e=>e.preventDefault());
-window.EP_CEL={get estado(){return{rede,ligado:ligado(),sessao:!!elo&&elo.temSessao(),cheio,E,F}}};
+window.EP_CEL={get estado(){return{rede,ligado:ligado(),sessao:!!elo&&elo.temSessao(),cheio,espera,num:kp?numero(kp.pub):0,E,F}}};
 inicia();
 })();

@@ -52,29 +52,33 @@ async function abre(o){
   const K=u8(o.k);if(K.length<16)throw new Error("chave");
   const eu=o.lado,outro=eu==="h"?"c":"h";
   const sala=hex((await sha("ep26 sala",K)).subarray(0,10));
-  const chaves={1:await aes(await sha("ep26 par",K)),2:null};
-  const meuE=nome(10);let n=0,parE=null,fechado=false;
+  const chPar=await aes(await sha("ep26 par",K));
+  const sess=new Map();                         /* sessões: nome → {ch: chave, parE: época do outro lado}. O computador tem uma por aparelho pareado. */
+  const meuE=nome(10);let n=0,fechado=false;
   const vistos=new Map();                       /* época do outro lado → {max, set} */
   const tPub="ep26/"+sala+"/"+eu,tSub="ep26/"+sala+"/"+outro;
   const novo=(e,num)=>{if(typeof e!=="string"||e.length>24||!Number.isInteger(num)||num<1)return false;let v=vistos.get(e);if(!v){if(vistos.size>200)return false;v={max:0,set:new Set()};vistos.set(e,v)}
     if(num<=v.max-256||v.set.has(num))return false;v.set.add(num);if(num>v.max)v.max=num;if(v.set.size>600){for(const x of v.set)if(x<=v.max-256)v.set.delete(x)}return true};
   const fila=[];let rodando=false;
   async function consome(){if(rodando)return;rodando=true;while(fila.length){const d=fila.shift();try{await recebe(d)}catch(e){}}rodando=false}
-  async function recebe(d){if(fechado||d.length<30||d.length>20000)return;const tipo=d[0],ch=chaves[tipo];if(!ch)return;
-    let m;try{const pl=await crypto.subtle.decrypt({name:"AES-GCM",iv:d.subarray(1,13),additionalData:te.encode("ep26"+outro+tipo)},ch,d.subarray(13));m=JSON.parse(td.decode(pl))}catch(e){return}
-    if(!m||typeof m!=="object")return;
-    if(tipo===2){if(!novo(m.e,m.n))return;const fresca=m.pe===meuE;if(fresca)parE=m.e;await o.aoReceber(m,2,fresca)}
-    else await o.aoReceber(m,1,false)}
+  const decifra=async(d,tipo,ch)=>{try{const m=JSON.parse(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:d.subarray(1,13),additionalData:te.encode("ep26"+outro+tipo)},ch,d.subarray(13))));return m&&typeof m==="object"?m:null}catch(e){return null}};
+  async function recebe(d){if(fechado||d.length<30||d.length>20000)return;const tipo=d[0];
+    if(tipo===1){const m=await decifra(d,1,chPar);if(m)await o.aoReceber(m,1,false,null);return}
+    if(tipo!==2)return;
+    for(const [sid,x] of [...sess]){const m=await decifra(d,2,x.ch);if(!m)continue;if(!novo(m.e,m.n))return;const fresca=m.pe===meuE;if(fresca)x.parE=m.e;await o.aoReceber(m,2,fresca,sid);return}}
   const rs=(window.EP_RELES||RELES).map(u=>mqtt(u,tSub,d=>{fila.push(d);consome()},()=>{if(!fechado&&o.aoRede)o.aoRede(rs?rs.filter(r=>r.ok).length:0,rs?rs.length:0)}));
   return{sala,epoca:meuE,total:rs.length,
     abertos(){return rs.filter(r=>r.ok).length},
-    /* tipo 1 = pareamento (chave do QR code); tipo 2 = sessão. pe: época do outro lado a que se responde. */
-    async envia(tipo,m,pe){const ch=chaves[tipo];if(fechado||!ch)return 0;const c=Object.assign({},m);if(tipo===2){c.e=meuE;c.n=++n;c.pe=pe||parE}
-      const iv=rnd(12),ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:te.encode("ep26"+eu+tipo)},ch,te.encode(JSON.stringify(c))));
-      const d=cat(new Uint8Array([tipo]),iv,ct);let q=0;rs.forEach(r=>{if(r.pub(tPub,d))q++});return q},
-    async sessao(raw){chaves[2]=raw?await aes(typeof raw==="string"?u8(raw):raw):null},
-    temSessao(){return!!chaves[2]},
-    par(){return parE},
+    /* tipo 1 = pareamento (chave do QR code); tipo 2 = sessão. pe: época do outro lado a que se responde.
+       sid: a sessão de destino; sem sid, vai a todas as sessões que já têm o outro lado conhecido. */
+    async envia(tipo,m,pe,sid){if(fechado)return 0;let q=0;
+      const manda=async(ch,c)=>{const iv=rnd(12),ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:te.encode("ep26"+eu+tipo)},ch,te.encode(JSON.stringify(c))));const d=cat(new Uint8Array([tipo]),iv,ct);rs.forEach(r=>{if(r.pub(tPub,d))q++})};
+      if(tipo===1){await manda(chPar,Object.assign({},m));return q}
+      for(const [id,x] of [...sess]){if(sid!==undefined&&sid!==null&&sid!==id)continue;const alvo=pe||x.parE;if(!alvo&&eu==="h")continue;await manda(x.ch,Object.assign({},m,{e:meuE,n:++n,pe:alvo}))}
+      return q},
+    async sessao(raw,sid){sid=sid||"_";if(raw)sess.set(sid,{ch:await aes(typeof raw==="string"?u8(raw):raw),parE:null});else sess.delete(sid)},
+    temSessao(sid){return sid?sess.has(sid):sess.size>0},
+    par(sid){if(sid){const x=sess.get(sid);return x?x.parE:null}for(const x of sess.values())if(x.parE)return x.parE;return null},
     acorda(){rs.forEach(r=>r.acorda())},
     fecha(){fechado=true;rs.forEach(r=>r.fecha())}}
 }

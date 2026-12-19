@@ -892,6 +892,13 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .ar-capa{display:block;position:sticky;top:calc(-1*var(--pt,97px));height:calc(var(--pt,97px) + 16px);margin:calc(-1*var(--pt,97px)) 0 -16px;z-index:2;pointer-events:none;background:linear-gradient(to bottom,var(--bgc) calc(100% - 16px),transparent)}
 .aread .ar-sec h3{position:sticky;top:0;z-index:3;background:var(--bgc);padding-bottom:6px;margin-bottom:14px}
 .aread .ar-sec h3::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(to bottom,var(--bgc),transparent);pointer-events:none}
+/* o título preso sai junto com o fim do seu conteúdo (e não 72 px depois), para não ficar empilhado com o título seguinte;
+   a marca de fim de tópico passa a acompanhar o título seguinte, 41 px acima dele */
+.aread .ar-sec:not(:last-child){margin-bottom:72px}
+.aread .ar-sec:not(:last-child)::after{display:none}
+.aread .ar-sec + .ar-sec h3::before{content:"";position:absolute;left:0;bottom:calc(100% + 41px);width:30px;height:3px;background:var(--a1);pointer-events:none}
+/* nada aparece acima da linha do título preso: o título do tópico anterior some ali, em vez de conviver com o novo */
+#app .aread:not(.ar-modal-sc){-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent calc(var(--pt,40px) - 1px),#000 var(--pt,40px),#000 calc(100% - 70px),transparent calc(100% - 34px));mask-image:linear-gradient(to bottom,transparent 0,transparent calc(var(--pt,40px) - 1px),#000 var(--pt,40px),#000 calc(100% - 70px),transparent calc(100% - 34px))}
 }
 .aread .ar-sec{margin:0}
 .aread .ar-sec::after{content:"";display:block;height:72px;background:linear-gradient(var(--a1),var(--a1)) 0 28px/30px 3px no-repeat}
@@ -1423,6 +1430,11 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 .rc-s.ok{color:#fff}.rc-s.ok i{background:var(--a1);border-color:var(--a1)}
 .rc-s.er{color:var(--a3)}
 .rc-f{display:flex;gap:6px;margin-top:10px}
+.rc-pd{display:flex;align-items:center;gap:6px;margin:12px 0 0;padding:9px 10px;border:1px solid var(--a2);border-radius:2.1px;color:#fff}
+.rc-pd[hidden]{display:none}
+.rc-pd span{flex:1}
+.actrl .rc-pd #rcSim{background:var(--a2);border-color:var(--a2);color:#000}
+.actrl .rc-b.ped i{background:var(--a2);border-color:var(--a2);animation:rcPisca .7s steps(2,jump-none) infinite}
 .rc-foco{outline:1px solid var(--a1);outline-offset:8px;transition:outline-color .4s}
 #app.lendo.claro .actrl .rc-b[aria-expanded="true"]{color:#000;border-color:#555}
 #app.lendo.claro .actrl .rc-b.lig i{border-color:var(--t2,#666)}
@@ -1437,5 +1449,8 @@ a.mudo,a.mudo:hover,a.mudo:focus{color:inherit!important;text-decoration:none!im
 #app.lendo.claro .rc-s.ok i{background:var(--t1,#111);border-color:var(--t1,#111)}
 #app.lendo.claro .rc-s.er{color:var(--t3,#a00)}
 #app.lendo.claro .rc-foco{outline-color:var(--t1,#111)}
+#app.lendo.claro .rc-pd{border-color:var(--t2,#666);color:#000}
+#app.lendo.claro .actrl .rc-pd #rcSim{background:#111;border-color:#111;color:#fff}
+#app.lendo.claro .actrl .rc-b.ped i{background:var(--t2,#666);border-color:var(--t2,#666)}
 @media (max-width:860px){.actrl .rc-b,.rc-p{display:none!important}}
 @media (prefers-reduced-motion:reduce){.actrl .rc-b.lig i,.rc-p.in{animation:none}}
