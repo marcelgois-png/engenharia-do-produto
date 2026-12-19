@@ -26,7 +26,7 @@ function mqtt(url,assina,aoReceber,aoMudar){
   let ws=null,ok=false,morto=false,buf=new Uint8Array(0),espera=900,tRe=0,tPing=0,visto=0;
   const str=s=>{const b=te.encode(s);return cat(new Uint8Array([b.length>>8,b.length&255]),b)};
   const pkt=(h,...corpo)=>{const b=cat(...corpo);let n=b.length;const len=[];do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;len.push(d)}while(n>0);return cat(new Uint8Array([h].concat(len)),b)};
-  const cai=me=>{if(ws!==me)return;ws=null;clearInterval(tPing);const era=ok;ok=false;if(era)aoMudar();if(morto)return;clearTimeout(tRe);tRe=setTimeout(abre,espera);espera=Math.min(15000,espera*1.8)};
+  const cai=me=>{if(ws!==me)return;ws=null;clearInterval(tPing);const era=ok;ok=false;if(era)aoMudar();if(morto)return;clearTimeout(tRe);tRe=setTimeout(abre,espera);espera=Math.min(30000,espera*1.8)};
   const le=me=>{for(;;){if(buf.length<2)return;let m=1,n=0,i=1,d;do{if(i>=buf.length)return;if(i>4){me.close();return}d=buf[i++];n+=(d&127)*m;m*=128}while(d&128);
       if(buf.length<i+n)return;const h=buf[0],t=h>>4,c=buf.subarray(i,i+n);
       if(t===2){if(c[1]===0)me.send(pkt(0x82,new Uint8Array([0,1]),str(assina),new Uint8Array([0])));else{me.close();return}}
@@ -35,6 +35,8 @@ function mqtt(url,assina,aoReceber,aoMudar){
       buf=buf.slice(i+n)}};
   function abre(){if(morto||ws)return;let me;try{me=new WebSocket(url,["mqtt"])}catch(e){tRe=setTimeout(abre,espera);espera=Math.min(15000,espera*1.8);return}
     ws=me;me.binaryType="arraybuffer";buf=new Uint8Array(0);visto=Date.now();
+    /* retransmissor que não responde: desiste desta tentativa e tenta de novo mais tarde */
+    setTimeout(()=>{if(ws===me&&me.readyState===0){try{me.close()}catch(e){}cai(me)}},20000);
     me.onopen=()=>{me.send(pkt(0x10,str("MQTT"),new Uint8Array([4,2,0,30]),str("ep"+nome(14))));clearInterval(tPing);tPing=setInterval(()=>{if(ws!==me)return;if(Date.now()-visto>50000){me.close();cai(me);return}if(me.readyState===1)me.send(new Uint8Array([0xC0,0]))},15000)};
     me.onmessage=ev=>{if(ws!==me||typeof ev.data==="string")return;visto=Date.now();buf=cat(buf,new Uint8Array(ev.data));le(me)};
     me.onclose=()=>cai(me);me.onerror=()=>{try{me.close()}catch(e){}cai(me)}}
